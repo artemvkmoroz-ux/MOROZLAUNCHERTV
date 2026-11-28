@@ -12,6 +12,7 @@
   --text:#fff; --dim:rgba(255,255,255,.55);
   --panel:rgba(16,16,22,.85); --tile:rgba(255,255,255,.08);
   --bright:0;
+  --snow-color:#fff;
 }
 body[data-theme="blue"]  { --accent:#0070d1; --accent-soft:rgba(0,112,209,.35); }
 body[data-theme="red"]   { --accent:#e50914; --accent-soft:rgba(229,9,20,.35); }
@@ -21,12 +22,65 @@ body[data-theme="orange"]{ --accent:#ff8a00; --accent-soft:rgba(255,138,0,.35); 
 body[data-theme="teal"]  { --accent:#00c9c8; --accent-soft:rgba(0,201,200,.35); }
 body[data-theme="pink"]  { --accent:#ff4d8d; --accent-soft:rgba(255,77,141,.35); }
 body[data-theme="gold"]  { --accent:#d4af37; --accent-soft:rgba(212,175,55,.35); }
+
+/* ===== НОВОГОДНЯЯ ТЕМА ===== */
+body[data-theme="newyear"] {
+  --accent:#c8102e; --accent-soft:rgba(200,16,46,.4);
+  --text:#fff8ee; --dim:rgba(255,248,238,.6);
+  --panel:rgba(14,20,18,.92); --tile:rgba(255,248,238,.09);
+  --snow-color:#eaf6ff;
+}
+body[data-theme="newyear"] .bg-base {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(200,16,46,.35) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 70% at 50% 110%, #0a1a12 0%, #04100a 70%, #000 100%);
+}
+body[data-theme="newyear"] .aurora i:nth-child(1) { background:#c8102e; }
+body[data-theme="newyear"] .aurora i:nth-child(2) { background:#0f6b3a; }
+body[data-theme="newyear"] .aurora i:nth-child(3) { background:#d4af37; }
+body[data-theme="newyear"] .nav-ico.active,
+body[data-theme="newyear"] .nav-ico:hover,
+body[data-theme="newyear"] .nav-ico:focus { border-color:#d4af37; box-shadow:0 0 18px rgba(212,175,55,.6); }
+body[data-theme="newyear"] .cat-chip.sel { background:linear-gradient(135deg,#c8102e,#d4af37); color:#fff; }
+body[data-theme="newyear"] .tile.active,
+body[data-theme="newyear"] .tile:focus { border-color:#d4af37; box-shadow:0 0 30px rgba(212,175,55,.6), 0 14px 40px rgba(0,0,0,.9); }
+
+/* Гирлянда */
+.garland { position:absolute; top:0; left:0; width:100%; height:0; z-index:4;
+  pointer-events:none; display:none; }
+body[data-theme="newyear"] .garland { display:block; }
+.garland .wire { position:absolute; top:1.5vh; left:0; width:100%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); }
+.garland .bulb { position:absolute; top:1.5vh; width:1.6vh; height:1.6vh; border-radius:50%;
+  transform:translate(-50%,0); animation:bulbPulse 2.2s ease-in-out infinite; }
+@keyframes bulbPulse {
+  0%,100% { opacity:.55; box-shadow:0 0 6px 1px currentColor; }
+  50%     { opacity:1;   box-shadow:0 0 18px 4px currentColor; }
+}
+
+/* Ёлка в углу */
+body[data-theme="newyear"] #xmasTree { display:block; }
+#xmasTree { position:absolute; bottom:6vh; right:1.5vw; z-index:4; font-size:9vh;
+  pointer-events:none; display:none; filter:drop-shadow(0 0 20px rgba(212,175,55,.6));
+  animation:treeSway 4s ease-in-out infinite; }
+@keyframes treeSway { 50% { transform:rotate(1.5deg); } }
+
+/* Отсчёт до НГ */
+body[data-theme="newyear"] #nyCountdown { display:flex; }
+#nyCountdown { position:absolute; top:12.2vh; right:4vw; z-index:20; display:none;
+  align-items:center; gap:.8vw; padding:.8vh 1.4vw; border-radius:999px;
+  background:linear-gradient(135deg, rgba(200,16,46,.85), rgba(212,175,55,.85));
+  font-size:1.5vh; font-weight:600; color:#fff; box-shadow:0 4px 18px rgba(200,16,46,.5); }
+#nyCountdown .num { font-variant-numeric:tabular-nums; font-size:1.8vh; }
+
 body[data-ui="light"]    { --text:#111; --dim:rgba(0,0,0,.55); --panel:rgba(245,245,248,.88); --tile:rgba(0,0,0,.06); }
+body[data-ui="light"] .bg-base {
+  background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
+             radial-gradient(ellipse 100% 80% at 50% 110%, #dfe6f2 0%, #b9c4d6 80%); }
 
 html, body { width:100%; height:100%; overflow:hidden; background:#000; color:var(--text);
   font-family:'Segoe UI',-apple-system,Roboto,sans-serif; user-select:none; }
 
-/* Яркость через оверлей вместо filter на body (не бьёт по FPS и не ломает fixed-элементы) */
 #dim-overlay { position:fixed; inset:0; z-index:1500; background:#000;
   opacity:var(--bright); pointer-events:none; }
 
@@ -34,11 +88,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:#000; color:va
 .bg-base { position:absolute; inset:0; z-index:0;
   background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
              radial-gradient(ellipse 100% 80% at 50% 110%, #101018 0%, #000 80%); }
-body[data-ui="light"] .bg-base {
-  background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
-             radial-gradient(ellipse 100% 80% at 50% 110%, #dfe6f2 0%, #b9c4d6 80%); }
 
-/* Аврора-волны */
 .aurora { position:absolute; inset:-20%; z-index:1; opacity:.5; pointer-events:none;
   filter:blur(60px); display:none; }
 .aurora.show { display:block; }
@@ -60,12 +110,12 @@ body[data-ui="light"] .bg-base {
 #customWallpaper { position:absolute; inset:0; z-index:0; background-size:cover;
   background-position:center; display:none; opacity:.28; }
 
-/* Частицы / снежинки (генерируются в JS с инлайн-переменными) */
+/* Частицы */
 .particles { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
 .particles i { position:absolute; left:var(--x, 50vw); top:110%;
   animation:drift var(--d, 20s) linear infinite; }
 body[data-snow="off"] .particles { display:none; }
-.particles.snow i { color:#fff; font-size:1.6vh; opacity:.7; }
+.particles.snow i { color:var(--snow-color); font-size:1.6vh; opacity:.7; }
 .particles.spark i { width:.5vh; height:.5vh; border-radius:50%;
   background:rgba(255,255,255,.55); }
 @keyframes drift { 0%{transform:translate(0,0);opacity:0} 10%{opacity:.7}
@@ -77,29 +127,94 @@ body[data-snow="off"] .particles { display:none; }
   overflow:hidden; transition:opacity .6s ease; }
 #boot.fade-out { opacity:0; pointer-events:none; }
 
-.boot-line { position:absolute; left:50%; top:50%; height:2px; width:0;
-  background:linear-gradient(90deg, transparent, #fff, #4fc3ff, #fff, transparent);
+.boot-vignette { position:absolute; inset:0;
+  background:radial-gradient(ellipse 90% 90% at 50% 50%,
+    transparent 40%, rgba(0,0,0,.65) 100%); }
+
+.boot-line-wrap { position:absolute; left:0; top:50%; width:100%; height:0; }
+.boot-line { position:absolute; left:50%; top:0; height:2px; width:0;
   transform:translate(-50%,-50%);
+  background:linear-gradient(90deg, transparent, #fff, #4fc3ff, #fff, transparent);
   box-shadow:0 0 18px 4px rgba(79,195,255,.8), 0 0 60px 12px rgba(0,112,209,.45);
   animation:bootline 1.1s cubic-bezier(.4,0,.2,1) .3s forwards; }
 @keyframes bootline { 0% { width:0; opacity:0; } 40% { opacity:1; } 100% { width:88vw; opacity:1; } }
 
-.boot-flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%,
-  rgba(255,255,255,.95) 0%, rgba(79,195,255,.35) 18%, transparent 55%);
-  opacity:0; animation:bootflash .5s ease-out 1.5s forwards; }
-@keyframes bootflash { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
+.boot-line-glitch { position:absolute; left:50%; top:0; height:2px; width:0;
+  transform:translate(-50%,-50%); opacity:0; }
+.boot-line-glitch.g1 { background:rgba(79,195,255,.6);
+  animation:glitch1 2.2s steps(24) .9s infinite; }
+.boot-line-glitch.g2 { background:rgba(255,80,120,.45); top:-4px;
+  animation:glitch2 2.6s steps(18) 1.1s infinite; }
+.boot-line-glitch.g3 { background:rgba(160,255,220,.4); top:5px;
+  animation:glitch3 2.0s steps(20) 1.3s infinite; }
+@keyframes glitch1 { 0%,92% { width:0; opacity:0; } 94% { width:30vw; opacity:.7;
+    transform:translate(calc(-50% - 12px),-50%); } 97% { width:55vw; opacity:.5;
+    transform:translate(calc(-50% + 8px),-50%); } 100% { width:0; opacity:0;
+    transform:translate(-50%,-50%); } }
+@keyframes glitch2 { 0%,88% { width:0; opacity:0; } 91% { width:42vw; opacity:.6;
+    transform:translate(calc(-50% + 16px),-50%); } 95% { width:18vw; opacity:.8;
+    transform:translate(calc(-50% - 10px),-50%); } 100% { width:0; opacity:0;
+    transform:translate(-50%,-50%); } }
+@keyframes glitch3 { 0%,90% { width:0; opacity:0; } 93% { width:64vw; opacity:.5;
+    transform:translate(calc(-50% - 6px),-50%); } 96% { width:36vw; opacity:.6;
+    transform:translate(calc(-50% + 14px),-50%); } 100% { width:0; opacity:0;
+    transform:translate(-50%,-50%); } }
 
-.boot-logo { position:relative; z-index:2; display:flex; gap:.4vw;
-  font-size:6vh; font-weight:200; color:#fff;
+.boot-rings { position:absolute; left:50%; top:50%; width:0; height:0; }
+.boot-ring { position:absolute; left:0; top:0; border-radius:50%;
+  transform:translate(-50%,-50%); border:2px solid rgba(79,195,255,.55);
+  width:10px; height:10px; opacity:0; }
+.boot-ring.r1 { animation:ring 1.6s cubic-bezier(.2,.7,.3,1) 1.45s forwards; }
+.boot-ring.r2 { animation:ring 1.6s cubic-bezier(.2,.7,.3,1) 1.6s forwards; }
+.boot-ring.r3 { animation:ring 1.6s cubic-bezier(.2,.7,.3,1) 1.75s forwards; }
+.boot-ring.r4 { animation:ring 1.6s cubic-bezier(.2,.7,.3,1) 1.9s forwards; }
+@keyframes ring { 0% { width:10px; height:10px; opacity:.9; }
+  100% { width:160vmax; height:160vmax; opacity:0; } }
+
+.boot-flash { position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%,
+    rgba(255,255,255,.95) 0%, rgba(79,195,255,.35) 18%, transparent 55%);
+  opacity:0; animation:bootflash .5s ease-out 1.5s forwards; }
+@keyframes bootflash { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+
+.boot-logo-wrap { position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:1.5vh; }
+.boot-logo { display:flex; gap:.4vw; font-size:6vh; font-weight:200; color:#fff;
   text-shadow:0 0 26px rgba(79,195,255,.9); }
-.boot-logo span { opacity:0; animation:bootletter .5s ease forwards; }
-@keyframes bootletter { to { opacity:1; } }
+.boot-logo span { opacity:0; filter:blur(20px);
+  animation:bootletter .55s ease forwards; }
+@keyframes bootletter { 0% { opacity:0; filter:blur(20px); transform:scale(1.15); }
+  100% { opacity:1; filter:blur(0); transform:scale(1); } }
+
+.boot-logo-glow { position:absolute; left:50%; bottom:-4vh; width:60vw; height:10vh;
+  transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,
+    rgba(79,195,255,.35) 0%, transparent 70%);
+  filter:blur(24px); animation:logoglow 3s ease-in-out 1.8s infinite; }
+@keyframes logoglow { 0%,100% { opacity:.35; transform:translateX(-50%) scaleX(1); }
+  50% { opacity:.75; transform:translateX(-50%) scaleX(1.12); } }
 
 .boot-sub { position:absolute; bottom:16vh; left:0; width:100%; text-align:center;
   font-size:1.4vh; letter-spacing:.6vh; text-transform:uppercase;
-  color:rgba(255,255,255,.45); opacity:0;
-  animation:bootsub 1s ease 2.4s forwards; }
-@keyframes bootsub { to { opacity:1; } }
+  color:rgba(255,255,255,.45); opacity:0; transform:translateY(3vh);
+  animation:bootsub 1s cubic-bezier(.2,.8,.2,1) 2.4s forwards; }
+@keyframes bootsub { to { opacity:1; transform:translateY(0); } }
+
+.boot-dots { position:absolute; bottom:10vh; left:50%; transform:translateX(-50%);
+  display:flex; gap:1.2vh; opacity:0; animation:bootsub .6s ease 2.6s forwards; }
+.boot-dots span { width:1vh; height:1vh; border-radius:50%;
+  background:rgba(255,255,255,.2); animation:dotPulse 1.2s ease-in-out infinite; }
+.boot-dots span:nth-child(2) { animation-delay:.15s; }
+.boot-dots span:nth-child(3) { animation-delay:.3s; }
+.boot-dots span:nth-child(4) { animation-delay:.45s; }
+.boot-dots span:nth-child(5) { animation-delay:.6s; }
+@keyframes dotPulse { 0%,100% { background:rgba(255,255,255,.15); transform:scale(.8); }
+  50% { background:rgba(79,195,255,.9); transform:scale(1.15);
+    box-shadow:0 0 10px 2px rgba(79,195,255,.6); } }
+
+.boot-scanlines { position:absolute; inset:0; pointer-events:none; opacity:.35;
+  background:repeating-linear-gradient(0deg,
+    transparent 0, transparent 3px, rgba(0,0,0,.35) 4px); }
 
 .boot-particle { position:absolute; width:.4vh; height:.4vh; border-radius:50%;
   background:#bfe6ff; box-shadow:0 0 8px 2px rgba(79,195,255,.8);
@@ -170,7 +285,8 @@ body[data-snow="off"] .particles { display:none; }
   letter-spacing:2.5px; text-transform:uppercase; color:var(--dim); }
 .carousel-wrap { position:absolute; bottom:9vh; width:100%; height:16vh;
   display:flex; align-items:center; z-index:15; overflow:hidden; }
-.carousel { display:flex; align-items:center; gap:2vw; padding:0 50vw; will-change:transform; }
+.carousel { display:flex; align-items:center; gap:2vw; padding:0 50vw; will-change:transform;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1); }
 .tile { position:relative; width:8vh; height:12vh; border-radius:1.1vh; display:flex;
   align-items:center; justify-content:center; background:var(--tile);
   box-shadow:0 8px 20px rgba(0,0,0,.5); flex-shrink:0; overflow:hidden; opacity:.45;
@@ -187,7 +303,7 @@ body[data-snow="off"] .particles { display:none; }
 .grid-wrap { position:absolute; top:15vh; bottom:8vh; left:0; width:100%; z-index:15;
   display:none; padding:2vh 4vw; overflow-y:auto; }
 .grid-wrap.show { display:block; }
-.app-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:2vh 2vw; }
+.app-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(12vh, 1fr)); gap:2vh 2vw; }
 .grid-item { display:flex; flex-direction:column; align-items:center; gap:1vh; cursor:pointer;
   padding:1vh; border-radius:1.6vh; border:2px solid transparent; position:relative; }
 .grid-item.active, .grid-item:focus { border-color:#fff; background:var(--tile); outline:none; }
@@ -266,7 +382,7 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
 .toast { position:fixed; bottom:11vh; left:50%; transform:translateX(-50%);
   background:var(--panel); border:1px solid rgba(128,128,128,.3); padding:1.6vh 2.6vw;
   border-radius:1.2vh; font-size:1.7vh; opacity:0; pointer-events:none; z-index:1100;
-  box-shadow:0 14px 40px rgba(0,0,0,.7); }
+  box-shadow:0 14px 40px rgba(0,0,0,.7); transition:opacity .25s; }
 .toast.show { opacity:1; }
 
 /* Заставка */
@@ -275,6 +391,20 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
 #screensaver.show { display:flex; }
 .ss-clock { font-size:16vh; font-weight:100; font-variant-numeric:tabular-nums; }
 .ss-date { font-size:2.6vh; color:var(--dim); font-weight:300; }
+
+/* Экранная клавиатура (для ТВ без IME) */
+#osk { position:fixed; inset:0; z-index:1200; background:rgba(0,0,0,.85);
+  display:none; flex-direction:column; align-items:center; justify-content:center; gap:2vh; }
+#osk.show { display:flex; }
+#osk .osk-text { font-size:3vh; min-height:5vh; padding:1vh 2vw; background:var(--tile);
+  border-radius:1.2vh; min-width:50vw; text-align:center; letter-spacing:.3vh; }
+#osk .osk-rows { display:flex; flex-direction:column; gap:.8vh; }
+#osk .osk-row { display:flex; gap:.6vw; justify-content:center; }
+#osk .osk-key { width:5vw; height:6vh; display:flex; align-items:center; justify-content:center;
+  background:var(--tile); border-radius:1vh; font-size:2.2vh; cursor:pointer;
+  border:1px solid rgba(128,128,128,.25); }
+#osk .osk-key:focus, #osk .osk-key:hover { border-color:var(--accent); outline:none;
+  background:rgba(128,128,128,.3); }
 
 .hidden-input { display:none; }
 .hidden { display:none !important; }
@@ -286,13 +416,50 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
 <div class="aurora" id="aurora"><i></i><i></i><i></i></div>
 <div id="customWallpaper"></div>
 <div class="bg-ambient" id="bgAmbient"></div>
+<div class="garland" id="garland"><div class="wire"></div></div>
 <div class="particles spark" id="particles" aria-hidden="true"></div>
+<div id="xmasTree">🎄</div>
+<div id="nyCountdown">🎅 До НГ: <span class="num" id="nyDays">--</span></div>
 
 <div id="boot">
-  <div class="boot-line"></div>
+  <!-- виньетка -->
+  <div class="boot-vignette"></div>
+
+  <!-- глитч-линия -->
+  <div class="boot-line-wrap">
+    <div class="boot-line"></div>
+    <div class="boot-line-glitch g1"></div>
+    <div class="boot-line-glitch g2"></div>
+    <div class="boot-line-glitch g3"></div>
+  </div>
+
+  <!-- кольца -->
+  <div class="boot-rings">
+    <div class="boot-ring r1"></div>
+    <div class="boot-ring r2"></div>
+    <div class="boot-ring r3"></div>
+    <div class="boot-ring r4"></div>
+  </div>
+
+  <!-- вспышка -->
   <div class="boot-flash"></div>
-  <div class="boot-logo" id="bootLogo"></div>
+
+  <!-- логотип -->
+  <div class="boot-logo-wrap">
+    <div class="boot-logo" id="bootLogo"></div>
+    <div class="boot-logo-glow"></div>
+  </div>
+
+  <!-- субтитул -->
   <div class="boot-sub">MorozLauncherTV</div>
+
+  <!-- прогресс-точки -->
+  <div class="boot-dots" id="bootDots">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- скан-линии (CRT-эффект) -->
+  <div class="boot-scanlines"></div>
 </div>
 
 <div id="main" class="hidden" style="width:100%;height:100%;position:relative;">
@@ -305,12 +472,12 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
     </div>
     <div class="top-right">
       <div class="chip" id="weatherChip" tabindex="0">🌤 --°</div>
-      <div class="chip">🔋 <span id="batteryLevel">--%</span></div>
+      <div class="chip" id="batteryChip" tabindex="0">🔋 <span id="batteryLevel">--%</span></div>
       <div class="clock-box">
         <div class="clock" id="clock">00:00<span class="sec" id="clockSec"></span></div>
         <div class="date" id="date">Дата</div>
       </div>
-      <div class="avatar" id="avatarImg">M</div>
+      <div class="avatar" id="avatarImg" tabindex="0">M</div>
     </div>
   </div>
 
@@ -319,6 +486,8 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
     <div class="cat-chip" data-cat="game" tabindex="0">🎮 Игры</div>
     <div class="cat-chip" data-cat="media" tabindex="0">🎬 Медиа</div>
     <div class="cat-chip" data-cat="system" tabindex="0">⚙️ Система</div>
+    <div class="cat-chip" data-cat="fav" tabindex="0">⭐ Избранное</div>
+    <div class="cat-chip" data-cat="recent" tabindex="0">🕒 Недавние</div>
   </div>
 
   <div class="hero-halo"></div>
@@ -341,7 +510,8 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
       <div class="hint"><span class="key circle">○</span> меню</div>
       <div class="hint"><span class="key">S</span> поиск</div>
       <div class="hint"><span class="key">G</span> сетка</div>
-      <div class="hint"><span class="key">C</span> центр упр.</div>
+      <div class="hint"><span class="key">C</span> центр</div>
+      <div class="hint"><span class="key">N</span> НГ</div>
     </div>
   </div>
 </div>
@@ -353,19 +523,20 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
     <div class="section-title">Профиль</div>
     <div class="row"><span>Имя</span><input type="text" id="nameInput" maxlength="20" placeholder="Ваше имя"></div>
     <div class="section-title">Тема</div>
-    <div class="row"><span>Режим</span><div class="seg" id="uiSeg"><div data-ui="dark" class="sel" tabindex="0">Тёмный</div><div data-ui="light" tabindex="0">Светлый</div><div data-ui="auto" tabindex="0">Авто (день/ночь)</div></div></div>
+    <div class="row"><span>Режим</span><div class="seg" id="uiSeg"><div data-ui="dark" class="sel" tabindex="0">Тёмный</div><div data-ui="light" tabindex="0">Светлый</div><div data-ui="auto" tabindex="0">Авто</div></div></div>
     <div class="swatch-row" id="swatches">
-      <div class="swatch" data-theme="blue"   style="background:#0070d1" tabindex="0"></div>
-      <div class="swatch" data-theme="red"    style="background:#e50914" tabindex="0"></div>
-      <div class="swatch" data-theme="green"  style="background:#1db954" tabindex="0"></div>
-      <div class="swatch" data-theme="purple" style="background:#9146ff" tabindex="0"></div>
-      <div class="swatch" data-theme="orange" style="background:#ff8a00" tabindex="0"></div>
-      <div class="swatch" data-theme="teal"   style="background:#00c9c8" tabindex="0"></div>
-      <div class="swatch" data-theme="pink"   style="background:#ff4d8d" tabindex="0"></div>
-      <div class="swatch" data-theme="gold"   style="background:#d4af37" tabindex="0"></div>
+      <div class="swatch" data-theme="blue"   style="background:#0070d1" tabindex="0" title="Синяя"></div>
+      <div class="swatch" data-theme="red"    style="background:#e50914" tabindex="0" title="Красная"></div>
+      <div class="swatch" data-theme="green"  style="background:#1db954" tabindex="0" title="Зелёная"></div>
+      <div class="swatch" data-theme="purple" style="background:#9146ff" tabindex="0" title="Фиолетовая"></div>
+      <div class="swatch" data-theme="orange" style="background:#ff8a00" tabindex="0" title="Оранжевая"></div>
+      <div class="swatch" data-theme="teal"   style="background:#00c9c8" tabindex="0" title="Бирюзовая"></div>
+      <div class="swatch" data-theme="pink"   style="background:#ff4d8d" tabindex="0" title="Розовая"></div>
+      <div class="swatch" data-theme="gold"   style="background:#d4af37" tabindex="0" title="Золотая"></div>
+      <div class="swatch" data-theme="newyear" style="background:linear-gradient(135deg,#c8102e,#d4af37,#0f6b3a)" tabindex="0" title="🎄 Новогодняя"></div>
     </div>
     <div class="section-title">Экран и звук</div>
-    <div class="row"><span>Яркость</span><input type="range" id="brightRange" min="30" max="100" value="100"></div>
+    <div class="row"><span>Яркость</span><input type="range" id="brightRange" min="20" max="100" value="100"></div>
     <div class="row"><span>Амбиентная подсветка</span><div class="switch on" id="ambSwitch" tabindex="0"></div></div>
     <div class="row"><span>Аврора на фоне</span><div class="switch on" id="auroraSwitch" tabindex="0"></div></div>
     <div class="row"><span>Снежинки ❄️</span><div class="switch" id="snowSwitch" tabindex="0"></div></div>
@@ -386,6 +557,10 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
     <div class="menu-grid" style="margin-top:1vh;">
       <div class="menu-btn" id="btnFullscreen" tabindex="0"><span class="icon">⛶</span>Во весь экран</div>
       <div class="menu-btn" id="btnAbout" tabindex="0"><span class="icon">ℹ️</span>О программе</div>
+      <div class="menu-btn" id="btnExport" tabindex="0"><span class="icon">💾</span>Экспорт</div>
+      <div class="menu-btn" id="btnImport" tabindex="0"><span class="icon">📂</span>Импорт</div>
+    </div>
+    <div class="menu-grid" style="margin-top:1vh;">
       <div class="menu-btn danger" id="btnResetAll" tabindex="0"><span class="icon">💣</span>Полный сброс</div>
       <div class="menu-btn" id="btnClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
     </div>
@@ -394,12 +569,13 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
 
 <!-- Центр управления -->
 <div class="modal-overlay" id="ctrlCenter">
-  <div class="modal-box" style="max-width:520px;">
+  <div class="modal-box" style="max-width:560px;">
     <h2>🎛 Центр управления</h2>
-    <div class="row"><span>🔆 Яркость</span><input type="range" id="ccBright" min="30" max="100" value="100"></div>
+    <div class="row"><span>🔆 Яркость</span><input type="range" id="ccBright" min="20" max="100" value="100"></div>
     <div class="row"><span>✨ Подсветка</span><div class="switch on" id="ccAmb" tabindex="0"></div></div>
     <div class="row"><span>❄️ Снежинки</span><div class="switch" id="ccSnow" tabindex="0"></div></div>
     <div class="row"><span>🔊 Звук</span><div class="switch on" id="ccSnd" tabindex="0"></div></div>
+    <div class="row"><span>🎄 Новогодняя тема</span><div class="switch" id="ccNewYear" tabindex="0"></div></div>
     <div class="menu-grid" style="grid-template-columns:1fr 1fr; margin-top:1vh;">
       <div class="menu-btn" id="ccSleep" tabindex="0"><span class="icon">🌙</span>Заставка</div>
       <div class="menu-btn" id="ccClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
@@ -421,12 +597,13 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
 
 <!-- Меню приложения -->
 <div class="modal-overlay" id="appMenu">
-  <div class="modal-box" style="max-width:480px;">
+  <div class="modal-box" style="max-width:520px;">
     <h2 id="appMenuTitle">Приложение</h2>
     <div class="menu-grid" style="grid-template-columns:1fr 1fr;">
       <div class="menu-btn" id="ctxLaunch" tabindex="0"><span class="icon">▶️</span>Открыть</div>
       <div class="menu-btn" id="ctxFav" tabindex="0"><span class="icon">⭐</span><span id="ctxFavText">В избранное</span></div>
       <div class="menu-btn" id="ctxInfo" tabindex="0"><span class="icon">ℹ️</span>Информация</div>
+      <div class="menu-btn" id="ctxHide" tabindex="0"><span class="icon">🙈</span>Скрыть</div>
       <div class="menu-btn" id="ctxClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
     </div>
   </div>
@@ -446,7 +623,7 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
   <div class="modal-box" style="max-width:560px; text-align:center;">
     <h2>MorozLauncherTV</h2>
     <p style="font-size:1.7vh; color:var(--dim); line-height:1.8;">
-      ТВ-лаунчер в стиле PlayStation 5.<br>Версия <b>5.0</b><br><br>
+      ТВ-лаунчер в стиле PlayStation 5 с новогодней темой.<br>Версия <b>6.0</b><br><br>
       Погода: Open-Meteo · Данные хранятся только на устройстве.
     </p>
     <div class="menu-btn" id="aboutClose" tabindex="0" style="margin-top:2vh;">🔙 Закрыть</div>
@@ -462,18 +639,44 @@ input[type="range"] { width:40%; accent-color:var(--accent); }
   <div class="ss-date" id="ssDate"></div>
 </div>
 
+<!-- Экранная клавиатура -->
+<div id="osk">
+  <div class="osk-text" id="oskText"></div>
+  <div class="osk-rows" id="oskRows"></div>
+</div>
+
 <script>
 'use strict';
 const IDLE_TIMEOUT = 5 * 60 * 1000;
 
 window.AndroidBridge = window.AndroidBridge || {
-  getApps: () => '[]', launchApp: () => {}, openSettings: () => {}, getRemoteBattery: () => -1
+  getApps: () => '[]',
+  launchApp: () => {},
+  openSettings: () => {},
+  getRemoteBattery: () => -1,
+  getBattery: () => -1,
+  showKeyboard: () => false,
+  vibrate: () => {}
 };
+
+/* ============================================================
+   БЕЗОПАСНЫЕ ХЕЛПЕРЫ ХРАНИЛИЩА
+   ============================================================ */
+function safeSession(fn, fallback) {
+  try { return fn(); } catch { return fallback; }
+}
+function safeJson(k, d) {
+  try { const v = JSON.parse(store.get(k, d)); return v ?? JSON.parse(d); }
+  catch { return JSON.parse(d); }
+}
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { toast('Не хватает памяти'); } },
-  del(k)    { try { localStorage.removeItem(k); } catch {} }
+  del(k)    { try { localStorage.removeItem(k); } catch {} },
+  has(k)    { try { return localStorage.getItem(k) !== null; } catch { return false; } },
+  keys()    { try { return Object.keys(localStorage); } catch { return []; } },
+  clear()   { try { localStorage.clear(); } catch {} }
 };
 
 const settings = {
@@ -491,68 +694,209 @@ const settings = {
   sort:      store.get('sort', 'name'),
   bright:    +store.get('bright', 100),
   cat:       store.get('cat', 'all'),
-  favorites: JSON.parse(store.get('favorites', '[]')),
-  recents:   JSON.parse(store.get('recents', '[]')),
-  usage:     JSON.parse(store.get('usage', '{}')),
+  favorites: safeJson('favorites', '[]'),
+  recents:   safeJson('recents', '[]'),
+  usage:     safeJson('usage', '{}'),
+  hidden:    safeJson('hidden', '[]'),
 };
 
 let apps = [], view = [], currentIndex = 0, gridIndex = 0, idleTimer = null, contextApp = null;
 
 const $ = id => document.getElementById(id);
 
-/* Цвет приложения по хэшу имени */
+/* ============================================================
+   УТИЛИТЫ (30+)
+   ============================================================ */
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pad2 = n => String(n).padStart(2, '0');
+const randInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
+const pick = arr => arr && arr.length ? arr[randInt(0, arr.length - 1)] : null;
+const shuffle = arr => arr.slice().sort(() => Math.random() - .5);
+const sum = arr => arr.reduce((a, b) => a + b, 0);
+const avg = arr => arr.length ? sum(arr) / arr.length : 0;
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const throttle = (fn, ms) => { let last = 0; return (...a) => { const n = Date.now(); if (n - last >= ms) { last = n; fn(...a); } }; };
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const fmtNum = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+const isWeekend = d => [0, 6].includes(d.getDay());
+const isNight = d => { const h = d.getHours(); return h < 6 || h >= 22; };
+const uuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+const download = (name, content, type = 'application/json') => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+const copyText = txt => { navigator.clipboard?.writeText(txt).then(() => toast('Скопировано')).catch(() => toast('Не удалось')); };
+const vibrate = ms => { try { navigator.vibrate?.(ms); AndroidBridge.vibrate?.(ms); } catch {} };
+
+/* ============================================================
+   ЦВЕТ / ТЕМЫ
+   ============================================================ */
 function appColor(pkg) {
   let h = 0;
   for (const ch of pkg) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return `hsl(${h % 360}, 80%, 55%)`;
 }
+const THEMES = ['blue','red','green','purple','orange','teal','pink','gold','newyear'];
+function applyTheme(t) {
+  if (!THEMES.includes(t)) t = 'blue';
+  settings.theme = t;
+  document.body.dataset.theme = t;
+  store.set('theme', t);
+  refreshSwatches();
+  if (t === 'newyear') {
+    if (!settings.snow) { settings.snow = true; document.body.dataset.snow = 'on'; store.set('snow','1'); }
+    buildGarland();
+    syncCC();
+  } else {
+    const g = $('garland'); if (g) g.querySelectorAll('.bulb').forEach(b => b.remove());
+  }
+  tick();
+}
+function nextTheme() {
+  const i = THEMES.indexOf(settings.theme);
+  applyTheme(THEMES[(i + 1) % THEMES.length]);
+  toast(`Тема: ${settings.theme === 'newyear' ? '🎄 Новогодняя' : settings.theme}`);
+}
+function refreshSwatches() {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('sel', s.dataset.theme === settings.theme));
+}
 
-/* Яркость — через оверлей */
+/* ============================================================
+   ЯРКОСТЬ
+   ============================================================ */
 function applyBrightness() {
   document.documentElement.style.setProperty('--bright', (100 - settings.bright) / 100);
 }
+const brightUp   = () => { settings.bright = clamp(settings.bright + 5, 20, 100); applyBrightness(); store.set('bright', settings.bright); $('brightRange').value = settings.bright; syncCC(); toast(`Яркость: ${settings.bright}%`); };
+const brightDown = () => { settings.bright = clamp(settings.bright - 5, 20, 100); applyBrightness(); store.set('bright', settings.bright); $('brightRange').value = settings.bright; syncCC(); toast(`Яркость: ${settings.bright}%`); };
 
-/* ЗВУК */
+/* ============================================================
+   ЗВУК
+   ============================================================ */
 let audioCtx = null;
+function ensureAudio() {
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume?.(); } catch {}
+}
 function tick(freq = 880) {
   if (!settings.sound) return;
   try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    ensureAudio();
+    if (!audioCtx) return;
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq; g.gain.value = 0.02;
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + 0.03);
   } catch {}
 }
+const beepOk    = () => tick(1046);
+const beepError = () => tick(220);
+const beepHome  = () => tick(523);
 
-function toast(msg) {
+/* ============================================================
+   TOAST / МОДАЛКИ
+   ============================================================ */
+function toast(msg, ms = 2200) {
   const t = $('toast');
+  if (!t) return;
   t.textContent = msg; t.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  toast._t = setTimeout(() => t.classList.remove('show'), ms);
 }
-
 function openModal(id) {
+  closeModals();
   $(id).classList.add('show');
   setTimeout(() => {
-    const f = $(id).querySelector('.menu-btn, .search-input, .swatch, .row input');
-    if (f) f.focus();
+    const f = $(id).querySelector('.menu-btn, .switch, .swatch, .seg div');
+    if (f) { f.focus(); f.scrollIntoView?.({ block: 'nearest' }); }
   }, 60);
 }
 function closeModals() {
   document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show'));
   if ($('searchInput').value) { $('searchInput').value = ''; renderSearch(''); }
+  restoreFocus();
+}
+function restoreFocus() {
+  setTimeout(() => {
+    const target = settings.view === 'grid'
+      ? $('appGrid')?.querySelector('.grid-item.active')
+      : $('carousel')?.querySelector('.tile.active');
+    target?.focus();
+  }, 50);
 }
 const isModalOpen = () => !!document.querySelector('.modal-overlay.show');
 
-/* АВТО-ТЕМА ДЕНЬ/НОЧЬ */
+/* ============================================================
+   АВТО-ТЕМА
+   ============================================================ */
 function applyAutoUi() {
   if (settings.ui !== 'auto') { document.body.dataset.ui = settings.ui; return; }
   const h = new Date().getHours();
   document.body.dataset.ui = (h >= 9 && h < 19) ? 'light' : 'dark';
 }
 
-/* ПОГОДА */
+/* ============================================================
+   НОВОГОДНЯЯ ТЕМА: ГИРЛЯНДА / ОТСЧЁТ
+   ============================================================ */
+const BULB_COLORS = ['#ff3b3b','#ffd23b','#3bff8a','#3bb8ff','#c43bff','#ff7b3b'];
+function buildGarland() {
+  const g = $('garland');
+  if (!g) return;
+  g.querySelectorAll('.bulb').forEach(b => b.remove());
+  const n = Math.max(8, Math.floor(window.innerWidth / 90));
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    b.style.left = ((i + .5) / n * 100) + '%';
+    b.style.color = pick(BULB_COLORS);
+    b.style.background = b.style.color;
+    b.style.animationDelay = (Math.random() * 2) + 's';
+    g.appendChild(b);
+  }
+}
+function nextNewYear() {
+  const now = new Date();
+  const y = now.getFullYear();
+  let d = new Date(y, 11, 31, 23, 59, 59);
+  if (d < now) d = new Date(y + 1, 11, 31, 23, 59, 59);
+  return d;
+}
+function updateNyCountdown() {
+  const el = $('nyDays');
+  if (!el) return;
+  const ms = nextNewYear() - Date.now();
+  const days = Math.max(0, Math.floor(ms / 86400000));
+  el.textContent = days;
+}
+function toggleNewYearTheme() {
+  applyTheme(settings.theme === 'newyear' ? 'blue' : 'newyear');
+  syncCC();
+}
+const NEWYEAR_GREETINGS = [
+  '🎄 С наступающим Новым годом!',
+  '❄️ Пусть всё сбудется!',
+  '🎅 Хорошего настроения!',
+  '✨ Волшебства и тепла!',
+  '🎁 Подарков под ёлку!'
+];
+function nyGreeting() { toast(pick(NEWYEAR_GREETINGS), 3000); }
+function snowToggle() {
+  settings.snow = !settings.snow;
+  document.body.dataset.snow = settings.snow ? 'on' : 'off';
+  store.set('snow', settings.snow ? '1' : '0');
+  initParticles();
+  syncCC();
+  tick();
+}
+function snowOn()  { if (!settings.snow) snowToggle(); }
+function snowOff() { if (settings.snow)  snowToggle(); }
+
+/* ============================================================
+   ПОГОДА
+   ============================================================ */
 function weatherIcon(c) {
   if (c === 0) return '☀️'; if (c <= 3) return '⛅'; if (c <= 48) return '🌫';
   if (c <= 67) return '🌧'; if (c <= 77) return '🌨'; if (c <= 82) return '🌧'; return '🌩';
@@ -561,6 +905,7 @@ async function fetchWeather(lat = 55.75, lon = 37.61) {
   try {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto`);
     const d = await res.json();
+    if (!d.current_weather || !d.daily) throw new Error('bad response');
     const t = Math.round(d.current_weather.temperature);
     $('weatherChip').textContent = `${weatherIcon(d.current_weather.weathercode)} ${t > 0 ? '+' : ''}${t}°`;
     store.set('weatherCache', JSON.stringify({
@@ -570,7 +915,7 @@ async function fetchWeather(lat = 55.75, lon = 37.61) {
     }));
   } catch {
     const c = store.get('weatherCache', '');
-    if (c) $('weatherChip').textContent = JSON.parse(c).chip;
+    if (c) { try { $('weatherChip').textContent = JSON.parse(c).chip; } catch {} }
   }
 }
 function initWeather() {
@@ -590,12 +935,14 @@ function initWeather() {
     if (fc.style.display === 'block') { fc.style.display = 'none'; return; }
     const cache = store.get('weatherCache', '');
     if (!cache) { toast('Прогноз пока не загружен'); return; }
-    const c = JSON.parse(cache);
-    fc.innerHTML = '<b style="font-size:1.8vh;">Прогноз на 3 дня</b>' + c.days.map(d =>
-      `<div style="display:flex;gap:2vw;align-items:center;font-size:1.6vh;padding:.6vh 0;color:var(--dim);">
-       <b style="color:var(--text);min-width:8vh;">${new Date(d.dt).toLocaleDateString('ru-RU',{weekday:'short'})}</b>
-       <span>${weatherIcon(d.w)}</span><span>${d.lo}° … <b style="color:var(--text)">${d.hi}°</b></span></div>`).join('');
-    fc.style.display = 'block';
+    try {
+      const c = JSON.parse(cache);
+      fc.innerHTML = '<b style="font-size:1.8vh;">Прогноз на 3 дня</b>' + c.days.map(d =>
+        `<div style="display:flex;gap:2vw;align-items:center;font-size:1.6vh;padding:.6vh 0;color:var(--dim);">
+         <b style="color:var(--text);min-width:8vh;">${new Date(d.dt).toLocaleDateString('ru-RU',{weekday:'short'})}</b>
+         <span>${weatherIcon(d.w)}</span><span>${d.lo}° … <b style="color:var(--text)">${d.hi}°</b></span></div>`).join('');
+      fc.style.display = 'block';
+    } catch { toast('Прогноз повреждён'); }
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(p => {
       const la = p.coords.latitude.toFixed(2), lo = p.coords.longitude.toFixed(2);
@@ -605,14 +952,17 @@ function initWeather() {
     }, () => {}, { timeout: 8000 });
   };
 }
+const refreshWeather = () => initWeather();
 
-/* ЧАСЫ */
+/* ============================================================
+   ЧАСЫ
+   ============================================================ */
 function fmtTime(d, withSec = false) {
   let h = d.getHours(), s = '';
   if (!settings.format24) { s = h >= 12 ? ' PM' : ' AM'; h = h % 12 || 12; }
-  const hh = settings.format24 ? String(h).padStart(2,'0') : String(h);
-  const sec = withSec ? `<span class="sec">${String(d.getSeconds()).padStart(2,'0')}</span>` : '';
-  return `${hh}:${String(d.getMinutes()).padStart(2,'0')}${sec}${s}`;
+  const hh = settings.format24 ? pad2(h) : String(h);
+  const sec = withSec ? `<span class="sec">${pad2(d.getSeconds())}</span>` : '';
+  return `${hh}:${pad2(d.getMinutes())}${sec}${s}`;
 }
 function tickClock() {
   const now = new Date();
@@ -622,21 +972,33 @@ function tickClock() {
     $('ssClock').textContent = fmtTime(now);
     $('ssDate').textContent = now.toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long' });
   }
+  updateNyCountdown();
 }
+const toggleTimeFormat = () => {
+  settings.format24 = !settings.format24;
+  store.set('format24', settings.format24 ? '1' : '0');
+  $('fmtSwitch').classList.toggle('on', settings.format24);
+  tickClock();
+  toast(settings.format24 ? '24-часовой формат' : '12-часовой формат');
+};
 
-/* ПРИВЕТСТВИЕ */
+/* ============================================================
+   ПРИВЕТСТВИЕ
+   ============================================================ */
 function updateGreeting() {
   const h = new Date().getHours();
   const word = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
-  $('greeting').textContent = `${word}, ${settings.name}`;
+  const ny = settings.theme === 'newyear' ? ' 🎄' : '';
+  $('greeting').textContent = `${word}, ${settings.name}${ny}`;
 }
 
-/* ЗАСТАВКА */
+/* ============================================================
+   ЗАСТАВКА
+   ============================================================ */
 function resetIdle() {
   clearTimeout(idleTimer);
   $('screensaver').classList.remove('show');
-  if (settings.ssEnabled)
-    idleTimer = setTimeout(showScreensaver, IDLE_TIMEOUT);
+  if (settings.ssEnabled) idleTimer = setTimeout(showScreensaver, IDLE_TIMEOUT);
 }
 function showScreensaver() {
   if (isModalOpen()) return;
@@ -644,8 +1006,11 @@ function showScreensaver() {
   $('ssDate').textContent = new Date().toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long' });
   $('screensaver').classList.add('show');
 }
+const hideScreensaver = () => { $('screensaver').classList.remove('show'); resetIdle(); };
 
-/* ИЗОБРАЖЕНИЯ */
+/* ============================================================
+   ИЗОБРАЖЕНИЯ
+   ============================================================ */
 function compress(file, maxSide, q, cb) {
   const r = new FileReader();
   r.onload = e => {
@@ -677,10 +1042,19 @@ $('fileAvatar').onchange = e => {
 function applyWallpaper(b) {
   const w = $('customWallpaper');
   w.style.backgroundImage = `url(${b})`; w.style.display = 'block';
-  $('aurora').style.display = 'none';
+  $('aurora').classList.remove('show');
+}
+function resetWallpaper() {
+  store.del('customWallpaper');
+  $('customWallpaper').style.display = 'none';
+  $('customWallpaper').style.backgroundImage = '';
+  $('aurora').classList.toggle('show', settings.aurora && !store.get('customWallpaper',''));
+  toast('Обои сброшены');
 }
 
-/* КАТЕГОРИИ */
+/* ============================================================
+   КАТЕГОРИИ
+   ============================================================ */
 function detectCat(pkg) {
   const p = pkg.toLowerCase();
   if (p.includes('game') || p.includes('play')) return 'game';
@@ -691,19 +1065,31 @@ function detectCat(pkg) {
 function bindCats() {
   document.querySelectorAll('.cat-chip').forEach(c => {
     c.classList.toggle('sel', c.dataset.cat === settings.cat);
-    c.onclick = () => {
-      settings.cat = c.dataset.cat;
-      store.set('cat', settings.cat);
-      document.querySelectorAll('.cat-chip').forEach(x => x.classList.toggle('sel', x === c));
-      currentIndex = 0; rebuild(); tick();
-    };
+    c.onclick = () => setCat(c.dataset.cat);
   });
 }
+function setCat(cat) {
+  settings.cat = cat;
+  store.set('cat', cat);
+  document.querySelectorAll('.cat-chip').forEach(x => x.classList.toggle('sel', x.dataset.cat === cat));
+  currentIndex = 0; gridIndex = 0;
+  rebuild();
+  tick();
+}
+const nextCat = () => {
+  const cats = [...document.querySelectorAll('.cat-chip')].map(c => c.dataset.cat);
+  const i = cats.indexOf(settings.cat);
+  setCat(cats[(i + 1) % cats.length]);
+};
 
-/* СПИСОК */
+/* ============================================================
+   СПИСОК / РЕНДЕР
+   ============================================================ */
 function buildView() {
-  let list = apps.filter(a => !a.package.startsWith('SYS_'));
-  if (settings.cat !== 'all') list = list.filter(a => detectCat(a.package) === settings.cat);
+  let list = apps.filter(a => !a.package.startsWith('SYS_') && !settings.hidden.includes(a.package));
+  if (settings.cat === 'fav')    list = list.filter(a => settings.favorites.includes(a.package));
+  else if (settings.cat === 'recent') list = list.filter(a => settings.recents.includes(a.package));
+  else if (settings.cat !== 'all')    list = list.filter(a => detectCat(a.package) === settings.cat);
   if (settings.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ru'));
   else list.sort((a,b) => (settings.usage[b.package]||0) - (settings.usage[a.package]||0));
   if (settings.favFirst)
@@ -714,21 +1100,18 @@ function buildView() {
     ...list
   ];
 }
-
 function rebuild() {
   view = buildView();
   renderCarousel(); renderGrid();
-  if (settings.view === 'grid') { gridIndex = 0; markGrid(); }
-  else { currentIndex = Math.min(currentIndex, Math.max(0, view.length - 1)); setCurrent(currentIndex); }
+  if (settings.view === 'grid') { gridIndex = clamp(gridIndex, 0, Math.max(0, view.length - 1)); markGrid(); }
+  else { currentIndex = clamp(currentIndex, 0, Math.max(0, view.length - 1)); setCurrent(currentIndex); }
 }
-
 function tileInner(app) {
   if (app.package === 'SYS_SEARCH') return '<span class="emoji">🔍</span>';
   if (app.package === 'SYS_SETTINGS') return '<span class="emoji">⚙️</span>';
-  if (app.icon && app.icon.startsWith('data:image')) return `<img src="${app.icon}" alt="">`;
+  if (app.icon && app.icon.startsWith('data:image')) return `<img src="${escapeHtml(app.icon)}" alt="">`;
   return '<span class="emoji">📱</span>';
 }
-
 function renderCarousel() {
   const c = $('carousel'); c.innerHTML = '';
   view.forEach((app, i) => {
@@ -743,14 +1126,13 @@ function renderCarousel() {
     c.appendChild(t);
   });
 }
-
 function renderGrid() {
   const g = $('appGrid'); g.innerHTML = '';
   view.forEach((app, i) => {
     const it = document.createElement('div');
     it.className = 'grid-item'; it.tabIndex = -1;
     it.innerHTML = (app.icon && app.icon.startsWith('data:image'))
-      ? `<img src="${app.icon}">` : `<div class="ph">${app.package.startsWith('SYS_') ? (app.package==='SYS_SEARCH'?'🔍':'⚙️') : '📱'}</div>`;
+      ? `<img src="${escapeHtml(app.icon)}">` : `<div class="ph">${app.package.startsWith('SYS_') ? (app.package==='SYS_SEARCH'?'🔍':'⚙️') : '📱'}</div>`;
     const p = document.createElement('p'); p.textContent = app.name; it.appendChild(p);
     if (settings.favorites.includes(app.package)) {
       const s = document.createElement('div'); s.className = 'fav-star'; s.textContent = '⭐';
@@ -766,7 +1148,6 @@ function markGrid() {
   if (el) el.scrollIntoView({ block: 'nearest' });
   updateHero(view[gridIndex]);
 }
-
 function updateHero(app) {
   if (!app) return;
   $('heroIcon').innerHTML = tileInner(app);
@@ -780,14 +1161,12 @@ function updateHero(app) {
   document.documentElement.style.setProperty('--ambient-color', appColor(app.package || 'sys'));
   $('sectionLabel').textContent = app.package.startsWith('SYS_') ? 'Сервисы' : 'Все приложения';
 }
-
 function setCurrent(i) {
   if (!view.length) return;
-  currentIndex = Math.max(0, Math.min(i, view.length - 1));
+  currentIndex = clamp(i, 0, view.length - 1);
   const app = view[currentIndex];
   tick();
   updateHero(app);
-
   const tiles = $('carousel').querySelectorAll('.tile');
   tiles.forEach((t, idx) => t.classList.toggle('active', idx === currentIndex));
   const active = tiles[currentIndex];
@@ -796,29 +1175,37 @@ function setCurrent(i) {
     $('carousel').style.transform = `translateX(${-offset}px)`;
     const bg = $('bgAmbient');
     if (bg && settings.ambient) {
-      const shift = Math.max(-6, Math.min(6, (offset / window.innerWidth) * -4));
+      const shift = clamp((offset / window.innerWidth) * -4, -6, 6);
       bg.style.transform = `translate(calc(-50% + ${shift}vw), -50%)`;
     }
   }
-  if (view[currentIndex]) store.set('lastApp', view[currentIndex].package);
 }
+const moveCarouselLeft  = () => setCurrent(currentIndex - 1);
+const moveCarouselRight = () => setCurrent(currentIndex + 1);
+const moveCarouselFirst = () => setCurrent(0);
+const moveCarouselLast  = () => setCurrent(view.length - 1);
 
-/* ЗАПУСК с zoom-анимацией */
+/* ============================================================
+   ЗАПУСК
+   ============================================================ */
 function openApp(app) {
+  if (!app) return;
   if (app.package === 'SYS_SEARCH') { openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); return; }
   if (app.package === 'SYS_SETTINGS') { openModal('settingsMenu'); return; }
-  tick(660);
+  beepOk();
   pushRecent(app);
   const hero = $('heroIcon');
   hero.classList.add('zooming');
   setTimeout(() => {
     hero.classList.remove('zooming');
-    if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
-    else toast(`Запуск: ${app.name}`);
+    try {
+      if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
+      else toast(`Запуск: ${app.name}`);
+    } catch { toast(`Не удалось запустить ${app.name}`); beepError(); }
   }, 220);
 }
 function pushRecent(app) {
-  settings.recents = [app.package, ...settings.recents.filter(p => p !== app.package)].slice(0, 8);
+  settings.recents = [app.package, ...settings.recents.filter(p => p !== app.package)].slice(0, 12);
   store.set('recents', JSON.stringify(settings.recents));
   settings.usage[app.package] = (settings.usage[app.package] || 0) + 1;
   store.set('usage', JSON.stringify(settings.usage));
@@ -828,28 +1215,44 @@ function toggleFavorite(pkg) {
   if (i >= 0) settings.favorites.splice(i, 1); else settings.favorites.push(pkg);
   store.set('favorites', JSON.stringify(settings.favorites));
   rebuild();
+  return settings.favorites.includes(pkg);
 }
+function hideApp(pkg) {
+  if (!settings.hidden.includes(pkg)) settings.hidden.push(pkg);
+  store.set('hidden', JSON.stringify(settings.hidden));
+  rebuild();
+  toast('Приложение скрыто');
+}
+function unhideAll() {
+  settings.hidden = []; store.set('hidden', '[]'); rebuild(); toast('Все приложения возвращены');
+}
+
+/* ============================================================
+   ПОИСК
+   ============================================================ */
 function renderSearch(q) {
   const s = q.trim().toLowerCase(), box = $('searchResults'); box.innerHTML = '';
-  const hits = s ? apps.filter(a => a.name.toLowerCase().includes(s))
+  const hits = s ? apps.filter(a => a.name.toLowerCase().includes(s) && !settings.hidden.includes(a.package))
                  : apps.filter(a => settings.recents.includes(a.package));
   if (!hits.length) {
     box.innerHTML = `<div style="color:var(--dim);font-size:1.6vh;padding:2vh 0;">${s ? 'Ничего не найдено' : 'Недавно запущенных пока нет'}</div>`;
     return;
   }
-  hits.slice(0, 12).forEach(app => {
+  hits.slice(0, 16).forEach(app => {
     const h = document.createElement('div');
     h.className = 'search-hit'; h.tabIndex = 0;
-    h.innerHTML = (app.icon && app.icon.startsWith('data:image') ? `<img src="${app.icon}">` : '<span>📱</span>') + `<span>${app.name}</span>`;
+    h.innerHTML = (app.icon && app.icon.startsWith('data:image') ? `<img src="${escapeHtml(app.icon)}">` : '<span>📱</span>') + `<span>${escapeHtml(app.name)}</span>`;
     h.onclick = () => { closeModals(); openApp(app); };
     box.appendChild(h);
   });
 }
 $('searchInput').addEventListener('input', e => renderSearch(e.target.value));
 
-/* МЕНЮ ПРИЛОЖЕНИЯ */
+/* ============================================================
+   МЕНЮ ПРИЛОЖЕНИЯ
+   ============================================================ */
 function openAppMenu(app) {
-  if (app.package.startsWith('SYS_')) return;
+  if (!app || app.package.startsWith('SYS_')) return;
   contextApp = app;
   $('appMenuTitle').textContent = app.name;
   $('ctxFavText').textContent = settings.favorites.includes(app.package) ? 'Убрать из избранного' : 'В избранное';
@@ -857,16 +1260,18 @@ function openAppMenu(app) {
 }
 $('ctxLaunch').onclick = () => { if (contextApp) { closeModals(); openApp(contextApp); } };
 $('ctxFav').onclick = () => {
-  if (contextApp) {
-    toggleFavorite(contextApp.package);
-    toast(settings.favorites.includes(contextApp.package) ? 'Добавлено в избранное ⭐' : 'Убрано из избранного');
-    closeModals();
-  }
+  if (!contextApp) return;
+  const added = toggleFavorite(contextApp.package);
+  toast(added ? 'Добавлено в избранное ⭐' : 'Убрано из избранного');
+  closeModals();
 };
-$('ctxInfo').onclick = () => { if (contextApp) { toast(`${contextApp.name} · ${contextApp.package}`); closeModals(); } };
+$('ctxInfo').onclick = () => { if (contextApp) { toast(`${contextApp.name} · ${contextApp.package}`, 3500); closeModals(); } };
+$('ctxHide').onclick = () => { if (contextApp) { hideApp(contextApp.package); closeModals(); } };
 $('ctxClose').onclick = closeModals;
 
-/* НАСТРОЙКИ */
+/* ============================================================
+   НАСТРОЙКИ
+   ============================================================ */
 $('nameInput').value = settings.name;
 $('nameInput').onchange = e => {
   settings.name = e.target.value.trim() || 'Друг';
@@ -875,21 +1280,23 @@ $('nameInput').onchange = e => {
   if (!store.get('customAvatar', '')) $('avatarImg').textContent = settings.name.charAt(0).toUpperCase();
   toast('Имя сохранено');
 };
-
-function refreshSwatches() {
-  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('sel', s.dataset.theme === settings.theme));
-}
 document.querySelectorAll('.swatch').forEach(s => {
-  s.onclick = () => { settings.theme = s.dataset.theme; document.body.dataset.theme = settings.theme; store.set('theme', settings.theme); refreshSwatches(); tick(); };
+  s.onclick = () => { applyTheme(s.dataset.theme); toast(`Тема: ${s.dataset.theme === 'newyear' ? '🎄 Новогодняя' : s.dataset.theme}`); };
 });
 function bindSwitch(id, key, after) {
   const el = $(id);
   el.classList.toggle('on', settings[key]);
-  el.onclick = () => { settings[key] = !settings[key]; el.classList.toggle('on', settings[key]); store.set(key, settings[key] ? '1' : '0'); if (after) after(); tick(); };
+  el.onclick = () => {
+    settings[key] = !settings[key];
+    el.classList.toggle('on', settings[key]);
+    store.set(key, settings[key] ? '1' : '0');
+    if (after) after();
+    tick();
+  };
 }
 bindSwitch('ambSwitch', 'ambient', () => { $('bgAmbient').classList.toggle('off', !settings.ambient); syncCC(); });
 bindSwitch('auroraSwitch', 'aurora', () => { $('aurora').classList.toggle('show', settings.aurora && !store.get('customWallpaper','')); });
-bindSwitch('snowSwitch', 'snow', () => { document.body.dataset.snow = settings.snow ? 'on' : 'off'; syncCC(); });
+bindSwitch('snowSwitch', 'snow', () => { document.body.dataset.snow = settings.snow ? 'on' : 'off'; initParticles(); syncCC(); });
 bindSwitch('sndSwitch', 'sound', syncCC);
 bindSwitch('ssSwitch', 'ssEnabled', resetIdle);
 bindSwitch('fmtSwitch', 'format24', tickClock);
@@ -898,9 +1305,7 @@ bindSwitch('favFirstSwitch', 'favFirst', rebuild);
 $('brightRange').value = settings.bright;
 $('brightRange').oninput = e => {
   settings.bright = +e.target.value;
-  applyBrightness();
-  store.set('bright', settings.bright);
-  $('ccBright').value = settings.bright;
+  applyBrightness(); store.set('bright', settings.bright); syncCC();
 };
 
 function bindSeg(id, key, after) {
@@ -911,7 +1316,8 @@ function bindSeg(id, key, after) {
       settings[key] = d.dataset[key];
       seg.querySelectorAll('div').forEach(x => x.classList.toggle('sel', x === d));
       store.set(key, settings[key]);
-      if (after) after(); tick();
+      if (after) after();
+      tick();
     };
   });
 }
@@ -923,17 +1329,19 @@ function applyView() {
   const carouselMode = settings.view === 'carousel';
   $('carouselWrap').style.display = carouselMode ? 'flex' : 'none';
   $('gridWrap').classList.toggle('show', !carouselMode);
-  if (carouselMode) setCurrent(currentIndex); else { gridIndex = 0; markGrid(); }
+  if (carouselMode) setCurrent(currentIndex); else markGrid();
 }
+const toggleView = () => {
+  settings.view = settings.view === 'grid' ? 'carousel' : 'grid';
+  store.set('view', settings.view);
+  bindSeg('viewSeg', 'view', null);
+  applyView();
+  toast(settings.view === 'grid' ? 'Сетка' : 'Карусель');
+};
 
 $('btnWallpaper').onclick = () => $('fileWallpaper').click();
 $('btnAvatar').onclick = () => $('fileAvatar').click();
-$('btnResetWall').onclick = () => {
-  store.del('customWallpaper');
-  $('customWallpaper').style.display = 'none';
-  $('aurora').classList.toggle('show', settings.aurora);
-  toast('Обои сброшены');
-};
+$('btnResetWall').onclick = resetWallpaper;
 $('btnAndroid').onclick = () => { if (window.AndroidBridge.openSettings) AndroidBridge.openSettings(); else toast('Мост недоступен'); };
 $('btnFullscreen').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -941,122 +1349,241 @@ $('btnFullscreen').onclick = () => {
 };
 $('btnAbout').onclick = () => openModal('aboutMenu');
 $('aboutClose').onclick = closeModals;
+$('btnExport').onclick = () => {
+  const data = {};
+  store.keys().forEach(k => { if (k.startsWith('ml_') || ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','cat','favorites','recents','usage','hidden'].includes(k)) data[k] = store.get(k, ''); });
+  download(`morozlauncher-backup-${todayStr()}.json`, JSON.stringify(data, null, 2));
+  toast('Экспорт готов');
+};
+$('btnImport').onclick = () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'application/json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        Object.entries(data).forEach(([k, v]) => store.set(k, v));
+        toast('Импорт выполнен. Перезагрузка…');
+        setTimeout(() => location.reload(), 1200);
+      } catch { toast('Неверный файл'); beepError(); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+};
 $('btnResetAll').onclick = () => {
-  ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','cat','favorites','recents','usage','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp']
+  ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','cat','favorites','recents','usage','hidden','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp']
     .forEach(k => store.del(k));
   toast('Сброшено. Перезагрузка…');
   setTimeout(() => location.reload(), 1200);
 };
 $('btnClose').onclick = closeModals;
 
-/* ВЕРХНЯЯ НАВИГАЦИЯ */
-$('navHome').onclick = () => { settings.view = 'carousel'; store.set('view','carousel'); bindSeg('viewSeg','view',null); applyView(); closeModals(); tick(); };
-$('navSearch').onclick = () => { closeModals(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); tick(); };
+/* ============================================================
+   ВЕРХНЯЯ НАВИГАЦИЯ
+   ============================================================ */
+$('navHome').onclick     = () => { settings.view = 'carousel'; store.set('view','carousel'); bindSeg('viewSeg','view',null); applyView(); closeModals(); beepHome(); };
+$('navSearch').onclick   = () => { closeModals(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); tick(); };
 $('navSettings').onclick = () => { closeModals(); openModal('settingsMenu'); tick(); };
-$('navPower').onclick = () => { closeModals(); openModal('powerMenu'); tick(); };
+$('navPower').onclick    = () => { closeModals(); openModal('powerMenu'); tick(); };
+$('batteryChip').onclick = () => { const b = AndroidBridge.getBattery?.() ?? -1; toast(b > 0 ? `Батарея: ${b}%` : 'Уровень батареи недоступен'); };
 
-/* ЦЕНТР УПРАВЛЕНИЯ */
+/* ============================================================
+   ЦЕНТР УПРАВЛЕНИЯ
+   ============================================================ */
 function syncCC() {
   $('ccAmb').classList.toggle('on', settings.ambient);
   $('ccSnow').classList.toggle('on', settings.snow);
   $('ccSnd').classList.toggle('on', settings.sound);
+  $('ccNewYear').classList.toggle('on', settings.theme === 'newyear');
   $('ccBright').value = settings.bright;
+  $('ambSwitch').classList.toggle('on', settings.ambient);
+  $('auroraSwitch').classList.toggle('on', settings.aurora);
+  $('snowSwitch').classList.toggle('on', settings.snow);
+  $('sndSwitch').classList.toggle('on', settings.sound);
+  $('ssSwitch').classList.toggle('on', settings.ssEnabled);
+  $('fmtSwitch').classList.toggle('on', settings.format24);
+  $('favFirstSwitch').classList.toggle('on', settings.favFirst);
+  $('brightRange').value = settings.bright;
 }
 $('ccBright').oninput = e => {
   settings.bright = +e.target.value;
-  applyBrightness();
-  store.set('bright', settings.bright);
-  $('brightRange').value = settings.bright;
+  applyBrightness(); store.set('bright', settings.bright); syncCC();
 };
-$('ccAmb').onclick = () => { settings.ambient = !settings.ambient; $('bgAmbient').classList.toggle('off', !settings.ambient); store.set('ambient', settings.ambient ? '1':'0'); syncCC(); };
-$('ccSnow').onclick = () => { settings.snow = !settings.snow; document.body.dataset.snow = settings.snow ? 'on':'off'; store.set('snow', settings.snow ? '1':'0'); syncCC(); tick(); };
-$('ccSnd').onclick = () => { settings.sound = !settings.sound; store.set('sound', settings.sound ? '1':'0'); syncCC(); };
+$('ccAmb').onclick   = () => { settings.ambient = !settings.ambient; $('bgAmbient').classList.toggle('off', !settings.ambient); store.set('ambient', settings.ambient ? '1':'0'); syncCC(); };
+$('ccSnow').onclick  = snowToggle;
+$('ccSnd').onclick   = () => { settings.sound = !settings.sound; store.set('sound', settings.sound ? '1':'0'); syncCC(); };
+$('ccNewYear').onclick = toggleNewYearTheme;
 $('ccSleep').onclick = () => { closeModals(); showScreensaver(); };
 $('ccClose').onclick = closeModals;
 
-/* ПИТАНИЕ */
-$('pwSleep').onclick = () => { closeModals(); showScreensaver(); };
+/* ============================================================
+   ПИТАНИЕ
+   ============================================================ */
+$('pwSleep').onclick  = () => { closeModals(); showScreensaver(); };
 $('pwReload').onclick = () => location.reload();
-$('pwClose').onclick = closeModals;
+$('pwClose').onclick  = closeModals;
 
-/* ПУЛЬТ */
+/* ============================================================
+   КЛАВИАТУРА / ПУЛЬТ
+   ============================================================ */
 function moveModalFocus(modal, key) {
-  const f = [...modal.querySelectorAll('.menu-btn, .swatch, .row input, .switch, .seg div, .cat-chip')].filter(el => el.offsetParent !== null);
+  const f = [...modal.querySelectorAll('.menu-btn, .swatch, .row input, .switch, .seg div, .cat-chip, .search-hit')]
+    .filter(el => el.offsetParent !== null);
+  if (!f.length) return;
   const i = f.indexOf(document.activeElement);
-  let n = Math.max(0, i);
+  let n = i < 0 ? 0 : i;
   if (key === 'ArrowRight') n = Math.min(i + 1, f.length - 1);
   if (key === 'ArrowLeft')  n = Math.max(i - 1, 0);
   if (key === 'ArrowDown')  n = Math.min(i + 4, f.length - 1);
   if (key === 'ArrowUp')    n = Math.max(i - 4, 0);
+  if (i < 0) n = 0;
   f[n].focus();
+  f[n].scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
-
 function setupControls() {
   document.addEventListener('keydown', e => {
     resetIdle();
-    if ($('screensaver').classList.contains('show')) { $('screensaver').classList.remove('show'); e.preventDefault(); return; }
+    if ($('screensaver').classList.contains('show')) { hideScreensaver(); e.preventDefault(); return; }
+    if ($('osk').classList.contains('show')) return; // OSK обрабатывает сама
 
     const modal = document.querySelector('.modal-overlay.show');
     if (modal) {
       if (e.key === 'Escape' || e.key === 'Backspace' || e.keyCode === 4) { closeModals(); e.preventDefault(); return; }
       if (modal.id === 'searchMenu') return;
       if (['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)) { moveModalFocus(modal, e.key); e.preventDefault(); return; }
-      if (e.key === 'Enter') { if (document.activeElement) document.activeElement.click(); e.preventDefault(); return; }
+      if (e.key === 'Enter') { if (document.activeElement && document.activeElement.click) document.activeElement.click(); e.preventDefault(); return; }
       return;
     }
 
     if (settings.view === 'grid') {
-      const cols = 6;
+      const el = $('appGrid').querySelector('.grid-item');
+      const cols = el ? Math.max(1, Math.floor($('appGrid').clientWidth / el.clientWidth)) : 6;
       if (e.key === 'ArrowRight') { gridIndex = Math.min(gridIndex + 1, view.length - 1); markGrid(); tick(); }
       if (e.key === 'ArrowLeft')  { gridIndex = Math.max(gridIndex - 1, 0); markGrid(); tick(); }
       if (e.key === 'ArrowDown')  { gridIndex = Math.min(gridIndex + cols, view.length - 1); markGrid(); tick(); }
       if (e.key === 'ArrowUp')    { gridIndex = Math.max(gridIndex - cols, 0); markGrid(); tick(); }
       if (e.key === 'Enter' && view[gridIndex]) openApp(view[gridIndex]);
       if (e.key === 'Backspace' || e.key === 'Escape' || e.keyCode === 4) { if (view[gridIndex]) openAppMenu(view[gridIndex]); }
-      if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { settings.view='carousel'; store.set('view','carousel'); applyView(); }
+      if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { toggleView(); }
       if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { syncCC(); openModal('ctrlCenter'); }
       e.preventDefault(); return;
     }
 
     switch (e.key) {
-      case 'ArrowLeft':  e.preventDefault(); setCurrent(currentIndex - 1); break;
-      case 'ArrowRight': e.preventDefault(); setCurrent(currentIndex + 1); break;
+      case 'ArrowLeft':  e.preventDefault(); moveCarouselLeft(); break;
+      case 'ArrowRight': e.preventDefault(); moveCarouselRight(); break;
       case 'Enter':      e.preventDefault(); if (view[currentIndex]) openApp(view[currentIndex]); break;
       case 'Backspace': case 'Escape':
         if (view[currentIndex] && !view[currentIndex].package.startsWith('SYS_')) openAppMenu(view[currentIndex]);
         break;
+      case 'Home':  e.preventDefault(); moveCarouselFirst(); break;
+      case 'End':   e.preventDefault(); moveCarouselLast();  break;
+      case '+': case '=': e.preventDefault(); brightUp(); break;
+      case '-': case '_': e.preventDefault(); brightDown(); break;
       default:
         if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { e.preventDefault(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); }
-        if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); settings.view = settings.view === 'grid' ? 'carousel' : 'grid'; store.set('view', settings.view); bindSeg('viewSeg','view',null); applyView(); }
+        if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); toggleView(); }
         if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { e.preventDefault(); syncCC(); openModal('ctrlCenter'); }
+        if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') { e.preventDefault(); toggleNewYearTheme(); nyGreeting(); }
+        if (e.key === 't' || e.key === 'T' || e.key === 'е' || e.key === 'Е') { e.preventDefault(); nextTheme(); }
+        if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { e.preventDefault(); if (view[currentIndex]) { const a = toggleFavorite(view[currentIndex].package); toast(a ? 'В избранном ⭐' : 'Убрано'); } }
+        if (e.key === 'd' || e.key === 'D' || e.key === 'в' || e.key === 'В') { e.preventDefault(); moveCarouselFirst(); }
+        if (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') { e.preventDefault(); moveCarouselLast(); }
+        if (e.key === '?') { toast('S поиск · G сетка · C центр · N НГ · T тема · F избранное · +/- яркость · Home/End край', 4500); }
     }
   });
+
+  ['pointerdown','touchstart'].forEach(ev =>
+    document.addEventListener(ev, resetIdle, { passive: true })
+  );
 }
 
-/* ЧАСТИЦЫ: генерируем в JS с инлайн-переменными */
+/* Нативная кнопка «Назад» */
+window.handleBack = function () {
+  if ($('osk').classList.contains('show')) { closeOsk(); return; }
+  if ($('screensaver').classList.contains('show')) { hideScreensaver(); return; }
+  if (isModalOpen()) { closeModals(); return; }
+  if (settings.view === 'grid') { toggleView(); return; }
+  /* на главной — ничего, чтобы не выкинуло из лаунчера */
+};
+
+/* ============================================================
+   ЧАСТИЦЫ
+   ============================================================ */
 function initParticles() {
   const box = $('particles');
+  if (!box) return;
   box.innerHTML = '';
-  for (let i = 0; i < 14; i++) {
+  box.classList.toggle('snow', settings.snow);
+  box.classList.toggle('spark', !settings.snow);
+  const count = settings.snow ? 28 : 14;
+  for (let i = 0; i < count; i++) {
     const p = document.createElement('i');
-    if (settings.snow) p.textContent = '❄';
+    if (settings.snow) p.textContent = pick(['❄','❅','❆','✻']);
     p.style.setProperty('--x', (Math.random() * 100) + 'vw');
-    p.style.setProperty('--dx', ((Math.random() - .5) * 10) + 'vw');
-    p.style.setProperty('--d', (settings.snow ? 14 + Math.random() * 14 : 18 + Math.random() * 20) + 's');
+    p.style.setProperty('--dx', ((Math.random() - .5) * 14) + 'vw');
+    p.style.setProperty('--d', (settings.snow ? 12 + Math.random() * 16 : 18 + Math.random() * 20) + 's');
     p.style.animationDelay = (-Math.random() * 30) + 's';
     box.appendChild(p);
   }
 }
 
-/* BOOT: PS5-анимация */
+/* ============================================================
+   ЭКРАННАЯ КЛАВИАТУРА (для ТВ без IME)
+   ============================================================ */
+let oskTarget = null, oskValue = '';
+const OSK_ROWS = [
+  '1234567890'.split(''),
+  'йцукенгшщзхъ'.split(''),
+  'фывапролджэ'.split(''),
+  'ячсмитьбю'.split('')
+];
+function openOsk(target) {
+  if (AndroidBridge.showKeyboard?.()) return; // нативный ввод
+  oskTarget = target; oskValue = target.value || '';
+  renderOsk(); $('osk').classList.add('show');
+}
+function renderOsk() {
+  $('oskText').textContent = oskValue || ' ';
+  const rows = $('oskRows'); rows.innerHTML = '';
+  OSK_ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'osk-row';
+    r.forEach(ch => {
+      const k = document.createElement('div'); k.className = 'osk-key'; k.textContent = ch; k.tabIndex = 0;
+      k.onclick = () => { oskValue += ch; renderOsk(); tick(); };
+      row.appendChild(k);
+    });
+    rows.appendChild(row);
+  });
+  const ctrl = document.createElement('div'); ctrl.className = 'osk-row';
+  [['⌫', () => { oskValue = oskValue.slice(0, -1); renderOsk(); }],
+   ['␣', () => { oskValue += ' '; renderOsk(); }],
+   ['✔', () => { if (oskTarget) { oskTarget.value = oskValue; oskTarget.dispatchEvent(new Event('change')); } closeOsk(); }],
+   ['✖', () => closeOsk()]].forEach(([label, fn]) => {
+    const k = document.createElement('div'); k.className = 'osk-key'; k.textContent = label; k.tabIndex = 0;
+    k.onclick = () => { fn(); tick(); };
+    ctrl.appendChild(k);
+  });
+  rows.appendChild(ctrl);
+}
+function closeOsk() { $('osk').classList.remove('show'); oskTarget = null; }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
 function bootLetters() {
   const logo = $('bootLogo');
+  if (!logo) return;
   logo.innerHTML = 'MOROZ'.split('').map((ch, i) =>
     `<span style="animation-delay:${1.7 + i * 0.09}s">${ch}</span>`
   ).join('') + '<span style="animation-delay:2.15s;color:#4fc3ff;">TV</span>';
 }
 function bootParticles() {
   const boot = $('boot');
+  if (!boot) return;
   for (let i = 0; i < 40; i++) {
     const p = document.createElement('div');
     p.className = 'boot-particle';
@@ -1068,7 +1595,42 @@ function bootParticles() {
   }
 }
 
-/* СТАРТ */
+/* ============================================================
+   ПОСЛЕДОВАТЕЛЬНОСТЬ ЗАГРУЗКИ (защита от зависания на boot)
+   ============================================================ */
+function bootSequence() {
+  const isCold = safeSession(() => sessionStorage.getItem('ml_booted'), null) === null;
+  if (!isCold) {
+    $('boot')?.remove();
+    startMainApp();
+    return;
+  }
+
+  try { bootLetters(); } catch (e) { console.warn('bootLetters:', e); }
+  try { bootParticles(); } catch (e) { console.warn('bootParticles:', e); }
+  if (settings.sound) { try { tick(440); } catch {} }
+
+  setTimeout(() => {
+    try {
+      $('boot')?.classList.add('fade-out');
+      startMainApp();
+    } catch (e) {
+      console.error('startMainApp failed:', e);
+      $('boot')?.remove();               // даже если упало — boot убираем
+      $('main')?.classList.remove('hidden');
+      try { toast('Ошибка запуска: ' + (e?.message || e), 5000); } catch {}
+    } finally {
+      setTimeout(() => $('boot')?.remove(), 700);
+      safeSession(() => sessionStorage.setItem('ml_booted', '1'));
+    }
+  }, 3400);
+}
+
+window.addEventListener('load', bootSequence);
+
+/* ============================================================
+   СТАРТ
+   ============================================================ */
 function startMainApp() {
   $('main').classList.remove('hidden');
 
@@ -1087,21 +1649,32 @@ function startMainApp() {
 
   document.body.dataset.snow = settings.snow ? 'on' : 'off';
   $('bgAmbient').classList.toggle('off', !settings.ambient);
+  document.body.dataset.theme = settings.theme;
   initParticles();
+  if (settings.theme === 'newyear') buildGarland();
+  updateNyCountdown();
 
-  if (window.AndroidBridge.getApps) {
-    try { apps = JSON.parse(AndroidBridge.getApps()) || []; } catch { apps = []; }
+  /* Безопасный разбор списка приложений — мост может вернуть null/битый JSON */
+  try {
+    const raw = AndroidBridge.getApps?.() ?? '[]';
+    const parsed = JSON.parse(raw);
+    apps = Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    console.warn('getApps failed:', e);
+    apps = [];
   }
 
   refreshSwatches();
   bindCats();
   syncCC();
-  applyView();
   rebuild();
+  applyView();
   const last = store.get('lastApp', '');
-  const li = view.findIndex(x => x.package === last);
-  currentIndex = li >= 0 ? li : 0;
-  if (settings.view === 'carousel') setCurrent(currentIndex);
+  if (last && !last.startsWith('SYS_')) {
+    const li = view.findIndex(x => x.package === last);
+    currentIndex = li >= 0 ? li : 0;
+    if (settings.view === 'carousel') setCurrent(currentIndex);
+  }
 
   updateGreeting();
   setInterval(updateGreeting, 60000);
@@ -1112,17 +1685,6 @@ function startMainApp() {
   setupControls();
   resetIdle();
 }
-
-window.addEventListener('load', () => {
-  bootLetters();
-  bootParticles();
-  if (settings.sound) tick(440);
-  setTimeout(() => {
-    $('boot').classList.add('fade-out');
-    startMainApp();
-    setTimeout(() => $('boot').remove(), 700);
-  }, 3400);
-});
 </script>
 </body>
 </html>
