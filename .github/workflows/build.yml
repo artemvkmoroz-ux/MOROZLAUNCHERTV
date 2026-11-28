@@ -8,25 +8,36 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repo
+      # 1. Забираем код из репозитория
+      - name: Checkout
         uses: actions/checkout@v4
 
+      # 2. Ставим Java 17 — она нужна для Android-сборки
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      # 3. Ставим Gradle нужной версии (папку gradle/wrapper не требует)
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.9
+
+      # 4. Делаем gradlew исполняемым — без этого будет твоя ошибка с chmod
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # 5. Собираем debug APK
       - name: Build APK
-        run: ./gradlew :app:assembleDebug
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Upload artifact
+      # 6. Кладём готовый APK в артефакты, чтобы скачать
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MorozLauncherTV-Debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          
