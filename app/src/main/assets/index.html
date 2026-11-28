@@ -2,255 +2,328 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>MorozLauncherTV</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
-  :root {
-    --accent:#0070d1; --accent-soft:rgba(0,112,209,.35);
-    --text:#fff; --dim:rgba(255,255,255,.55);
-    --panel:rgba(18,18,22,.92); --tile:rgba(255,255,255,.08);
-    --bright:1;
-  }
-  body[data-theme="blue"]  { --accent:#0070d1; --accent-soft:rgba(0,112,209,.35); }
-  body[data-theme="red"]   { --accent:#e50914; --accent-soft:rgba(229,9,20,.35); }
-  body[data-theme="green"] { --accent:#1db954; --accent-soft:rgba(29,185,84,.35); }
-  body[data-theme="purple"]{ --accent:#9146ff; --accent-soft:rgba(145,70,255,.35); }
-  body[data-theme="orange"]{ --accent:#ff8a00; --accent-soft:rgba(255,138,0,.35); }
-  body[data-theme="teal"]  { --accent:#00c9c8; --accent-soft:rgba(0,201,200,.35); }
-  body[data-theme="pink"]  { --accent:#ff4d8d; --accent-soft:rgba(255,77,141,.35); }
-  body[data-theme="gold"]  { --accent:#d4af37; --accent-soft:rgba(212,175,55,.35); }
-  body[data-ui="light"]    { --text:#111; --dim:rgba(0,0,0,.5); --panel:rgba(245,245,248,.95); --tile:rgba(0,0,0,.06); }
+:root {
+  --accent:#0070d1; --accent-soft:rgba(0,112,209,.35);
+  --text:#fff; --dim:rgba(255,255,255,.55);
+  --panel:rgba(16,16,22,.85); --tile:rgba(255,255,255,.08);
+  --bright:0;
+}
+body[data-theme="blue"]  { --accent:#0070d1; --accent-soft:rgba(0,112,209,.35); }
+body[data-theme="red"]   { --accent:#e50914; --accent-soft:rgba(229,9,20,.35); }
+body[data-theme="green"] { --accent:#1db954; --accent-soft:rgba(29,185,84,.35); }
+body[data-theme="purple"]{ --accent:#9146ff; --accent-soft:rgba(145,70,255,.35); }
+body[data-theme="orange"]{ --accent:#ff8a00; --accent-soft:rgba(255,138,0,.35); }
+body[data-theme="teal"]  { --accent:#00c9c8; --accent-soft:rgba(0,201,200,.35); }
+body[data-theme="pink"]  { --accent:#ff4d8d; --accent-soft:rgba(255,77,141,.35); }
+body[data-theme="gold"]  { --accent:#d4af37; --accent-soft:rgba(212,175,55,.35); }
+body[data-ui="light"]    { --text:#111; --dim:rgba(0,0,0,.55); --panel:rgba(245,245,248,.88); --tile:rgba(0,0,0,.06); }
 
-  html, body { width:100vw; height:100vh; overflow:hidden; background:#000; color:var(--text);
-    font-family:'Segoe UI',-apple-system,Roboto,sans-serif; user-select:none; position:fixed; inset:0; }
-  body[data-filter="on"] { filter: brightness(var(--bright)); }
+html, body { width:100%; height:100%; overflow:hidden; background:#000; color:var(--text);
+  font-family:'Segoe UI',-apple-system,Roboto,sans-serif; user-select:none; }
 
-  /* ===== ФОН ===== */
-  .bg-base { position:absolute; inset:0; z-index:0;
-    background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
-               radial-gradient(ellipse 100% 80% at 50% 110%, #101018 0%, #000 80%); }
-  body[data-ui="light"] .bg-base {
-    background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
-               radial-gradient(ellipse 100% 80% at 50% 110%, #dfe6f2 0%, #b9c4d6 80%); }
-  .bg-grid { position:absolute; inset:0; z-index:1; opacity:.05; pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),
-                     linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse at 50% 60%, #000 0%, transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse at 50% 60%, #000 0%, transparent 75%); }
-  .bg-ambient { position:absolute; top:34%; left:50%; width:52vw; height:52vh;
-    transform:translate(-50%,-50%); background:radial-gradient(circle, var(--accent) 0%, transparent 65%);
-    opacity:.22; z-index:1; pointer-events:none; transition:transform .4s ease-out, opacity .4s; }
-  .bg-ambient.off { display:none; }
-  #customWallpaper { position:absolute; inset:0; z-index:0; background-size:cover;
-    background-position:center; display:none; opacity:.28; }
-  .particles { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
-  .particles i { position:absolute; width:.5vh; height:.5vh; border-radius:50%;
-    background:rgba(255,255,255,.5); left:var(--x); top:110%;
-    animation:drift var(--d) linear infinite; }
-  @keyframes drift { 0%{transform:translate(0,0);opacity:0} 10%{opacity:.5} 90%{opacity:.3}
-    100%{transform:translate(var(--dx),-115vh);opacity:0} }
+/* Яркость через оверлей вместо filter на body (не бьёт по FPS и не ломает fixed-элементы) */
+#dim-overlay { position:fixed; inset:0; z-index:1500; background:#000;
+  opacity:var(--bright); pointer-events:none; }
 
-  /* ===== ЗАГРУЗКА ===== */
-  #splash { position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:3vh; background:#000; }
-  .splash-logo { font-size:2.6vh; font-weight:200; letter-spacing:2.5vh; color:#fff; opacity:.9; }
-  .splash-bar { width:14vw; height:3px; border-radius:3px; overflow:hidden; background:rgba(255,255,255,.12); }
-  .splash-bar i { display:block; height:100%; width:40%; border-radius:3px; background:var(--accent);
-    animation:load 1.2s ease-in-out infinite; }
-  @keyframes load { 0%{margin-left:-40%} 100%{margin-left:100%} }
+/* ===== ФОН ===== */
+.bg-base { position:absolute; inset:0; z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
+             radial-gradient(ellipse 100% 80% at 50% 110%, #101018 0%, #000 80%); }
+body[data-ui="light"] .bg-base {
+  background:radial-gradient(ellipse 80% 60% at 50% 25%, var(--accent-soft) 0%, transparent 65%),
+             radial-gradient(ellipse 100% 80% at 50% 110%, #dfe6f2 0%, #b9c4d6 80%); }
 
-  /* ===== ВЕРХ ===== */
-  .topbar { position:absolute; top:0; width:100%; height:9vh; display:flex;
-    align-items:center; justify-content:space-between; padding:0 4vw; z-index:20; }
-  .logo-mini { font-size:1.8vh; font-weight:300; letter-spacing:.3vh; color:var(--dim);
-    padding:.8vh 1.4vw; border:1px solid rgba(128,128,128,.3); border-radius:999px; cursor:pointer; }
-  .top-right { display:flex; align-items:center; gap:2vw; }
-  .chip { display:flex; align-items:center; gap:.6vw; font-size:1.7vh; color:var(--dim);
-    padding:.8vh 1.3vw; border-radius:999px; background:var(--tile); cursor:pointer; }
-  .chip:hover, .chip:focus { background:rgba(128,128,128,.25); outline:none; box-shadow:0 0 0 2px var(--accent); }
-  .clock-box { text-align:right; line-height:1.15; }
-  .clock { font-size:2.6vh; font-weight:200; font-variant-numeric:tabular-nums; }
-  .date { font-size:1.3vh; color:var(--dim); }
-  .avatar { width:5vh; height:5vh; border-radius:50%;
-    background:linear-gradient(135deg, var(--accent), #1a1a1e);
-    display:flex; align-items:center; justify-content:center; font-size:2vh; font-weight:700;
-    background-size:cover; background-position:center; border:2px solid rgba(255,255,255,.85); }
+/* Аврора-волны */
+.aurora { position:absolute; inset:-20%; z-index:1; opacity:.5; pointer-events:none;
+  filter:blur(60px); display:none; }
+.aurora.show { display:block; }
+.aurora i { position:absolute; border-radius:50%; opacity:.35; }
+.aurora i:nth-child(1) { width:60vw; height:40vh; background:var(--accent);
+  top:10%; left:-10%; animation:aur1 14s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width:50vw; height:35vh; background:#4a3aff;
+  top:30%; right:-10%; animation:aur2 18s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width:70vw; height:30vh; background:#00d4ff;
+  bottom:5%; left:15%; animation:aur3 22s ease-in-out infinite alternate; }
+@keyframes aur1 { to { transform:translate(20vw,10vh) scale(1.3); } }
+@keyframes aur2 { to { transform:translate(-15vw,-8vh) scale(1.2); } }
+@keyframes aur3 { to { transform:translate(-20vw,5vh) scale(1.4); } }
 
-  /* ===== ПРЕДСКАЗАНИЕ ===== */
-  #forecast { position:absolute; top:11vh; right:4vw; z-index:20; display:none;
-    background:var(--panel); border:1px solid rgba(128,128,128,.25); border-radius:1.6vh;
-    padding:2vh 2vw; box-shadow:0 20px 50px rgba(0,0,0,.6); }
-  #forecast.show { display:block; }
-  .fc-row { display:flex; gap:2vw; align-items:center; font-size:1.6vh; padding:.6vh 0; color:var(--dim); }
-  .fc-row b { color:var(--text); min-width:8vh; }
+.bg-ambient { position:absolute; top:34%; left:50%; width:52vw; height:52vh;
+  transform:translate(-50%,-50%); background:radial-gradient(circle, var(--ambient-color, var(--accent)) 0%, transparent 65%);
+  opacity:.25; z-index:2; pointer-events:none; transition:transform .4s ease-out, background .8s; }
+.bg-ambient.off { display:none; }
+#customWallpaper { position:absolute; inset:0; z-index:0; background-size:cover;
+  background-position:center; display:none; opacity:.28; }
 
-  /* ===== ЦЕНТР ===== */
-  .hero-halo { position:absolute; top:36%; left:50%; transform:translate(-50%,-50%);
-    width:30vh; height:30vh; border-radius:50%;
-    background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-    z-index:9; pointer-events:none; }
-  .center-stage { position:absolute; top:36%; left:50%; transform:translate(-50%,-50%);
-    display:flex; flex-direction:column; align-items:center; gap:2.2vh; z-index:10;
-    pointer-events:none; text-align:center; max-width:60vw; }
-  .hero-icon { width:19vh; height:19vh; border-radius:4vh; display:flex; align-items:center;
-    justify-content:center; background:var(--tile); box-shadow:0 25px 60px rgba(0,0,0,.9),
-    0 0 0 1px rgba(128,128,128,.2); overflow:hidden; }
-  .hero-icon img { width:86%; height:86%; object-fit:contain; }
-  .hero-icon span { font-size:9vh; }
-  .hero-name { font-size:4vh; font-weight:200; letter-spacing:1.5px; text-shadow:0 2px 14px rgba(0,0,0,.6); }
-  .hero-sub { font-size:1.5vh; color:var(--dim); font-variant-numeric:tabular-nums; max-width:46vw;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .hero-badges { display:flex; gap:1vw; }
-  .badge { font-size:1.3vh; padding:.5vh 1vw; border-radius:999px; background:var(--tile);
-    color:var(--dim); border:1px solid rgba(128,128,128,.2); }
-  .badge.fav { color:#ffd54a; border-color:rgba(255,213,74,.4); }
+/* Частицы / снежинки (генерируются в JS с инлайн-переменными) */
+.particles { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+.particles i { position:absolute; left:var(--x, 50vw); top:110%;
+  animation:drift var(--d, 20s) linear infinite; }
+body[data-snow="off"] .particles { display:none; }
+.particles.snow i { color:#fff; font-size:1.6vh; opacity:.7; }
+.particles.spark i { width:.5vh; height:.5vh; border-radius:50%;
+  background:rgba(255,255,255,.55); }
+@keyframes drift { 0%{transform:translate(0,0);opacity:0} 10%{opacity:.7}
+  90%{opacity:.4} 100%{transform:translate(var(--dx,0),-115vh);opacity:0} }
 
-  /* ===== КАРУСЕЛЬ ===== */
-  .section-label { position:absolute; bottom:26vh; left:4vw; z-index:14; font-size:1.5vh;
-    letter-spacing:2.5px; text-transform:uppercase; color:var(--dim); }
-  .carousel-wrap { position:absolute; bottom:9vh; width:100%; height:16vh;
-    display:flex; align-items:center; z-index:15; overflow:hidden; }
-  .carousel { display:flex; align-items:center; gap:2vw; padding:0 50vw; will-change:transform; }
-  .tile { position:relative; width:8vh; height:12vh; border-radius:1.1vh; display:flex;
-    align-items:center; justify-content:center; background:var(--tile);
-    box-shadow:0 8px 20px rgba(0,0,0,.5); flex-shrink:0; overflow:hidden; opacity:.45;
-    border:2px solid transparent; cursor:pointer;
-    transition:transform .18s ease, opacity .18s ease, box-shadow .18s ease; }
-  .tile img { width:100%; height:100%; object-fit:cover; }
-  .tile span.emoji { font-size:4vh; }
-  .tile.active { opacity:1; transform:scale(1.18); border-color:#fff;
-    box-shadow:0 0 30px rgba(255,255,255,.45), 0 14px 40px rgba(0,0,0,.9); }
-  .tile .fav-star { position:absolute; top:.4vh; right:.5vh; font-size:1.7vh;
-    filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
-  .tile.sys-tile { border:2px dashed rgba(128,128,128,.4); }
-  .tile.search-tile { border:2px solid rgba(128,128,128,.3); }
+/* ===== BOOT (PS5-стиль) ===== */
+#boot { position:fixed; inset:0; z-index:2000; background:#000;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; transition:opacity .6s ease; }
+#boot.fade-out { opacity:0; pointer-events:none; }
 
-  /* ===== СЕТКА ===== */
-  .grid-wrap { position:absolute; top:10vh; bottom:8vh; left:0; width:100%; z-index:15;
-    display:none; padding:2vh 4vw; overflow-y:auto; }
-  .grid-wrap.show { display:block; }
-  .app-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:2vh 2vw; }
-  .grid-item { display:flex; flex-direction:column; align-items:center; gap:1vh; cursor:pointer;
-    padding:1vh; border-radius:1.6vh; border:2px solid transparent; }
-  .grid-item.active { border-color:#fff; background:var(--tile); }
-  .grid-item img { width:9vh; height:9vh; border-radius:2vh; object-fit:cover; }
-  .grid-item .ph { width:9vh; height:9vh; border-radius:2vh; background:var(--tile);
-    display:flex; align-items:center; justify-content:center; font-size:4.5vh; }
-  .grid-item p { font-size:1.5vh; color:var(--dim); max-width:12vw;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.boot-line { position:absolute; left:50%; top:50%; height:2px; width:0;
+  background:linear-gradient(90deg, transparent, #fff, #4fc3ff, #fff, transparent);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 18px 4px rgba(79,195,255,.8), 0 0 60px 12px rgba(0,112,209,.45);
+  animation:bootline 1.1s cubic-bezier(.4,0,.2,1) .3s forwards; }
+@keyframes bootline { 0% { width:0; opacity:0; } 40% { opacity:1; } 100% { width:88vw; opacity:1; } }
 
-  /* ===== НИЗ ===== */
-  .bottombar { position:absolute; bottom:0; width:100%; height:6vh; display:flex;
-    align-items:center; justify-content:center; z-index:20; }
-  .hints { display:flex; gap:3vw; font-size:1.4vh; color:#999; }
-  .hint { display:flex; align-items:center; gap:.5vw; }
-  .key { display:inline-flex; align-items:center; justify-content:center; min-width:2.4vh;
-    height:2.4vh; padding:0 .6vh; background:rgba(128,128,128,.2); border-radius:.8vh;
-    font-size:1.1vh; color:inherit; font-weight:600; }
-  .key.cross { background:#7da3c9; color:#fff; }
-  .key.circle { background:#d97a7a; color:#fff; }
+.boot-flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%,
+  rgba(255,255,255,.95) 0%, rgba(79,195,255,.35) 18%, transparent 55%);
+  opacity:0; animation:bootflash .5s ease-out 1.5s forwards; }
+@keyframes bootflash { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }
 
-  /* ===== МОДАЛКИ ===== */
-  .modal-overlay { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.82);
-    display:none; align-items:center; justify-content:center; }
-  .modal-overlay.show { display:flex; }
-  .modal-box { background:var(--panel); border:1px solid rgba(128,128,128,.25);
-    border-radius:2vh; padding:3.5vh 3vw; width:78vw; max-width:980px; max-height:84vh;
-    overflow-y:auto; display:flex; flex-direction:column; gap:1.6vh;
-    box-shadow:0 40px 100px rgba(0,0,0,.9); }
-  .modal-box h2 { font-size:2.4vh; font-weight:300; text-align:center;
-    border-bottom:1px solid rgba(128,128,128,.25); padding-bottom:1.6vh; }
-  .section-title { font-size:1.2vh; color:var(--dim); text-transform:uppercase;
-    letter-spacing:2px; margin-top:.6vh; }
-  .menu-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; }
-  .menu-btn { background:var(--tile); border:1px solid rgba(128,128,128,.25);
-    border-radius:1.2vh; padding:1.8vh .8vw; color:inherit; font-size:1.5vh; text-align:center;
-    cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1vh; }
-  .menu-btn span.icon { font-size:2.6vh; }
-  .menu-btn:hover, .menu-btn:focus { background:rgba(128,128,128,.25); outline:none;
-    border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
-  .menu-btn.danger { color:#ff8a8a; }
-  .swatch-row { display:flex; gap:1vw; justify-content:center; flex-wrap:wrap; }
-  .swatch { width:5vh; height:5vh; border-radius:50%; cursor:pointer; border:3px solid transparent; }
-  .swatch.sel { border-color:var(--text); }
-  .row { display:flex; align-items:center; justify-content:space-between;
-    background:var(--tile); border-radius:1.2vh; padding:1.4vh 1.6vw; font-size:1.7vh; gap:2vw; }
-  .row input[type="text"] { background:rgba(128,128,128,.15); border:1px solid rgba(128,128,128,.3);
-    color:inherit; border-radius:.8vh; padding:.9vh 1vw; font-size:1.6vh; width:46%;
-    outline:none; user-select:text; }
-  input[type="range"] { width:40%; accent-color:var(--accent); }
-  .switch { width:4.6vh; height:2.6vh; border-radius:999px; background:rgba(128,128,128,.3);
-    position:relative; cursor:pointer; flex-shrink:0; }
-  .switch::after { content:''; position:absolute; top:.3vh; left:.3vh; width:2vh; height:2vh;
-    border-radius:50%; background:#fff; transition:transform .15s; }
-  .switch.on { background:var(--accent); }
-  .switch.on::after { transform:translateX(2vh); }
-  .seg { display:flex; gap:.6vw; }
-  .seg div { padding:.8vh 1.4vw; border-radius:.9vh; background:var(--tile); cursor:pointer;
-    font-size:1.5vh; border:1px solid rgba(128,128,128,.25); }
-  .seg div.sel { border-color:var(--accent); color:var(--accent); }
-  .search-input { width:100%; padding:2vh 2vw; font-size:2.2vh; color:inherit;
-    background:var(--tile); border:1px solid rgba(128,128,128,.3); border-radius:1.2vh;
-    outline:none; user-select:text; }
-  .search-input:focus { border-color:var(--accent); }
-  .search-results { display:flex; flex-wrap:wrap; gap:1.2vw; }
-  .search-hit { display:flex; align-items:center; gap:1vw; padding:1.2vh 1.6vw;
-    border-radius:999px; cursor:pointer; background:var(--tile);
-    border:1px solid rgba(128,128,128,.2); font-size:1.6vh; }
-  .search-hit:focus, .search-hit:hover { border-color:var(--text); outline:none; }
-  .search-hit img { width:3.4vh; height:3.4vh; border-radius:.9vh; object-fit:cover; }
+.boot-logo { position:relative; z-index:2; display:flex; gap:.4vw;
+  font-size:6vh; font-weight:200; color:#fff;
+  text-shadow:0 0 26px rgba(79,195,255,.9); }
+.boot-logo span { opacity:0; animation:bootletter .5s ease forwards; }
+@keyframes bootletter { to { opacity:1; } }
 
-  .toast { position:fixed; bottom:11vh; left:50%; transform:translateX(-50%);
-    background:var(--panel); border:1px solid rgba(128,128,128,.3); padding:1.6vh 2.6vw;
-    border-radius:1.2vh; font-size:1.7vh; opacity:0; pointer-events:none; z-index:1100;
-    box-shadow:0 14px 40px rgba(0,0,0,.7); }
-  .toast.show { opacity:1; }
+.boot-sub { position:absolute; bottom:16vh; left:0; width:100%; text-align:center;
+  font-size:1.4vh; letter-spacing:.6vh; text-transform:uppercase;
+  color:rgba(255,255,255,.45); opacity:0;
+  animation:bootsub 1s ease 2.4s forwards; }
+@keyframes bootsub { to { opacity:1; } }
 
-  #screensaver { position:fixed; inset:0; z-index:800; display:none; flex-direction:column;
-    align-items:center; justify-content:center; background:#000; gap:2vh; }
-  #screensaver.show { display:flex; }
-  .ss-clock { font-size:16vh; font-weight:100; font-variant-numeric:tabular-nums; }
-  .ss-date { font-size:2.6vh; color:var(--dim); font-weight:300; }
+.boot-particle { position:absolute; width:.4vh; height:.4vh; border-radius:50%;
+  background:#bfe6ff; box-shadow:0 0 8px 2px rgba(79,195,255,.8);
+  left:50%; top:50%; opacity:0;
+  animation:bootpart .9s ease-out 1.5s forwards; }
+@keyframes bootpart {
+  0%   { transform:translate(0,0); opacity:1; }
+  100% { transform:translate(var(--px), var(--py)); opacity:0; }
+}
 
-  .hidden-input { display:none; }
-  .hidden { display:none !important; }
+/* ===== ВЕРХ ===== */
+.topbar { position:absolute; top:0; width:100%; height:10vh; display:flex;
+  align-items:center; justify-content:space-between; padding:0 4vw; z-index:30; }
+.nav-icons { display:flex; gap:2.5vw; }
+.nav-ico { width:4.6vh; height:4.6vh; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:2.2vh; background:var(--tile); cursor:pointer;
+  border:2px solid transparent; transition:all .2s; }
+.nav-ico.active, .nav-ico:hover, .nav-ico:focus { border-color:#fff; background:rgba(255,255,255,.16);
+  outline:none; box-shadow:0 0 18px var(--accent-soft); }
+.top-right { display:flex; align-items:center; gap:1.8vw; }
+.chip { display:flex; align-items:center; gap:.5vw; font-size:1.6vh; color:var(--dim);
+  padding:.8vh 1.2vw; border-radius:999px; background:var(--tile); cursor:pointer; }
+.chip:hover, .chip:focus { background:rgba(128,128,128,.25); outline:none; }
+.clock-box { text-align:right; line-height:1.1; display:flex; align-items:baseline; gap:.6vw; }
+.clock { font-size:2.8vh; font-weight:200; font-variant-numeric:tabular-nums; }
+.clock .sec { font-size:1.4vh; color:var(--dim); animation:pulse 2s infinite; }
+@keyframes pulse { 50% { opacity:.3; } }
+.date { font-size:1.3vh; color:var(--dim); }
+.avatar { width:5vh; height:5vh; border-radius:50%;
+  background:linear-gradient(135deg, var(--accent), #1a1a1e);
+  display:flex; align-items:center; justify-content:center; font-size:2vh; font-weight:700;
+  background-size:cover; background-position:center; border:2px solid rgba(255,255,255,.85); cursor:pointer; }
+
+/* ===== КАТЕГОРИИ ===== */
+.cats { position:absolute; top:11.5vh; left:4vw; z-index:20; display:flex; gap:1vw; }
+.cat-chip { padding:.9vh 1.6vw; border-radius:999px; font-size:1.5vh; background:var(--tile);
+  color:var(--dim); border:1px solid rgba(128,128,128,.2); cursor:pointer; }
+.cat-chip.sel { background:var(--accent); color:#fff; border-color:transparent;
+  box-shadow:0 4px 18px var(--accent-soft); }
+.cat-chip:focus { outline:2px solid var(--accent); outline-offset:2px; }
+
+/* ===== ЦЕНТР ===== */
+.hero-halo { position:absolute; top:37%; left:50%; transform:translate(-50%,-50%);
+  width:30vh; height:30vh; border-radius:50%;
+  background:radial-gradient(circle, var(--ambient-color, var(--accent-soft)) 0%, transparent 70%);
+  z-index:9; pointer-events:none; transition:background .8s; }
+.center-stage { position:absolute; top:37%; left:50%; transform:translate(-50%,-50%);
+  display:flex; flex-direction:column; align-items:center; gap:2vh; z-index:10;
+  pointer-events:none; text-align:center; max-width:60vw; }
+.hero-icon { width:19vh; height:19vh; border-radius:4.4vh; display:flex; align-items:center;
+  justify-content:center; background:var(--tile); overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.9), 0 0 0 1px rgba(128,128,128,.2);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+.hero-icon.zooming { transform:scale(1.25); opacity:0; }
+.hero-icon img { width:86%; height:86%; object-fit:contain; }
+.hero-icon span { font-size:9vh; }
+.greeting { font-size:1.6vh; color:var(--dim); letter-spacing:.4vh; text-transform:uppercase; }
+.hero-name { font-size:4vh; font-weight:200; letter-spacing:1.5px; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+.hero-sub { font-size:1.4vh; color:var(--dim); max-width:46vw;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hero-badges { display:flex; gap:1vw; }
+.badge { font-size:1.2vh; padding:.5vh 1vw; border-radius:999px; background:var(--tile);
+  color:var(--dim); border:1px solid rgba(128,128,128,.2); }
+.badge.fav { color:#ffd54a; border-color:rgba(255,213,74,.4); }
+
+/* ===== КАРУСЕЛЬ ===== */
+.section-label { position:absolute; bottom:26vh; left:4vw; z-index:14; font-size:1.4vh;
+  letter-spacing:2.5px; text-transform:uppercase; color:var(--dim); }
+.carousel-wrap { position:absolute; bottom:9vh; width:100%; height:16vh;
+  display:flex; align-items:center; z-index:15; overflow:hidden; }
+.carousel { display:flex; align-items:center; gap:2vw; padding:0 50vw; will-change:transform; }
+.tile { position:relative; width:8vh; height:12vh; border-radius:1.1vh; display:flex;
+  align-items:center; justify-content:center; background:var(--tile);
+  box-shadow:0 8px 20px rgba(0,0,0,.5); flex-shrink:0; overflow:hidden; opacity:.45;
+  border:2px solid transparent; cursor:pointer; transition:all .18s ease; }
+.tile img { width:100%; height:100%; object-fit:cover; }
+.tile span.emoji { font-size:4vh; }
+.tile.active, .tile:focus { opacity:1; outline:none; transform:scale(1.18); border-color:#fff;
+  box-shadow:0 0 30px rgba(255,255,255,.45), 0 14px 40px rgba(0,0,0,.9); }
+.tile .fav-star { position:absolute; top:.4vh; right:.5vh; font-size:1.7vh;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
+.tile.sys-tile { border:2px dashed rgba(128,128,128,.4); }
+
+/* ===== СЕТКА ===== */
+.grid-wrap { position:absolute; top:15vh; bottom:8vh; left:0; width:100%; z-index:15;
+  display:none; padding:2vh 4vw; overflow-y:auto; }
+.grid-wrap.show { display:block; }
+.app-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:2vh 2vw; }
+.grid-item { display:flex; flex-direction:column; align-items:center; gap:1vh; cursor:pointer;
+  padding:1vh; border-radius:1.6vh; border:2px solid transparent; position:relative; }
+.grid-item.active, .grid-item:focus { border-color:#fff; background:var(--tile); outline:none; }
+.grid-item img { width:9vh; height:9vh; border-radius:2vh; object-fit:cover; }
+.grid-item .ph { width:9vh; height:9vh; border-radius:2vh; background:var(--tile);
+  display:flex; align-items:center; justify-content:center; font-size:4.5vh; }
+.grid-item p { font-size:1.5vh; color:var(--dim); max-width:12vw;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ===== НИЗ ===== */
+.bottombar { position:absolute; bottom:0; width:100%; height:6vh; display:flex;
+  align-items:center; justify-content:center; z-index:20; }
+.hints { display:flex; gap:3vw; font-size:1.4vh; color:#999; }
+.hint { display:flex; align-items:center; gap:.5vw; }
+.key { display:inline-flex; align-items:center; justify-content:center; min-width:2.4vh;
+  height:2.4vh; padding:0 .6vh; background:rgba(128,128,128,.2); border-radius:.8vh;
+  font-size:1.1vh; font-weight:600; }
+.key.cross { background:#7da3c9; color:#fff; }
+.key.circle { background:#d97a7a; color:#fff; }
+
+/* ===== МОДАЛКИ ===== */
+.modal-overlay { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.6);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  display:none; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; animation:fadeIn .2s; }
+@keyframes fadeIn { from { opacity:0; } }
+.modal-box { background:var(--panel); border:1px solid rgba(128,128,128,.25);
+  border-radius:2.4vh; padding:3.5vh 3vw; width:78vw; max-width:980px; max-height:84vh;
+  overflow-y:auto; display:flex; flex-direction:column; gap:1.6vh;
+  box-shadow:0 40px 100px rgba(0,0,0,.9); animation:popIn .25s cubic-bezier(.2,.8,.2,1); }
+@keyframes popIn { from { transform:scale(.94); opacity:0; } }
+.modal-box h2 { font-size:2.4vh; font-weight:300; text-align:center;
+  border-bottom:1px solid rgba(128,128,128,.25); padding-bottom:1.6vh; }
+.section-title { font-size:1.2vh; color:var(--dim); text-transform:uppercase;
+  letter-spacing:2px; margin-top:.6vh; }
+.menu-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; }
+.menu-btn { background:var(--tile); border:1px solid rgba(128,128,128,.25);
+  border-radius:1.2vh; padding:1.8vh .8vw; color:inherit; font-size:1.5vh; text-align:center;
+  cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1vh; }
+.menu-btn span.icon { font-size:2.6vh; }
+.menu-btn:hover, .menu-btn:focus { background:rgba(128,128,128,.25); outline:none;
+  border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+.menu-btn.danger { color:#ff8a8a; }
+.swatch-row { display:flex; gap:1vw; justify-content:center; flex-wrap:wrap; }
+.swatch { width:5vh; height:5vh; border-radius:50%; cursor:pointer; border:3px solid transparent; }
+.swatch.sel, .swatch:focus { border-color:var(--text); outline:2px solid var(--accent); outline-offset:2px; }
+.row { display:flex; align-items:center; justify-content:space-between;
+  background:var(--tile); border-radius:1.2vh; padding:1.4vh 1.6vw; font-size:1.7vh; gap:2vw; }
+.row input[type="text"] { background:rgba(128,128,128,.15); border:1px solid rgba(128,128,128,.3);
+  color:inherit; border-radius:.8vh; padding:.9vh 1vw; font-size:1.6vh; width:46%;
+  outline:none; user-select:text; }
+input[type="range"] { width:40%; accent-color:var(--accent); }
+.switch { width:4.6vh; height:2.6vh; border-radius:999px; background:rgba(128,128,128,.3);
+  position:relative; cursor:pointer; flex-shrink:0; }
+.switch::after { content:''; position:absolute; top:.3vh; left:.3vh; width:2vh; height:2vh;
+  border-radius:50%; background:#fff; transition:transform .15s; }
+.switch.on { background:var(--accent); }
+.switch.on::after { transform:translateX(2vh); }
+.switch:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.seg { display:flex; gap:.6vw; }
+.seg div { padding:.8vh 1.4vw; border-radius:.9vh; background:var(--tile); cursor:pointer;
+  font-size:1.5vh; border:1px solid rgba(128,128,128,.25); }
+.seg div.sel { border-color:var(--accent); color:var(--accent); }
+.seg div:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.search-input { width:100%; padding:2vh 2vw; font-size:2.2vh; color:inherit;
+  background:var(--tile); border:1px solid rgba(128,128,128,.3); border-radius:1.2vh;
+  outline:none; user-select:text; }
+.search-input:focus { border-color:var(--accent); }
+.search-results { display:flex; flex-wrap:wrap; gap:1.2vw; }
+.search-hit { display:flex; align-items:center; gap:1vw; padding:1.2vh 1.6vw;
+  border-radius:999px; cursor:pointer; background:var(--tile);
+  border:1px solid rgba(128,128,128,.2); font-size:1.6vh; }
+.search-hit:focus, .search-hit:hover { border-color:var(--text); outline:none; }
+.search-hit img { width:3.4vh; height:3.4vh; border-radius:.9vh; object-fit:cover; }
+
+.toast { position:fixed; bottom:11vh; left:50%; transform:translateX(-50%);
+  background:var(--panel); border:1px solid rgba(128,128,128,.3); padding:1.6vh 2.6vw;
+  border-radius:1.2vh; font-size:1.7vh; opacity:0; pointer-events:none; z-index:1100;
+  box-shadow:0 14px 40px rgba(0,0,0,.7); }
+.toast.show { opacity:1; }
+
+/* Заставка */
+#screensaver { position:fixed; inset:0; z-index:800; display:none; flex-direction:column;
+  align-items:center; justify-content:center; background:#000; gap:2vh; }
+#screensaver.show { display:flex; }
+.ss-clock { font-size:16vh; font-weight:100; font-variant-numeric:tabular-nums; }
+.ss-date { font-size:2.6vh; color:var(--dim); font-weight:300; }
+
+.hidden-input { display:none; }
+.hidden { display:none !important; }
 </style>
 </head>
-<body data-theme="blue" data-ui="dark" data-filter="off">
+<body data-theme="blue" data-ui="dark" data-snow="off">
 
 <div class="bg-base"></div>
-<div class="bg-ambient" id="bgAmbient"></div>
+<div class="aurora" id="aurora"><i></i><i></i><i></i></div>
 <div id="customWallpaper"></div>
-<div class="particles" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
+<div class="bg-ambient" id="bgAmbient"></div>
+<div class="particles spark" id="particles" aria-hidden="true"></div>
 
-<div id="splash">
-  <div class="splash-logo">MOROZ</div>
-  <div class="splash-bar"><i></i></div>
+<div id="boot">
+  <div class="boot-line"></div>
+  <div class="boot-flash"></div>
+  <div class="boot-logo" id="bootLogo"></div>
+  <div class="boot-sub">MorozLauncherTV</div>
 </div>
 
 <div id="main" class="hidden" style="width:100%;height:100%;position:relative;">
   <div class="topbar">
-    <div class="logo-mini" id="btnLogo" tabindex="0">MorozLauncherTV</div>
+    <div class="nav-icons">
+      <div class="nav-ico active" id="navHome" tabindex="0" title="Главная">⌂</div>
+      <div class="nav-ico" id="navSearch" tabindex="0" title="Поиск">🔍</div>
+      <div class="nav-ico" id="navSettings" tabindex="0" title="Настройки">⚙️</div>
+      <div class="nav-ico" id="navPower" tabindex="0" title="Питание">⏻</div>
+    </div>
     <div class="top-right">
       <div class="chip" id="weatherChip" tabindex="0">🌤 --°</div>
-      <div class="chip" id="batteryChip">🔋 <span id="batteryLevel">--%</span></div>
+      <div class="chip">🔋 <span id="batteryLevel">--%</span></div>
       <div class="clock-box">
-        <div class="clock" id="clock">00:00</div>
+        <div class="clock" id="clock">00:00<span class="sec" id="clockSec"></span></div>
         <div class="date" id="date">Дата</div>
       </div>
       <div class="avatar" id="avatarImg">M</div>
     </div>
   </div>
 
-  <div id="forecast"></div>
-  <div class="hero-halo"></div>
+  <div class="cats" id="cats">
+    <div class="cat-chip sel" data-cat="all" tabindex="0">Все</div>
+    <div class="cat-chip" data-cat="game" tabindex="0">🎮 Игры</div>
+    <div class="cat-chip" data-cat="media" tabindex="0">🎬 Медиа</div>
+    <div class="cat-chip" data-cat="system" tabindex="0">⚙️ Система</div>
+  </div>
 
+  <div class="hero-halo"></div>
   <div class="center-stage">
+    <div class="greeting" id="greeting"></div>
     <div class="hero-icon" id="heroIcon"><span>📱</span></div>
     <div class="hero-name" id="heroName">Загрузка…</div>
     <div class="hero-sub" id="heroSub"></div>
@@ -258,10 +331,7 @@
   </div>
 
   <div class="section-label" id="sectionLabel">Все приложения</div>
-
-  <div class="carousel-wrap" id="carouselWrap">
-    <div class="carousel" id="carousel"></div>
-  </div>
+  <div class="carousel-wrap" id="carouselWrap"><div class="carousel" id="carousel"></div></div>
   <div class="grid-wrap" id="gridWrap"><div class="app-grid" id="appGrid"></div></div>
 
   <div class="bottombar">
@@ -271,6 +341,7 @@
       <div class="hint"><span class="key circle">○</span> меню</div>
       <div class="hint"><span class="key">S</span> поиск</div>
       <div class="hint"><span class="key">G</span> сетка</div>
+      <div class="hint"><span class="key">C</span> центр упр.</div>
     </div>
   </div>
 </div>
@@ -281,9 +352,8 @@
     <h2>⚙️ Настройки</h2>
     <div class="section-title">Профиль</div>
     <div class="row"><span>Имя</span><input type="text" id="nameInput" maxlength="20" placeholder="Ваше имя"></div>
-    <div class="section-title">Тема интерфейса</div>
-    <div class="row"><span>Режим</span><div class="seg" id="uiSeg"><div data-ui="dark" class="sel">Тёмный</div><div data-ui="light">Светлый</div></div></div>
-    <div class="section-title">Цвет акцента</div>
+    <div class="section-title">Тема</div>
+    <div class="row"><span>Режим</span><div class="seg" id="uiSeg"><div data-ui="dark" class="sel" tabindex="0">Тёмный</div><div data-ui="light" tabindex="0">Светлый</div><div data-ui="auto" tabindex="0">Авто (день/ночь)</div></div></div>
     <div class="swatch-row" id="swatches">
       <div class="swatch" data-theme="blue"   style="background:#0070d1" tabindex="0"></div>
       <div class="swatch" data-theme="red"    style="background:#e50914" tabindex="0"></div>
@@ -296,27 +366,55 @@
     </div>
     <div class="section-title">Экран и звук</div>
     <div class="row"><span>Яркость</span><input type="range" id="brightRange" min="30" max="100" value="100"></div>
-    <div class="row"><span>Амбиентная подсветка</span><div class="switch on" id="ambSwitch"></div></div>
-    <div class="row"><span>Звук навигации</span><div class="switch on" id="sndSwitch"></div></div>
-    <div class="row"><span>Часы-заставка</span><div class="switch on" id="ssSwitch"></div></div>
-    <div class="row"><span>24-часовой формат</span><div class="switch on" id="fmtSwitch"></div></div>
-    <div class="section-title">Список приложений</div>
-    <div class="row"><span>Избранное первыми</span><div class="switch on" id="favFirstSwitch"></div></div>
-    <div class="row"><span>Крупные иконки</span><div class="switch" id="bigIconsSwitch"></div></div>
-    <div class="row"><span>Вид по умолчанию</span><div class="seg" id="viewSeg"><div data-view="carousel" class="sel">Карусель</div><div data-view="grid">Сетка</div></div></div>
-    <div class="row"><span>Сортировка</span><div class="seg" id="sortSeg"><div data-sort="name" class="sel">По имени</div><div data-sort="usage">По запускаемости</div></div></div>
+    <div class="row"><span>Амбиентная подсветка</span><div class="switch on" id="ambSwitch" tabindex="0"></div></div>
+    <div class="row"><span>Аврора на фоне</span><div class="switch on" id="auroraSwitch" tabindex="0"></div></div>
+    <div class="row"><span>Снежинки ❄️</span><div class="switch" id="snowSwitch" tabindex="0"></div></div>
+    <div class="row"><span>Звук навигации</span><div class="switch on" id="sndSwitch" tabindex="0"></div></div>
+    <div class="row"><span>Часы-заставка</span><div class="switch on" id="ssSwitch" tabindex="0"></div></div>
+    <div class="row"><span>24-часовой формат</span><div class="switch on" id="fmtSwitch" tabindex="0"></div></div>
+    <div class="section-title">Приложения</div>
+    <div class="row"><span>Избранное первыми</span><div class="switch on" id="favFirstSwitch" tabindex="0"></div></div>
+    <div class="row"><span>Вид по умолчанию</span><div class="seg" id="viewSeg"><div data-view="carousel" class="sel" tabindex="0">Карусель</div><div data-view="grid" tabindex="0">Сетка</div></div></div>
+    <div class="row"><span>Сортировка</span><div class="seg" id="sortSeg"><div data-sort="name" class="sel" tabindex="0">По имени</div><div data-sort="usage" tabindex="0">По запускаемости</div></div></div>
     <div class="section-title">Обои и аватар</div>
     <div class="menu-grid">
-      <div class="menu-btn" id="btnWallpaper"><span class="icon">📸</span>Обои</div>
-      <div class="menu-btn" id="btnAvatar"><span class="icon">🖼</span>Аватар</div>
-      <div class="menu-btn" id="btnResetWall"><span class="icon">🗑</span>Сброс обоев</div>
-      <div class="menu-btn" id="btnAndroid"><span class="icon">🤖</span>Android</div>
+      <div class="menu-btn" id="btnWallpaper" tabindex="0"><span class="icon">📸</span>Обои</div>
+      <div class="menu-btn" id="btnAvatar" tabindex="0"><span class="icon">🖼</span>Аватар</div>
+      <div class="menu-btn" id="btnResetWall" tabindex="0"><span class="icon">🗑</span>Сброс обоев</div>
+      <div class="menu-btn" id="btnAndroid" tabindex="0"><span class="icon">🤖</span>Android</div>
     </div>
     <div class="menu-grid" style="margin-top:1vh;">
-      <div class="menu-btn" id="btnFullscreen"><span class="icon">⛶</span>Во весь экран</div>
-      <div class="menu-btn" id="btnAbout"><span class="icon">ℹ️</span>О программе</div>
-      <div class="menu-btn danger" id="btnResetAll"><span class="icon">💣</span>Полный сброс</div>
-      <div class="menu-btn" id="btnClose"><span class="icon">🔙</span>Закрыть</div>
+      <div class="menu-btn" id="btnFullscreen" tabindex="0"><span class="icon">⛶</span>Во весь экран</div>
+      <div class="menu-btn" id="btnAbout" tabindex="0"><span class="icon">ℹ️</span>О программе</div>
+      <div class="menu-btn danger" id="btnResetAll" tabindex="0"><span class="icon">💣</span>Полный сброс</div>
+      <div class="menu-btn" id="btnClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
+    </div>
+  </div>
+</div>
+
+<!-- Центр управления -->
+<div class="modal-overlay" id="ctrlCenter">
+  <div class="modal-box" style="max-width:520px;">
+    <h2>🎛 Центр управления</h2>
+    <div class="row"><span>🔆 Яркость</span><input type="range" id="ccBright" min="30" max="100" value="100"></div>
+    <div class="row"><span>✨ Подсветка</span><div class="switch on" id="ccAmb" tabindex="0"></div></div>
+    <div class="row"><span>❄️ Снежинки</span><div class="switch" id="ccSnow" tabindex="0"></div></div>
+    <div class="row"><span>🔊 Звук</span><div class="switch on" id="ccSnd" tabindex="0"></div></div>
+    <div class="menu-grid" style="grid-template-columns:1fr 1fr; margin-top:1vh;">
+      <div class="menu-btn" id="ccSleep" tabindex="0"><span class="icon">🌙</span>Заставка</div>
+      <div class="menu-btn" id="ccClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
+    </div>
+  </div>
+</div>
+
+<!-- Питание -->
+<div class="modal-overlay" id="powerMenu">
+  <div class="modal-box" style="max-width:460px;">
+    <h2>⏻ Питание</h2>
+    <div class="menu-grid" style="grid-template-columns:1fr;">
+      <div class="menu-btn" id="pwSleep" tabindex="0"><span class="icon">🌙</span>Режим сна (заставка)</div>
+      <div class="menu-btn" id="pwReload" tabindex="0"><span class="icon">🔄</span>Перезагрузить лаунчер</div>
+      <div class="menu-btn" id="pwClose" tabindex="0"><span class="icon">🔙</span>Отмена</div>
     </div>
   </div>
 </div>
@@ -326,10 +424,10 @@
   <div class="modal-box" style="max-width:480px;">
     <h2 id="appMenuTitle">Приложение</h2>
     <div class="menu-grid" style="grid-template-columns:1fr 1fr;">
-      <div class="menu-btn" id="ctxLaunch"><span class="icon">▶️</span>Открыть</div>
-      <div class="menu-btn" id="ctxFav"><span class="icon">⭐</span><span id="ctxFavText">В избранное</span></div>
-      <div class="menu-btn" id="ctxInfo"><span class="icon">ℹ️</span>Информация</div>
-      <div class="menu-btn" id="ctxClose"><span class="icon">🔙</span>Закрыть</div>
+      <div class="menu-btn" id="ctxLaunch" tabindex="0"><span class="icon">▶️</span>Открыть</div>
+      <div class="menu-btn" id="ctxFav" tabindex="0"><span class="icon">⭐</span><span id="ctxFavText">В избранное</span></div>
+      <div class="menu-btn" id="ctxInfo" tabindex="0"><span class="icon">ℹ️</span>Информация</div>
+      <div class="menu-btn" id="ctxClose" tabindex="0"><span class="icon">🔙</span>Закрыть</div>
     </div>
   </div>
 </div>
@@ -348,18 +446,17 @@
   <div class="modal-box" style="max-width:560px; text-align:center;">
     <h2>MorozLauncherTV</h2>
     <p style="font-size:1.7vh; color:var(--dim); line-height:1.8;">
-      ТВ-лаунчер в стиле PlayStation 5.<br>
-      Версия <b>4.0</b><br><br>
-      Погода: Open-Meteo · Все данные хранятся только на устройстве.
+      ТВ-лаунчер в стиле PlayStation 5.<br>Версия <b>5.0</b><br><br>
+      Погода: Open-Meteo · Данные хранятся только на устройстве.
     </p>
-    <div class="menu-btn" id="aboutClose" style="margin-top:2vh;">🔙 Закрыть</div>
+    <div class="menu-btn" id="aboutClose" tabindex="0" style="margin-top:2vh;">🔙 Закрыть</div>
   </div>
 </div>
 
 <input type="file" id="fileWallpaper" accept="image/*" class="hidden-input">
 <input type="file" id="fileAvatar" accept="image/*" class="hidden-input">
+<div id="dim-overlay"></div>
 <div class="toast" id="toast"></div>
-
 <div id="screensaver">
   <div class="ss-clock" id="ssClock">00:00</div>
   <div class="ss-date" id="ssDate"></div>
@@ -367,11 +464,8 @@
 
 <script>
 'use strict';
-
 const IDLE_TIMEOUT = 5 * 60 * 1000;
-const THEMES = ['blue','red','green','purple','orange','teal','pink','gold'];
 
-/* Мост-заглушка для браузера */
 window.AndroidBridge = window.AndroidBridge || {
   getApps: () => '[]', launchApp: () => {}, openSettings: () => {}, getRemoteBattery: () => -1
 };
@@ -385,39 +479,47 @@ const store = {
 const settings = {
   name:      store.get('userName', 'Друг'),
   theme:     store.get('theme', 'blue'),
-  ui:        store.get('ui', 'dark'),
+  ui:        store.get('ui', 'auto'),
   format24:  store.get('format24', '1') === '1',
   ambient:   store.get('ambient', '1') === '1',
+  aurora:    store.get('aurora', '1') === '1',
+  snow:      store.get('snow', '0') === '1',
   sound:     store.get('sound', '1') === '1',
   ssEnabled: store.get('ssEnabled', '1') === '1',
   favFirst:  store.get('favFirst', '1') === '1',
-  bigIcons:  store.get('bigIcons', '0') === '1',
   view:      store.get('view', 'carousel'),
   sort:      store.get('sort', 'name'),
   bright:    +store.get('bright', 100),
+  cat:       store.get('cat', 'all'),
   favorites: JSON.parse(store.get('favorites', '[]')),
   recents:   JSON.parse(store.get('recents', '[]')),
   usage:     JSON.parse(store.get('usage', '{}')),
 };
 
-let apps = [], view = [], currentIndex = 0, idleTimer = null, contextApp = null, gridIndex = 0;
-
-document.body.dataset.theme = settings.theme;
-document.body.dataset.ui = settings.ui;
-document.body.dataset.filter = 'on';
-document.documentElement.style.setProperty('--bright', settings.bright / 100);
-if (!settings.ambient) document.getElementById('bgAmbient').classList.add('off');
+let apps = [], view = [], currentIndex = 0, gridIndex = 0, idleTimer = null, contextApp = null;
 
 const $ = id => document.getElementById(id);
 
-/* ===== ЗВУК НАВИГАЦИИ ===== */
+/* Цвет приложения по хэшу имени */
+function appColor(pkg) {
+  let h = 0;
+  for (const ch of pkg) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `hsl(${h % 360}, 80%, 55%)`;
+}
+
+/* Яркость — через оверлей */
+function applyBrightness() {
+  document.documentElement.style.setProperty('--bright', (100 - settings.bright) / 100);
+}
+
+/* ЗВУК */
 let audioCtx = null;
-function tick() {
+function tick(freq = 880) {
   if (!settings.sound) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = 880; g.gain.value = 0.02;
+    o.frequency.value = freq; g.gain.value = 0.02;
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + 0.03);
   } catch {}
@@ -443,7 +545,14 @@ function closeModals() {
 }
 const isModalOpen = () => !!document.querySelector('.modal-overlay.show');
 
-/* ===== ПОГОДА ===== */
+/* АВТО-ТЕМА ДЕНЬ/НОЧЬ */
+function applyAutoUi() {
+  if (settings.ui !== 'auto') { document.body.dataset.ui = settings.ui; return; }
+  const h = new Date().getHours();
+  document.body.dataset.ui = (h >= 9 && h < 19) ? 'light' : 'dark';
+}
+
+/* ПОГОДА */
 function weatherIcon(c) {
   if (c === 0) return '☀️'; if (c <= 3) return '⛅'; if (c <= 48) return '🌫';
   if (c <= 67) return '🌧'; if (c <= 77) return '🌨'; if (c <= 82) return '🌧'; return '🌩';
@@ -454,7 +563,11 @@ async function fetchWeather(lat = 55.75, lon = 37.61) {
     const d = await res.json();
     const t = Math.round(d.current_weather.temperature);
     $('weatherChip').textContent = `${weatherIcon(d.current_weather.weathercode)} ${t > 0 ? '+' : ''}${t}°`;
-    store.set('weatherCache', JSON.stringify({ chip: $('weatherChip').textContent, days: d.daily.time.slice(0,3).map((dt,i)=>({ dt, hi: Math.round(d.daily.temperature_2m_max[i]), lo: Math.round(d.daily.temperature_2m_min[i]), w: d.daily.weathercode[i] })), ts: Date.now() }));
+    store.set('weatherCache', JSON.stringify({
+      chip: $('weatherChip').textContent,
+      days: d.daily.time.slice(0,3).map((dt,i)=>({ dt, hi: Math.round(d.daily.temperature_2m_max[i]), lo: Math.round(d.daily.temperature_2m_min[i]), w: d.daily.weathercode[i] })),
+      ts: Date.now()
+    }));
   } catch {
     const c = store.get('weatherCache', '');
     if (c) $('weatherChip').textContent = JSON.parse(c).chip;
@@ -466,15 +579,23 @@ function initWeather() {
   else fetchWeather();
 
   $('weatherChip').onclick = () => {
-    const fc = $('forecast');
-    if (fc.classList.contains('show')) { fc.classList.remove('show'); return; }
+    const fc = document.getElementById('forecast') || (() => {
+      const el = document.createElement('div');
+      el.id = 'forecast';
+      el.style.cssText = 'position:absolute;top:18vh;right:4vw;z-index:25;background:var(--panel);border:1px solid rgba(128,128,128,.25);border-radius:1.6vh;padding:2vh 2vw;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;';
+      el.onclick = e => e.stopPropagation();
+      $('main').appendChild(el);
+      return el;
+    })();
+    if (fc.style.display === 'block') { fc.style.display = 'none'; return; }
     const cache = store.get('weatherCache', '');
     if (!cache) { toast('Прогноз пока не загружен'); return; }
     const c = JSON.parse(cache);
-    fc.innerHTML = c.days.map(d =>
-      `<div class="fc-row"><b>${new Date(d.dt).toLocaleDateString('ru-RU',{weekday:'short'})}</b>
+    fc.innerHTML = '<b style="font-size:1.8vh;">Прогноз на 3 дня</b>' + c.days.map(d =>
+      `<div style="display:flex;gap:2vw;align-items:center;font-size:1.6vh;padding:.6vh 0;color:var(--dim);">
+       <b style="color:var(--text);min-width:8vh;">${new Date(d.dt).toLocaleDateString('ru-RU',{weekday:'short'})}</b>
        <span>${weatherIcon(d.w)}</span><span>${d.lo}° … <b style="color:var(--text)">${d.hi}°</b></span></div>`).join('');
-    fc.classList.add('show');
+    fc.style.display = 'block';
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(p => {
       const la = p.coords.latitude.toFixed(2), lo = p.coords.longitude.toFixed(2);
@@ -485,16 +606,17 @@ function initWeather() {
   };
 }
 
-/* ===== ЧАСЫ ===== */
-function fmtTime(d) {
+/* ЧАСЫ */
+function fmtTime(d, withSec = false) {
   let h = d.getHours(), s = '';
   if (!settings.format24) { s = h >= 12 ? ' PM' : ' AM'; h = h % 12 || 12; }
   const hh = settings.format24 ? String(h).padStart(2,'0') : String(h);
-  return `${hh}:${String(d.getMinutes()).padStart(2,'0')}${s}`;
+  const sec = withSec ? `<span class="sec">${String(d.getSeconds()).padStart(2,'0')}</span>` : '';
+  return `${hh}:${String(d.getMinutes()).padStart(2,'0')}${sec}${s}`;
 }
 function tickClock() {
   const now = new Date();
-  $('clock').textContent = fmtTime(now);
+  $('clock').innerHTML = fmtTime(now, true);
   $('date').textContent = now.toLocaleDateString('ru-RU', { weekday:'short', day:'numeric', month:'short' });
   if ($('screensaver').classList.contains('show')) {
     $('ssClock').textContent = fmtTime(now);
@@ -502,22 +624,28 @@ function tickClock() {
   }
 }
 
-/* ===== ЗАСТАВКА ===== */
+/* ПРИВЕТСТВИЕ */
+function updateGreeting() {
+  const h = new Date().getHours();
+  const word = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+  $('greeting').textContent = `${word}, ${settings.name}`;
+}
+
+/* ЗАСТАВКА */
 function resetIdle() {
   clearTimeout(idleTimer);
   $('screensaver').classList.remove('show');
   if (settings.ssEnabled)
-    idleTimer = setTimeout(() => {
-      if (!isModalOpen()) {
-        $('ssClock').textContent = fmtTime(new Date());
-        $('ssDate').textContent = new Date().toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long' });
-        $('screensaver').classList.add('show');
-      }
-    }, IDLE_TIMEOUT);
+    idleTimer = setTimeout(showScreensaver, IDLE_TIMEOUT);
 }
-['keydown','click','mousemove'].forEach(e => document.addEventListener(e, resetIdle, { passive:true }));
+function showScreensaver() {
+  if (isModalOpen()) return;
+  $('ssClock').textContent = fmtTime(new Date());
+  $('ssDate').textContent = new Date().toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long' });
+  $('screensaver').classList.add('show');
+}
 
-/* ===== ИЗОБРАЖЕНИЯ ===== */
+/* ИЗОБРАЖЕНИЯ */
 function compress(file, maxSide, q, cb) {
   const r = new FileReader();
   r.onload = e => {
@@ -549,27 +677,49 @@ $('fileAvatar').onchange = e => {
 function applyWallpaper(b) {
   const w = $('customWallpaper');
   w.style.backgroundImage = `url(${b})`; w.style.display = 'block';
+  $('aurora').style.display = 'none';
 }
 
-/* ===== СПИСОК ===== */
+/* КАТЕГОРИИ */
+function detectCat(pkg) {
+  const p = pkg.toLowerCase();
+  if (p.includes('game') || p.includes('play')) return 'game';
+  if (p.includes('video') || p.includes('music') || p.includes('youtube') || p.includes('media') || p.includes('tv')) return 'media';
+  if (p.includes('setting') || p.includes('system') || p.includes('file') || p.includes('store')) return 'system';
+  return 'all';
+}
+function bindCats() {
+  document.querySelectorAll('.cat-chip').forEach(c => {
+    c.classList.toggle('sel', c.dataset.cat === settings.cat);
+    c.onclick = () => {
+      settings.cat = c.dataset.cat;
+      store.set('cat', settings.cat);
+      document.querySelectorAll('.cat-chip').forEach(x => x.classList.toggle('sel', x === c));
+      currentIndex = 0; rebuild(); tick();
+    };
+  });
+}
+
+/* СПИСОК */
 function buildView() {
   let list = apps.filter(a => !a.package.startsWith('SYS_'));
+  if (settings.cat !== 'all') list = list.filter(a => detectCat(a.package) === settings.cat);
   if (settings.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ru'));
   else list.sort((a,b) => (settings.usage[b.package]||0) - (settings.usage[a.package]||0));
   if (settings.favFirst)
     list.sort((a,b) => settings.favorites.includes(b.package) - settings.favorites.includes(a.package));
-  const specials = [
+  return [
     { name:'Поиск', package:'SYS_SEARCH', icon:'' },
     { name:'Настройки', package:'SYS_SETTINGS', icon:'' },
+    ...list
   ];
-  return settings.favFirst ? [...specials, ...list] : [...specials, ...list];
 }
 
 function rebuild() {
   view = buildView();
   renderCarousel(); renderGrid();
-  if (settings.view === 'grid') { currentIndex = 0; setCurrent(0); }
-  else { currentIndex = Math.min(currentIndex, view.length - 1); setCurrent(currentIndex); }
+  if (settings.view === 'grid') { gridIndex = 0; markGrid(); }
+  else { currentIndex = Math.min(currentIndex, Math.max(0, view.length - 1)); setCurrent(currentIndex); }
 }
 
 function tileInner(app) {
@@ -584,7 +734,7 @@ function renderCarousel() {
   view.forEach((app, i) => {
     const t = document.createElement('div');
     t.className = 'tile'; t.tabIndex = -1;
-    if (app.package.startsWith('SYS_')) t.classList.add(app.package === 'SYS_SEARCH' ? 'search-tile' : 'sys-tile');
+    if (app.package.startsWith('SYS_')) t.classList.add('sys-tile');
     t.innerHTML = tileInner(app);
     if (settings.favorites.includes(app.package)) {
       const s = document.createElement('div'); s.className = 'fav-star'; s.textContent = '⭐'; t.appendChild(s);
@@ -604,7 +754,7 @@ function renderGrid() {
     const p = document.createElement('p'); p.textContent = app.name; it.appendChild(p);
     if (settings.favorites.includes(app.package)) {
       const s = document.createElement('div'); s.className = 'fav-star'; s.textContent = '⭐';
-      s.style.position = 'absolute'; s.style.marginLeft = '7vh'; s.style.marginTop = '-9vh'; it.style.position = 'relative'; it.appendChild(s);
+      s.style.position = 'absolute'; s.style.top = '.4vh'; s.style.right = '.6vh'; it.appendChild(s);
     }
     it.onclick = () => { gridIndex = i; markGrid(); openApp(app); };
     g.appendChild(it);
@@ -614,13 +764,21 @@ function markGrid() {
   $('appGrid').querySelectorAll('.grid-item').forEach((el, i) => el.classList.toggle('active', i === gridIndex));
   const el = $('appGrid').querySelectorAll('.grid-item')[gridIndex];
   if (el) el.scrollIntoView({ block: 'nearest' });
-  const app = view[gridIndex];
-  if (app) {
-    $('heroIcon').innerHTML = tileInner(app);
-    $('heroName').textContent = app.name;
-    $('heroSub').textContent = app.package && !app.package.startsWith('SYS_') ? app.package : '';
-    $('sectionLabel').textContent = 'Все приложения';
-  }
+  updateHero(view[gridIndex]);
+}
+
+function updateHero(app) {
+  if (!app) return;
+  $('heroIcon').innerHTML = tileInner(app);
+  $('heroName').textContent = app.package === 'SYS_SEARCH' ? 'Поиск приложений'
+    : app.package === 'SYS_SETTINGS' ? 'Настройки' : app.name;
+  $('heroSub').textContent = app.package === 'SYS_SEARCH' ? 'Найдите нужное приложение за секунды'
+    : app.package === 'SYS_SETTINGS' ? 'Темы, обои, профиль, экран и звук'
+    : (app.package || '');
+  $('heroBadges').innerHTML = (settings.favorites.includes(app.package) ? '<div class="badge fav">⭐ Избранное</div>' : '')
+    + '<div class="badge">✕ — запустить</div><div class="badge">○ — меню</div>';
+  document.documentElement.style.setProperty('--ambient-color', appColor(app.package || 'sys'));
+  $('sectionLabel').textContent = app.package.startsWith('SYS_') ? 'Сервисы' : 'Все приложения';
 }
 
 function setCurrent(i) {
@@ -628,28 +786,7 @@ function setCurrent(i) {
   currentIndex = Math.max(0, Math.min(i, view.length - 1));
   const app = view[currentIndex];
   tick();
-
-  const heroIcon = $('heroIcon');
-  if (app.package === 'SYS_SEARCH') {
-    heroIcon.innerHTML = '<span>🔍</span>';
-    $('heroName').textContent = 'Поиск приложений';
-    $('heroSub').textContent = 'Найдите нужное приложение за секунды';
-    $('heroBadges').innerHTML = '<div class="badge">✕ — открыть поиск</div>';
-    $('sectionLabel').textContent = 'Сервисы';
-  } else if (app.package === 'SYS_SETTINGS') {
-    heroIcon.innerHTML = '<span>⚙️</span>';
-    $('heroName').textContent = 'Настройки';
-    $('heroSub').textContent = 'Темы, обои, профиль, экран и звук';
-    $('heroBadges').innerHTML = '<div class="badge">✕ — открыть</div>';
-    $('sectionLabel').textContent = 'Сервисы';
-  } else {
-    heroIcon.innerHTML = (app.icon && app.icon.startsWith('data:image')) ? `<img src="${app.icon}">` : '<span>📱</span>';
-    $('heroName').textContent = app.name;
-    $('heroSub').textContent = app.package || '';
-    $('heroBadges').innerHTML = (settings.favorites.includes(app.package) ? '<div class="badge fav">⭐ Избранное</div>' : '')
-      + `<div class="badge">✕ — запустить</div><div class="badge">○ — меню</div>`;
-    $('sectionLabel').textContent = 'Все приложения';
-  }
+  updateHero(app);
 
   const tiles = $('carousel').querySelectorAll('.tile');
   tiles.forEach((t, idx) => t.classList.toggle('active', idx === currentIndex));
@@ -666,13 +803,19 @@ function setCurrent(i) {
   if (view[currentIndex]) store.set('lastApp', view[currentIndex].package);
 }
 
-/* ===== ЗАПУСК ===== */
+/* ЗАПУСК с zoom-анимацией */
 function openApp(app) {
-  if (app.package === 'SYS_SEARCH') { openSearch(); return; }
+  if (app.package === 'SYS_SEARCH') { openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); return; }
   if (app.package === 'SYS_SETTINGS') { openModal('settingsMenu'); return; }
+  tick(660);
   pushRecent(app);
-  if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
-  else toast(`Запуск: ${app.name}`);
+  const hero = $('heroIcon');
+  hero.classList.add('zooming');
+  setTimeout(() => {
+    hero.classList.remove('zooming');
+    if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
+    else toast(`Запуск: ${app.name}`);
+  }, 220);
 }
 function pushRecent(app) {
   settings.recents = [app.package, ...settings.recents.filter(p => p !== app.package)].slice(0, 8);
@@ -685,10 +828,6 @@ function toggleFavorite(pkg) {
   if (i >= 0) settings.favorites.splice(i, 1); else settings.favorites.push(pkg);
   store.set('favorites', JSON.stringify(settings.favorites));
   rebuild();
-}
-function openSearch() {
-  openModal('searchMenu');
-  setTimeout(() => $('searchInput').focus(), 80);
 }
 function renderSearch(q) {
   const s = q.trim().toLowerCase(), box = $('searchResults'); box.innerHTML = '';
@@ -708,7 +847,7 @@ function renderSearch(q) {
 }
 $('searchInput').addEventListener('input', e => renderSearch(e.target.value));
 
-/* ===== МЕНЮ ПРИЛОЖЕНИЯ ===== */
+/* МЕНЮ ПРИЛОЖЕНИЯ */
 function openAppMenu(app) {
   if (app.package.startsWith('SYS_')) return;
   contextApp = app;
@@ -727,11 +866,12 @@ $('ctxFav').onclick = () => {
 $('ctxInfo').onclick = () => { if (contextApp) { toast(`${contextApp.name} · ${contextApp.package}`); closeModals(); } };
 $('ctxClose').onclick = closeModals;
 
-/* ===== НАСТРОЙКИ ===== */
+/* НАСТРОЙКИ */
 $('nameInput').value = settings.name;
 $('nameInput').onchange = e => {
   settings.name = e.target.value.trim() || 'Друг';
   store.set('userName', settings.name);
+  updateGreeting();
   if (!store.get('customAvatar', '')) $('avatarImg').textContent = settings.name.charAt(0).toUpperCase();
   toast('Имя сохранено');
 };
@@ -745,26 +885,22 @@ document.querySelectorAll('.swatch').forEach(s => {
 function bindSwitch(id, key, after) {
   const el = $(id);
   el.classList.toggle('on', settings[key]);
-  el.onclick = () => { settings[key] = !settings[key]; el.classList.toggle('on', settings[key]); store.set(key, settings[key] ? '1' : '0'); if (after) after(); };
+  el.onclick = () => { settings[key] = !settings[key]; el.classList.toggle('on', settings[key]); store.set(key, settings[key] ? '1' : '0'); if (after) after(); tick(); };
 }
-bindSwitch('ambSwitch', 'ambient', () => {
-  $('bgAmbient').classList.toggle('off', !settings.ambient);
-  if (!settings.ambient) $('bgAmbient').style.transform = 'translate(-50%,-50%)';
-});
-bindSwitch('sndSwitch', 'sound');
+bindSwitch('ambSwitch', 'ambient', () => { $('bgAmbient').classList.toggle('off', !settings.ambient); syncCC(); });
+bindSwitch('auroraSwitch', 'aurora', () => { $('aurora').classList.toggle('show', settings.aurora && !store.get('customWallpaper','')); });
+bindSwitch('snowSwitch', 'snow', () => { document.body.dataset.snow = settings.snow ? 'on' : 'off'; syncCC(); });
+bindSwitch('sndSwitch', 'sound', syncCC);
 bindSwitch('ssSwitch', 'ssEnabled', resetIdle);
 bindSwitch('fmtSwitch', 'format24', tickClock);
 bindSwitch('favFirstSwitch', 'favFirst', rebuild);
-bindSwitch('bigIconsSwitch', 'bigIcons', () => {
-  document.querySelectorAll('.tile').forEach(t => t.style.width = t.style.height = settings.bigIcons ? '12vh' : '');
-  document.querySelectorAll('.tile').forEach(t => t.style.height = settings.bigIcons ? '18vh' : '');
-});
 
 $('brightRange').value = settings.bright;
 $('brightRange').oninput = e => {
   settings.bright = +e.target.value;
-  document.documentElement.style.setProperty('--bright', settings.bright / 100);
+  applyBrightness();
   store.set('bright', settings.bright);
+  $('ccBright').value = settings.bright;
 };
 
 function bindSeg(id, key, after) {
@@ -775,11 +911,11 @@ function bindSeg(id, key, after) {
       settings[key] = d.dataset[key];
       seg.querySelectorAll('div').forEach(x => x.classList.toggle('sel', x === d));
       store.set(key, settings[key]);
-      if (after) after();
+      if (after) after(); tick();
     };
   });
 }
-bindSeg('uiSeg', 'ui', () => { document.body.dataset.ui = settings.ui; });
+bindSeg('uiSeg', 'ui', applyAutoUi);
 bindSeg('viewSeg', 'view', applyView);
 bindSeg('sortSeg', 'sort', rebuild);
 
@@ -787,13 +923,17 @@ function applyView() {
   const carouselMode = settings.view === 'carousel';
   $('carouselWrap').style.display = carouselMode ? 'flex' : 'none';
   $('gridWrap').classList.toggle('show', !carouselMode);
-  $('sectionLabel').textContent = carouselMode ? 'Все приложения' : 'Все приложения · сетка';
   if (carouselMode) setCurrent(currentIndex); else { gridIndex = 0; markGrid(); }
 }
 
 $('btnWallpaper').onclick = () => $('fileWallpaper').click();
 $('btnAvatar').onclick = () => $('fileAvatar').click();
-$('btnResetWall').onclick = () => { store.del('customWallpaper'); $('customWallpaper').style.display = 'none'; toast('Обои сброшены'); };
+$('btnResetWall').onclick = () => {
+  store.del('customWallpaper');
+  $('customWallpaper').style.display = 'none';
+  $('aurora').classList.toggle('show', settings.aurora);
+  toast('Обои сброшены');
+};
 $('btnAndroid').onclick = () => { if (window.AndroidBridge.openSettings) AndroidBridge.openSettings(); else toast('Мост недоступен'); };
 $('btnFullscreen').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -802,17 +942,46 @@ $('btnFullscreen').onclick = () => {
 $('btnAbout').onclick = () => openModal('aboutMenu');
 $('aboutClose').onclick = closeModals;
 $('btnResetAll').onclick = () => {
-  ['userName','theme','ui','format24','ambient','sound','ssEnabled','favFirst','bigIcons','view','sort','bright','favorites','recents','usage','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp']
+  ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','cat','favorites','recents','usage','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp']
     .forEach(k => store.del(k));
   toast('Сброшено. Перезагрузка…');
   setTimeout(() => location.reload(), 1200);
 };
 $('btnClose').onclick = closeModals;
-$('btnLogo').onclick = () => openModal('settingsMenu');
 
-/* ===== ПУЛЬТ ===== */
+/* ВЕРХНЯЯ НАВИГАЦИЯ */
+$('navHome').onclick = () => { settings.view = 'carousel'; store.set('view','carousel'); bindSeg('viewSeg','view',null); applyView(); closeModals(); tick(); };
+$('navSearch').onclick = () => { closeModals(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); tick(); };
+$('navSettings').onclick = () => { closeModals(); openModal('settingsMenu'); tick(); };
+$('navPower').onclick = () => { closeModals(); openModal('powerMenu'); tick(); };
+
+/* ЦЕНТР УПРАВЛЕНИЯ */
+function syncCC() {
+  $('ccAmb').classList.toggle('on', settings.ambient);
+  $('ccSnow').classList.toggle('on', settings.snow);
+  $('ccSnd').classList.toggle('on', settings.sound);
+  $('ccBright').value = settings.bright;
+}
+$('ccBright').oninput = e => {
+  settings.bright = +e.target.value;
+  applyBrightness();
+  store.set('bright', settings.bright);
+  $('brightRange').value = settings.bright;
+};
+$('ccAmb').onclick = () => { settings.ambient = !settings.ambient; $('bgAmbient').classList.toggle('off', !settings.ambient); store.set('ambient', settings.ambient ? '1':'0'); syncCC(); };
+$('ccSnow').onclick = () => { settings.snow = !settings.snow; document.body.dataset.snow = settings.snow ? 'on':'off'; store.set('snow', settings.snow ? '1':'0'); syncCC(); tick(); };
+$('ccSnd').onclick = () => { settings.sound = !settings.sound; store.set('sound', settings.sound ? '1':'0'); syncCC(); };
+$('ccSleep').onclick = () => { closeModals(); showScreensaver(); };
+$('ccClose').onclick = closeModals;
+
+/* ПИТАНИЕ */
+$('pwSleep').onclick = () => { closeModals(); showScreensaver(); };
+$('pwReload').onclick = () => location.reload();
+$('pwClose').onclick = closeModals;
+
+/* ПУЛЬТ */
 function moveModalFocus(modal, key) {
-  const f = [...modal.querySelectorAll('.menu-btn, .swatch, .row input, .switch, .seg div')].filter(el => el.offsetParent !== null);
+  const f = [...modal.querySelectorAll('.menu-btn, .swatch, .row input, .switch, .seg div, .cat-chip')].filter(el => el.offsetParent !== null);
   const i = f.indexOf(document.activeElement);
   let n = Math.max(0, i);
   if (key === 'ArrowRight') n = Math.min(i + 1, f.length - 1);
@@ -844,7 +1013,8 @@ function setupControls() {
       if (e.key === 'ArrowUp')    { gridIndex = Math.max(gridIndex - cols, 0); markGrid(); tick(); }
       if (e.key === 'Enter' && view[gridIndex]) openApp(view[gridIndex]);
       if (e.key === 'Backspace' || e.key === 'Escape' || e.keyCode === 4) { if (view[gridIndex]) openAppMenu(view[gridIndex]); }
-      if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { settings.view = 'carousel'; store.set('view','carousel'); bindSeg('viewSeg','view',null); applyView(); }
+      if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { settings.view='carousel'; store.set('view','carousel'); applyView(); }
+      if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { syncCC(); openModal('ctrlCenter'); }
       e.preventDefault(); return;
     }
 
@@ -856,43 +1026,85 @@ function setupControls() {
         if (view[currentIndex] && !view[currentIndex].package.startsWith('SYS_')) openAppMenu(view[currentIndex]);
         break;
       default:
-        if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { e.preventDefault(); openSearch(); }
-        if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); applyView(); }
+        if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { e.preventDefault(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); }
+        if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); settings.view = settings.view === 'grid' ? 'carousel' : 'grid'; store.set('view', settings.view); bindSeg('viewSeg','view',null); applyView(); }
+        if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { e.preventDefault(); syncCC(); openModal('ctrlCenter'); }
     }
   });
 }
 
-/* ===== СТАРТ ===== */
+/* ЧАСТИЦЫ: генерируем в JS с инлайн-переменными */
+function initParticles() {
+  const box = $('particles');
+  box.innerHTML = '';
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('i');
+    if (settings.snow) p.textContent = '❄';
+    p.style.setProperty('--x', (Math.random() * 100) + 'vw');
+    p.style.setProperty('--dx', ((Math.random() - .5) * 10) + 'vw');
+    p.style.setProperty('--d', (settings.snow ? 14 + Math.random() * 14 : 18 + Math.random() * 20) + 's');
+    p.style.animationDelay = (-Math.random() * 30) + 's';
+    box.appendChild(p);
+  }
+}
+
+/* BOOT: PS5-анимация */
+function bootLetters() {
+  const logo = $('bootLogo');
+  logo.innerHTML = 'MOROZ'.split('').map((ch, i) =>
+    `<span style="animation-delay:${1.7 + i * 0.09}s">${ch}</span>`
+  ).join('') + '<span style="animation-delay:2.15s;color:#4fc3ff;">TV</span>';
+}
+function bootParticles() {
+  const boot = $('boot');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'boot-particle';
+    const a = Math.random() * Math.PI * 2, r = 15 + Math.random() * 45;
+    p.style.setProperty('--px', Math.cos(a) * r + 'vw');
+    p.style.setProperty('--py', Math.sin(a) * r + 'vh');
+    p.style.animationDelay = (1.5 + Math.random() * 0.3) + 's';
+    boot.appendChild(p);
+  }
+}
+
+/* СТАРТ */
 function startMainApp() {
-  $('splash').style.display = 'none';
   $('main').classList.remove('hidden');
+
+  applyAutoUi();
+  applyBrightness();
 
   const a = $('avatarImg');
   const savedAvatar = store.get('customAvatar', '');
   if (savedAvatar) { a.style.backgroundImage = `url(${savedAvatar})`; a.textContent = ''; }
   else a.textContent = settings.name.charAt(0).toUpperCase();
+  a.onclick = () => openModal('settingsMenu');
 
   const wp = store.get('customWallpaper', '');
   if (wp) applyWallpaper(wp);
+  else $('aurora').classList.toggle('show', settings.aurora);
 
-  document.querySelectorAll('.particles i').forEach(p => {
-    p.style.setProperty('--x', (Math.random() * 100) + 'vw');
-    p.style.setProperty('--dx', ((Math.random() - .5) * 10) + 'vw');
-    p.style.setProperty('--d', (18 + Math.random() * 20) + 's');
-    p.style.animationDelay = (-Math.random() * 30) + 's';
-  });
+  document.body.dataset.snow = settings.snow ? 'on' : 'off';
+  $('bgAmbient').classList.toggle('off', !settings.ambient);
+  initParticles();
 
   if (window.AndroidBridge.getApps) {
     try { apps = JSON.parse(AndroidBridge.getApps()) || []; } catch { apps = []; }
   }
 
   refreshSwatches();
+  bindCats();
+  syncCC();
   applyView();
   rebuild();
   const last = store.get('lastApp', '');
   const li = view.findIndex(x => x.package === last);
   currentIndex = li >= 0 ? li : 0;
+  if (settings.view === 'carousel') setCurrent(currentIndex);
 
+  updateGreeting();
+  setInterval(updateGreeting, 60000);
   tickClock();
   setInterval(tickClock, 1000);
   initWeather();
@@ -901,7 +1113,16 @@ function startMainApp() {
   resetIdle();
 }
 
-window.addEventListener('load', () => setTimeout(startMainApp, 1100));
+window.addEventListener('load', () => {
+  bootLetters();
+  bootParticles();
+  if (settings.sound) tick(440);
+  setTimeout(() => {
+    $('boot').classList.add('fade-out');
+    startMainApp();
+    setTimeout(() => $('boot').remove(), 700);
+  }, 3400);
+});
 </script>
 </body>
 </html>
