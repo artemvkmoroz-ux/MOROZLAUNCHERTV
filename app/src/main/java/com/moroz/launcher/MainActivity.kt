@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +22,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONArray
@@ -57,12 +59,10 @@ class MainActivity : AppCompatActivity() {
             displayZoomControls = false
             setSupportZoom(false)
             cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
-            mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         }
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-                // Не даём уйти из лаунчера по внешним ссылкам
                 val url = request?.url?.toString() ?: return false
                 return !url.startsWith("file://")
             }
@@ -71,19 +71,14 @@ class MainActivity : AppCompatActivity() {
                 view: WebView?,
                 request: WebResourceRequest?
             ): WebResourceResponse? {
-                // Приоритет: OTA-файлы из filesDir, если они есть
                 val url = request?.url?.toString() ?: return null
                 if (!url.startsWith("file:///android_asset/")) return null
-                val rel = url.removePrefix("file:///android_asset/")
+                val rel = url.removePrefix("file:///android_asset/").substringBefore("?")
                 val local = File(otaDir, rel)
                 if (local.exists() && local.isFile) {
                     return try {
-                        WebResourceResponse(
-                            guessMime(rel),
-                            "UTF-8",
-                            local.inputStream()
-                        )
-                    } catch (e: Exception) {
+                        WebResourceResponse(guessMime(rel), "UTF-8", local.inputStream())
+                    } catch (_: Exception) {
                         null
                     }
                 }
@@ -93,12 +88,10 @@ class MainActivity : AppCompatActivity() {
 
         webView.addJavascriptInterface(AppBridge(), "AndroidBridge")
 
-        // Загружаем OTA-версию, если она есть, иначе — встроенную
         val entry = if (otaIndex.exists()) "file://${otaIndex.absolutePath}"
-                    else "file:///android_asset/index.html"
+        else "file:///android_asset/index.html"
         webView.loadUrl(entry)
 
-        // Кнопка «Назад» → JS handleBack()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript("window.handleBack && window.handleBack();", null)
@@ -108,19 +101,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun guessMime(name: String): String = when {
         name.endsWith(".html", true) -> "text/html"
-        name.endsWith(".js", true)   -> "application/javascript"
-        name.endsWith(".css", true)  -> "text/css"
+        name.endsWith(".js", true) -> "application/javascript"
+        name.endsWith(".css", true) -> "text/css"
         name.endsWith(".json", true) -> "application/json"
-        name.endsWith(".png", true)  -> "image/png"
+        name.endsWith(".png", true) -> "image/png"
         name.endsWith(".jpg", true) || name.endsWith(".jpeg", true) -> "image/jpeg"
-        name.endsWith(".svg", true)  -> "image/svg+xml"
-        name.endsWith(".woff2", true)-> "font/woff2"
+        name.endsWith(".svg", true) -> "image/svg+xml"
+        name.endsWith(".woff2", true) -> "font/woff2"
         else -> "application/octet-stream"
     }
 
     inner class AppBridge {
 
-        /** Все установленные приложения с иконками (base64 PNG) */
         @JavascriptInterface
         fun getApps(): String {
             val pm = packageManager
@@ -150,7 +142,7 @@ class MainActivity : AppCompatActivity() {
                     bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
                     val base64 = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
                     obj.put("icon", "data:image/png;base64,$base64")
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     obj.put("icon", "")
                 }
                 jsonArray.put(obj)
@@ -174,18 +166,16 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        /** Уровень заряда батареи устройства (0-100) */
         @JavascriptInterface
         fun getBattery(): Int {
             return try {
                 val bm = getSystemService(Context.BATTERY_SERVICE) as BatteryManager
                 bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 -1
             }
         }
 
-        /** Уровень заряда Bluetooth-пульта (0-100) или -1 */
         @JavascriptInterface
         fun getRemoteBattery(): Int {
             return try {
@@ -197,29 +187,19 @@ class MainActivity : AppCompatActivity() {
                 for (device in paired) {
                     val dc = device.bluetoothClass?.deviceClass
                     if (dc == android.bluetooth.BluetoothClass.Device.Major.PERIPHERAL) {
-                        // API 33+: публичный getBatteryLevel()
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            try {
-                                val level = device.javaClass.getMethod("getBatteryLevel").invoke(device) as Int
-                                if (level in 0..100) return level
-                            } catch (_: Exception) {}
-                        } else {
-                            // Рефлексия для старых версий
-                            try {
-                                val m = device.javaClass.getMethod("getBatteryLevel")
-                                val level = m.invoke(device) as Int
-                                if (level in 0..100) return level
-                            } catch (_: Exception) {}
+                        try {
+                            val level = device.javaClass.getMethod("getBatteryLevel").invoke(device) as Int
+                            if (level in 0..100) return level
+                        } catch (_: Exception) {
                         }
                     }
                 }
                 -1
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 -1
             }
         }
 
-        /** Вибрация (мс) */
         @JavascriptInterface
         fun vibrate(ms: Int) {
             try {
@@ -236,10 +216,10 @@ class MainActivity : AppCompatActivity() {
                     @Suppress("DEPRECATION")
                     vibrator.vibrate(ms.toLong())
                 }
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+            }
         }
 
-        /** Показать системную клавиатуру (для полей ввода). Возвращает true, если удалось */
         @JavascriptInterface
         fun showKeyboard(): Boolean {
             return try {
@@ -249,23 +229,20 @@ class MainActivity : AppCompatActivity() {
                     imm.showSoftInput(webView, InputMethodManager.SHOW_IMPLICIT)
                 }
                 true
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 false
             }
         }
 
-        /** Версия APK (versionName) */
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
                 packageManager.getPackageInfo(packageName, 0).versionName ?: "0"
-            } catch (e: Exception) { "0" }
+            } catch (_: Exception) {
+                "0"
+            }
         }
 
-        /**
-         * OTA-обновление HTML: скачивает zip по URL, распаковывает в filesDir/ota,
-         * перезагружает WebView. Возвращает true при успехе.
-         */
         @JavascriptInterface
         fun downloadOta(zipUrl: String): Boolean {
             return try {
@@ -281,14 +258,13 @@ class MainActivity : AppCompatActivity() {
                 }
                 conn.disconnect()
 
-                // Распаковка
                 ZipInputStream(tmp.inputStream().buffered()).use { zis ->
                     var entry = zis.nextEntry
                     while (entry != null) {
                         val outFile = File(otaDir, entry.name)
-                        // Защита от path traversal
                         if (!outFile.canonicalPath.startsWith(otaDir.canonicalPath)) {
-                            entry = zis.nextEntry; continue
+                            entry = zis.nextEntry
+                            continue
                         }
                         if (entry.isDirectory) {
                             outFile.mkdirs()
@@ -302,15 +278,15 @@ class MainActivity : AppCompatActivity() {
                 tmp.delete()
 
                 runOnUiThread {
-                    webView.loadUrl("file://${otaIndex.absolutePath}")
+                    if (otaIndex.exists()) webView.loadUrl("file://${otaIndex.absolutePath}")
+                    else webView.loadUrl("file:///android_asset/index.html")
                 }
                 true
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 false
             }
         }
 
-        /** Сброс OTA — вернуться к встроенной версии из assets */
         @JavascriptInterface
         fun resetOta() {
             try {
@@ -318,20 +294,18 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     webView.loadUrl("file:///android_asset/index.html")
                 }
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+            }
         }
 
-        /** Есть ли OTA-версия */
         @JavascriptInterface
         fun hasOta(): Boolean = otaIndex.exists()
 
-        /** Перезагрузить WebView */
         @JavascriptInterface
         fun reload() {
             runOnUiThread { webView.reload() }
         }
 
-        /** Выйти из лаунчера (открыть системный выбор HOME) */
         @JavascriptInterface
         fun exitLauncher() {
             val intent = Intent(android.provider.Settings.ACTION_HOME_SETTINGS)
@@ -339,11 +313,20 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        /** Показать тост нативно (если JS недоступен) */
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            } catch (_: Exception) {
+            }
+        }
+
         @JavascriptInterface
         fun nativeToast(msg: String) {
             runOnUiThread {
-                android.widget.Toast.makeText(this@MainActivity, msg, android.widget.Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, msg, Toast.LENGTH_SHORT).show()
             }
         }
     }
