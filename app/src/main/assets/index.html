@@ -6,74 +6,53 @@
 <title>MorozLauncherTV — PS5</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-
 :root{
-  --accent:#0070d1;
-  --accent-soft:rgba(0,112,209,.34);
-  --accent-glow:rgba(0,112,209,.62);
-  --accent-2:#4fc3ff;
-  --text:#fff;
-  --dim:rgba(255,255,255,.56);
-  --panel:rgba(14,16,23,.88);
-  --tile:rgba(255,255,255,.075);
-  --tile-2:rgba(255,255,255,.13);
-  --bright:0;
-  --snow-color:#fff;
+  --accent:#0070d1;--accent-soft:rgba(0,112,209,.35);--accent-glow:rgba(0,112,209,.65);
+  --text:#fff;--dim:rgba(255,255,255,.55);
+  --panel:rgba(14,16,22,.94);--tile:rgba(255,255,255,.08);--tile-2:rgba(255,255,255,.16);
+  --bright:0;--snow-color:#fff;
   --ease-out:cubic-bezier(.2,.8,.2,1);
   --ease-spring:cubic-bezier(.34,1.56,.64,1);
 }
-
-body[data-theme="blue"]  {--accent:#0070d1;--accent-soft:rgba(0,112,209,.34);--accent-glow:rgba(0,112,209,.62);}
-body[data-theme="red"]   {--accent:#e50914;--accent-soft:rgba(229,9,20,.34);--accent-glow:rgba(229,9,20,.62);}
-body[data-theme="green"] {--accent:#1db954;--accent-soft:rgba(29,185,84,.34);--accent-glow:rgba(29,185,84,.62);}
-body[data-theme="purple"]{--accent:#9146ff;--accent-soft:rgba(145,70,255,.34);--accent-glow:rgba(145,70,255,.62);}
-body[data-theme="orange"]{--accent:#ff8a00;--accent-soft:rgba(255,138,0,.34);--accent-glow:rgba(255,138,0,.62);}
-body[data-theme="teal"]  {--accent:#00c9c8;--accent-soft:rgba(0,201,200,.34);--accent-glow:rgba(0,201,200,.62);}
-body[data-theme="pink"]  {--accent:#ff4d8d;--accent-soft:rgba(255,77,141,.34);--accent-glow:rgba(255,77,141,.62);}
-body[data-theme="gold"]  {--accent:#d4af37;--accent-soft:rgba(212,175,55,.34);--accent-glow:rgba(212,175,55,.62);}
-
+body[data-theme="blue"]  {--accent:#0070d1;--accent-soft:rgba(0,112,209,.35);--accent-glow:rgba(0,112,209,.65);}
+body[data-theme="red"]   {--accent:#e50914;--accent-soft:rgba(229,9,20,.35);--accent-glow:rgba(229,9,20,.65);}
+body[data-theme="green"] {--accent:#1db954;--accent-soft:rgba(29,185,84,.35);--accent-glow:rgba(29,185,84,.65);}
+body[data-theme="purple"]{--accent:#9146ff;--accent-soft:rgba(145,70,255,.35);--accent-glow:rgba(145,70,255,.65);}
+body[data-theme="orange"]{--accent:#ff8a00;--accent-soft:rgba(255,138,0,.35);--accent-glow:rgba(255,138,0,.65);}
+body[data-theme="teal"]  {--accent:#00c9c8;--accent-soft:rgba(0,201,200,.35);--accent-glow:rgba(0,201,200,.65);}
+body[data-theme="pink"]  {--accent:#ff4d8d;--accent-soft:rgba(255,77,141,.35);--accent-glow:rgba(255,77,141,.65);}
+body[data-theme="gold"]  {--accent:#d4af37;--accent-soft:rgba(212,175,55,.35);--accent-glow:rgba(212,175,55,.65);}
 body[data-theme="newyear"]{
   --accent:#c8102e;--accent-soft:rgba(200,16,46,.4);--accent-glow:rgba(200,16,46,.65);
   --text:#fff8ee;--dim:rgba(255,248,238,.6);
   --panel:rgba(14,20,18,.92);--tile:rgba(255,248,238,.09);--snow-color:#eaf6ff;
 }
-body[data-theme="newyear"] .bg-base{
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 20%,rgba(200,16,46,.35) 0%,transparent 60%),
-    radial-gradient(ellipse 90% 70% at 50% 110%,#0a1a12 0%,#04100a 70%,#000 100%);
-}
-body[data-theme="newyear"] .aurora i:nth-child(1){background:#c8102e;}
-body[data-theme="newyear"] .aurora i:nth-child(2){background:#0f6b3a;}
-body[data-theme="newyear"] .aurora i:nth-child(3){background:#d4af37;}
-body[data-theme="newyear"] .tile.active,
-body[data-theme="newyear"] .tile:focus{border-color:#d4af37;box-shadow:0 0 36px rgba(212,175,55,.65),0 18px 48px rgba(0,0,0,.9);}
-
-body[data-ui="light"]{
-  --text:#111;--dim:rgba(0,0,0,.55);--panel:rgba(245,245,248,.9);--tile:rgba(0,0,0,.06);--tile-2:rgba(0,0,0,.1);
-}
-body[data-ui="light"] .bg-base{
-  background:radial-gradient(ellipse 80% 60% at 50% 25%,var(--accent-soft) 0%,transparent 65%),
-             radial-gradient(ellipse 100% 80% at 50% 110%,#dfe6f2 0%,#b9c4d6 80%);
-}
-
-html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--text);
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0d11;color:var(--text);
   font-family:'Segoe UI',-apple-system,Roboto,'Helvetica Neue',sans-serif;user-select:none;
   -webkit-font-smoothing:antialiased;}
-
 #dim-overlay{position:fixed;inset:0;z-index:1500;background:#000;opacity:var(--bright);pointer-events:none;}
 
-/* ===== ФОН ===== */
+/* ===== ФОН PS5 ===== */
 .bg-base{
   position:absolute;inset:0;z-index:0;
   background:
-    radial-gradient(ellipse 85% 60% at 50% 20%,var(--accent-soft) 0%,transparent 65%),
-    radial-gradient(ellipse 100% 80% at 50% 112%,#12141c 0%,#000 82%);
+    radial-gradient(ellipse 70% 60% at 70% 40%,rgba(190,200,220,.16) 0%,transparent 60%),
+    linear-gradient(135deg,#0c0e13 0%,#14161d 45%,#1b1e28 70%,#0b0d11 100%);
 }
+.bg-shapes{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.bg-shapes span{
+  position:absolute;color:rgba(255,255,255,.045);font-size:62vh;line-height:1;
+  font-weight:900;user-select:none;
+}
+.bg-shapes .s-sq{top:6vh;left:6vw;transform:rotate(-8deg);}
+.bg-shapes .s-cr{top:14vh;left:46vw;font-size:70vh;}
+.bg-shapes .s-ci{top:8vh;left:60vw;font-size:66vh;}
+.bg-shapes .s-tr{top:38vh;left:72vw;font-size:58vh;transform:rotate(12deg);}
 .bg-noise{
-  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.aurora{position:absolute;inset:-20%;z-index:1;opacity:.5;pointer-events:none;filter:blur(70px);display:none;}
+.aurora{position:absolute;inset:-20%;z-index:1;opacity:.35;pointer-events:none;filter:blur(70px);display:none;}
 .aurora.show{display:block;}
 .aurora i{position:absolute;border-radius:50%;opacity:.34;}
 .aurora i:nth-child(1){width:60vw;height:40vh;background:var(--accent);top:8%;left:-12%;animation:aur1 15s ease-in-out infinite alternate;}
@@ -82,25 +61,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--tex
 @keyframes aur1{to{transform:translate(20vw,10vh) scale(1.3);}}
 @keyframes aur2{to{transform:translate(-15vw,-8vh) scale(1.2);}}
 @keyframes aur3{to{transform:translate(-20vw,5vh) scale(1.4);}}
-
 .bg-ambient{
-  position:absolute;top:43%;left:50%;width:58vw;height:58vh;
-  transform:translate(-50%,-50%);
+  position:absolute;top:44%;left:55%;width:60vw;height:60vh;transform:translate(-50%,-50%);
   background:radial-gradient(circle,var(--ambient-color,var(--accent)) 0%,transparent 65%);
-  opacity:.23;z-index:2;pointer-events:none;
-  transition:transform .45s ease-out,background .8s;
+  opacity:.12;z-index:2;pointer-events:none;transition:transform .45s ease-out,background .8s;
 }
 .bg-ambient.off{display:none;}
-#customWallpaper{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;display:none;opacity:.26;}
-
+#customWallpaper{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;display:none;opacity:.28;}
 .spotlight{
-  position:absolute;top:43%;left:50%;width:72vw;height:72vh;
-  transform:translate(-50%,-50%);
+  position:absolute;top:46%;left:52%;width:72vw;height:72vh;transform:translate(-50%,-50%);
   background:radial-gradient(ellipse 40% 35% at 50% 50%,var(--accent-soft) 0%,transparent 70%);
-  filter:blur(30px);opacity:.55;z-index:2;pointer-events:none;
+  filter:blur(40px);opacity:.35;z-index:2;pointer-events:none;
   transition:transform .45s var(--ease-out),opacity .4s;
 }
-
 .particles{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;}
 .particles i{position:absolute;left:var(--x,50vw);top:110%;animation:drift var(--d,20s) linear infinite;}
 body[data-snow="off"] .particles{display:none;}
@@ -149,189 +122,129 @@ body[data-snow="off"] .particles{display:none;}
 .boot-particle{position:absolute;width:.4vh;height:.4vh;border-radius:50%;background:#bfe6ff;box-shadow:0 0 8px 2px rgba(79,195,255,.8);left:50%;top:50%;opacity:0;animation:bootpart .9s ease-out 1.5s forwards;}
 @keyframes bootpart{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--px),var(--py));opacity:0}}
 
-/* ===== ВЕРХНЯЯ ПАНЕЛЬ — PS5 ===== */
+/* ===== ВЕРХНЯЯ ПАНЕЛЬ (только правые иконки) ===== */
 .topbar{
-  position:absolute;top:0;width:100%;height:10vh;display:flex;align-items:center;
-  justify-content:space-between;padding:0 4vw;z-index:30;
-  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 60%,transparent 100%);
+  position:absolute;top:0;left:0;width:100%;height:9vh;z-index:30;
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:0 3.5vw;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);
 }
 .topbar::after{
   content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
 }
-.nav-icons{display:flex;gap:2.4vw;align-items:center;}
-.nav-ico{
-  position:relative;width:4.6vh;height:4.6vh;border-radius:50%;display:flex;
-  align-items:center;justify-content:center;font-size:2.1vh;background:var(--tile);
-  cursor:pointer;border:2px solid transparent;transition:all .22s var(--ease-out);
+.top-right{display:flex;align-items:center;gap:1.6vw;}
+.top-ico{
+  width:4vh;height:4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.9vh;color:var(--dim);cursor:pointer;background:transparent;
+  transition:all .2s var(--ease-out);
 }
-.nav-ico.active,.nav-ico:hover,.nav-ico:focus{
-  border-color:#fff;background:var(--tile-2);outline:none;
-  box-shadow:0 0 18px var(--accent-soft);transform:scale(1.09);
-}
-.nav-ico.active::after{
-  content:'';position:absolute;bottom:-1.2vh;left:50%;transform:translateX(-50%);
-  width:2.4vh;height:.35vh;border-radius:999px;background:#fff;
-  box-shadow:0 0 12px var(--accent-glow);
-}
-.top-right{display:flex;align-items:center;gap:1.8vw;}
-.chip{
-  display:flex;align-items:center;gap:.5vw;font-size:1.55vh;color:var(--dim);
-  padding:.8vh 1.2vw;border-radius:999px;background:var(--tile);cursor:pointer;
-  border:1px solid rgba(255,255,255,.07);transition:all .2s;
-}
-.chip:hover,.chip:focus{background:var(--tile-2);outline:none;color:var(--text);}
-.clock-box{text-align:right;line-height:1.1;display:flex;align-items:baseline;gap:.6vw;}
-.clock{font-size:2.8vh;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:.08vh;}
-.clock .sec{font-size:1.4vh;color:var(--dim);animation:pulse 2s infinite;}
+.top-ico:hover,.top-ico:focus{color:#fff;background:var(--tile);outline:none;transform:scale(1.08);}
+.clock-box{text-align:right;line-height:1.1;display:flex;align-items:baseline;gap:.5vw;}
+.clock{font-size:2.6vh;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:.05vh;}
+.clock .sec{font-size:1.2vh;color:var(--dim);animation:pulse 2s infinite;}
 @keyframes pulse{50%{opacity:.3;}}
-.date{font-size:1.25vh;color:var(--dim);}
 .avatar{
-  width:5vh;height:5vh;border-radius:50%;
+  width:4.4vh;height:4.4vh;border-radius:50%;
   background:linear-gradient(135deg,var(--accent),#1a1a1e);
-  display:flex;align-items:center;justify-content:center;font-size:2vh;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-size:1.8vh;font-weight:700;
   background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.85);
   cursor:pointer;transition:transform .2s var(--ease-out);
 }
 .avatar:hover,.avatar:focus{transform:scale(1.1);box-shadow:0 0 18px var(--accent-glow);}
 
-/* Приветствие — по центру, без категорий */
-.greeting{
-  position:absolute;top:13vh;left:50%;transform:translateX(-50%);
-  z-index:12;font-size:1.5vh;color:var(--dim);letter-spacing:.42vh;
-  text-transform:uppercase;pointer-events:none;white-space:nowrap;
+/* ===== КОНТЕНТ PS5 ===== */
+.content{
+  position:absolute;left:0;right:0;top:9vh;bottom:0;z-index:10;
+  padding:2vh 4vw 0;
+  display:flex;flex-direction:column;
+}
+.content-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.6vh;}
+.section-title{
+  font-size:1.4vh;color:var(--dim);letter-spacing:.4vh;text-transform:uppercase;
+}
+.section-sub{font-size:1.2vh;color:rgba(255,255,255,.4);}
+
+/* Сетка плиток */
+.news-row{display:flex;gap:1vw;flex-wrap:wrap;}
+.news-tile{
+  position:relative;width:15vh;height:15vh;border-radius:1.8vh;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  box-shadow:0 10px 30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border:2px solid transparent;cursor:pointer;opacity:.85;
+  transition:all .22s var(--ease-spring);
+}
+.news-tile img{width:70%;height:70%;object-fit:contain;}
+.news-tile span.emoji{font-size:6vh;}
+.news-tile.focused{
+  opacity:1;transform:scale(1.06);border-color:#fff;
+  box-shadow:0 0 34px rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.95),
+             0 0 60px var(--accent-glow);
+}
+.news-tile .badge-fav{position:absolute;top:.5vh;right:.6vh;font-size:1.6vh;}
+
+/* Текстовая строка */
+.news-line{
+  margin-top:3vh;font-size:1.6vh;color:var(--dim);letter-spacing:.05vh;
+  min-height:2.6vh;
 }
 
-/* ===== ЦЕНТР — большая плитка как в PS5 ===== */
-.hero-halo{
-  position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
-  width:40vh;height:40vh;border-radius:50%;
-  background:radial-gradient(circle,var(--ambient-color,var(--accent-soft)) 0%,transparent 70%);
-  z-index:9;pointer-events:none;transition:background .8s var(--ease-out);filter:blur(26px);
+/* ===== СЕТКА ВСЕХ ПРИЛОЖЕНИЙ ===== */
+.grid-wrap{
+  position:absolute;inset:0;z-index:40;display:none;
+  padding:9vh 4vw 4vh;overflow-y:auto;
+  background:rgba(8,10,14,.85);backdrop-filter:blur(16px);
 }
-.center-stage{
-  position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
-  display:flex;flex-direction:column;align-items:center;gap:1.6vh;z-index:10;
-  pointer-events:none;text-align:center;max-width:62vw;
-}
-.hero-icon{
-  width:23vh;height:23vh;border-radius:5.2vh;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,var(--tile-2),var(--tile));overflow:hidden;
-  box-shadow:0 34px 80px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1),
-             0 0 70px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .28s var(--ease-spring),opacity .25s;
-}
-.hero-icon.zooming{transform:scale(1.34);opacity:0;}
-.hero-icon img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));}
-.hero-icon span{font-size:10vh;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));}
-.hero-name{
-  font-size:4.2vh;font-weight:200;letter-spacing:1.4px;
-  text-shadow:0 2px 16px rgba(0,0,0,.65);
-}
-.hero-sub{font-size:1.4vh;color:var(--dim);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hero-badges{display:flex;gap:1vw;}
-.badge{
-  font-size:1.18vh;padding:.5vh 1vw;border-radius:999px;background:var(--tile);
-  color:var(--dim);border:1px solid rgba(128,128,128,.22);
-}
-.badge.fav{color:#ffd54a;border-color:rgba(255,213,74,.42);}
-
-/* ===== КАРУСЕЛЬ ===== */
-.section-label{
-  position:absolute;bottom:24.5vh;left:4vw;z-index:14;font-size:1.35vh;
-  letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);
-}
-.carousel-wrap{
-  position:absolute;bottom:8.5vh;width:100%;height:16vh;
-  display:flex;align-items:center;z-index:15;overflow:hidden;
-}
-.carousel{
-  display:flex;align-items:center;gap:2vw;padding:0 50vw;will-change:transform;
-  transition:transform .38s var(--ease-out);
-}
-.tile{
-  position:relative;width:8.2vh;height:12.2vh;border-radius:1.3vh;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,var(--tile-2),var(--tile));
-  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
-  flex-shrink:0;overflow:hidden;opacity:.42;border:2px solid transparent;
-  cursor:pointer;transition:all .2s var(--ease-out);
-}
-.tile img{width:100%;height:100%;object-fit:cover;}
-.tile span.emoji{font-size:4vh;}
-.tile.active,.tile:focus{
-  opacity:1;outline:none;transform:scale(1.24);border-color:#fff;
-  box-shadow:0 0 36px rgba(255,255,255,.42),0 18px 46px rgba(0,0,0,.92),
-             0 0 48px var(--accent-glow);
-}
-.tile .fav-star{position:absolute;top:.4vh;right:.5vh;font-size:1.7vh;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));}
-.tile.sys-tile{border:2px dashed rgba(128,128,128,.42);}
-
-/* ===== СЕТКА ===== */
-.grid-wrap{position:absolute;top:14.5vh;bottom:8vh;left:0;width:100%;z-index:15;display:none;padding:2vh 4vw;overflow-y:auto;}
 .grid-wrap.show{display:block;}
-.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12vh,1fr));gap:2vh 2vw;}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13vh,1fr));gap:2vh 2vw;}
 .grid-item{
   display:flex;flex-direction:column;align-items:center;gap:1vh;cursor:pointer;
-  padding:1vh;border-radius:1.6vh;border:2px solid transparent;position:relative;
-  transition:all .18s var(--ease-out);
+  padding:1.2vh;border-radius:1.8vh;border:2px solid transparent;
+  transition:all .2s var(--ease-out);
 }
 .grid-item.active,.grid-item:focus{
-  border-color:#fff;background:var(--tile);outline:none;transform:scale(1.06);
+  border-color:#fff;background:var(--tile);outline:none;transform:scale(1.05);
   box-shadow:0 0 24px var(--accent-soft);
 }
-.grid-item img{width:9vh;height:9vh;border-radius:2vh;object-fit:cover;}
+.grid-item img{width:9vh;height:9vh;object-fit:contain;border-radius:1.6vh;}
 .grid-item .ph{
-  width:9vh;height:9vh;border-radius:2vh;background:var(--tile);
+  width:9vh;height:9vh;border-radius:1.6vh;background:var(--tile);
   display:flex;align-items:center;justify-content:center;font-size:4.5vh;
 }
-.grid-item p{font-size:1.45vh;color:var(--dim);max-width:12vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-
-/* ===== НИЖНЯЯ ПАНЕЛЬ ===== */
-.bottombar{
-  position:absolute;bottom:0;width:100%;height:6vh;display:flex;align-items:center;justify-content:center;
-  z-index:20;background:linear-gradient(0deg,rgba(0,0,0,.45) 0%,transparent 100%);
-}
-.hints{display:flex;gap:3vw;font-size:1.35vh;color:#999;}
-.hint{display:flex;align-items:center;gap:.5vw;}
-.key{
-  display:inline-flex;align-items:center;justify-content:center;min-width:2.4vh;height:2.4vh;
-  padding:0 .6vh;background:rgba(128,128,128,.2);border-radius:.8vh;font-size:1.1vh;font-weight:600;
-}
-.key.cross{background:#7da3c9;color:#fff;}
-.key.circle{background:#d97a7a;color:#fff;}
+.grid-item p{font-size:1.4vh;color:var(--dim);max-width:12vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* ===== МОДАЛКИ ===== */
 .modal-overlay{
-  position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.62);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.65);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   display:none;align-items:center;justify-content:center;
 }
 .modal-overlay.show{display:flex;animation:fadeIn .2s;}
 @keyframes fadeIn{from{opacity:0;}}
 .modal-box{
   background:var(--panel);border:1px solid rgba(255,255,255,.12);
-  border-radius:2.4vh;padding:3.2vh 3vw;width:78vw;max-width:980px;max-height:84vh;
+  border-radius:2.6vh;padding:3.4vh 3vw;width:78vw;max-width:980px;max-height:84vh;
   overflow-y:auto;display:flex;flex-direction:column;gap:1.5vh;
-  box-shadow:0 40px 110px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.08);
-  animation:popIn .26s var(--ease-spring);
+  box-shadow:0 40px 120px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:popIn .28s var(--ease-spring);
 }
 @keyframes popIn{from{transform:scale(.94);opacity:0;}}
 .modal-box h2{
-  font-size:2.35vh;font-weight:300;text-align:center;
-  border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:1.5vh;
+  font-size:2.3vh;font-weight:300;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:1.4vh;
 }
-.section-title{font-size:1.15vh;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-top:.6vh;}
+.section-title2{font-size:1.1vh;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-top:.6vh;}
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;}
 .menu-btn{
-  background:var(--tile);border:1px solid rgba(128,128,128,.25);
-  border-radius:1.2vh;padding:1.8vh .8vw;color:inherit;font-size:1.45vh;text-align:center;
+  background:var(--tile);border:1px solid rgba(255,255,255,.12);
+  border-radius:1.4vh;padding:1.8vh .8vw;color:inherit;font-size:1.45vh;text-align:center;
   cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1vh;
   transition:all .2s var(--ease-out);
 }
 .menu-btn span.icon{font-size:2.5vh;}
 .menu-btn:hover,.menu-btn:focus{
-  background:var(--tile-2);outline:none;border-color:var(--accent);
+  background:var(--tile-2);outline:none;border-color:#fff;
   box-shadow:0 0 0 2px var(--accent-soft);transform:scale(1.04);
 }
 .menu-btn.danger{color:#ff8a8a;}
@@ -341,18 +254,18 @@ body[data-snow="off"] .particles{display:none;}
   transition:transform .2s var(--ease-out);
 }
 .swatch:hover,.swatch.sel{transform:scale(1.12);}
-.swatch.sel,.swatch:focus{border-color:var(--text);outline:2px solid var(--accent);outline-offset:2px;}
+.swatch.sel,.swatch:focus{border-color:#fff;outline:2px solid var(--accent);outline-offset:2px;}
 .row{
   display:flex;align-items:center;justify-content:space-between;
-  background:var(--tile);border-radius:1.2vh;padding:1.4vh 1.6vw;font-size:1.65vh;gap:2vw;
+  background:var(--tile);border-radius:1.2vh;padding:1.4vh 1.6vw;font-size:1.6vh;gap:2vw;
 }
 .row input[type="text"]{
-  background:rgba(128,128,128,.15);border:1px solid rgba(128,128,128,.3);color:inherit;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:inherit;
   border-radius:.8vh;padding:.9vh 1vw;font-size:1.55vh;width:46%;outline:none;user-select:text;
 }
 input[type="range"]{width:40%;accent-color:var(--accent);}
 .switch{
-  width:4.6vh;height:2.6vh;border-radius:999px;background:rgba(128,128,128,.3);
+  width:4.6vh;height:2.6vh;border-radius:999px;background:rgba(255,255,255,.2);
   position:relative;cursor:pointer;flex-shrink:0;transition:background .2s;
 }
 .switch::after{
@@ -365,42 +278,39 @@ input[type="range"]{width:40%;accent-color:var(--accent);}
 .seg{display:flex;gap:.6vw;}
 .seg div{
   padding:.8vh 1.4vw;border-radius:.9vh;background:var(--tile);cursor:pointer;
-  font-size:1.45vh;border:1px solid rgba(128,128,128,.25);transition:all .2s;
+  font-size:1.45vh;border:1px solid rgba(255,255,255,.12);transition:all .2s;
 }
 .seg div.sel{border-color:var(--accent);color:var(--accent);}
 .seg div:focus{outline:2px solid var(--accent);outline-offset:2px;}
 .search-input{
-  width:100%;padding:2vh 2vw;font-size:2.15vh;color:inherit;background:var(--tile);
-  border:1px solid rgba(128,128,128,.3);border-radius:1.2vh;outline:none;user-select:text;
+  width:100%;padding:2vh 2vw;font-size:2.1vh;color:inherit;background:var(--tile);
+  border:1px solid rgba(255,255,255,.15);border-radius:1.2vh;outline:none;user-select:text;
 }
 .search-input:focus{border-color:var(--accent);}
 .search-results{display:flex;flex-wrap:wrap;gap:1.2vw;}
 .search-hit{
   display:flex;align-items:center;gap:1vw;padding:1.2vh 1.6vw;border-radius:999px;
-  cursor:pointer;background:var(--tile);border:1px solid rgba(128,128,128,.2);
+  cursor:pointer;background:var(--tile);border:1px solid rgba(255,255,255,.12);
   font-size:1.55vh;transition:all .2s var(--ease-out);
 }
-.search-hit:focus,.search-hit:hover{border-color:var(--text);outline:none;transform:scale(1.04);}
+.search-hit:focus,.search-hit:hover{border-color:#fff;outline:none;transform:scale(1.04);}
 .search-hit img{width:3.4vh;height:3.4vh;border-radius:.9vh;object-fit:cover;}
-
 .toast{
   position:fixed;bottom:11vh;left:50%;transform:translateX(-50%);
-  background:var(--panel);border:1px solid rgba(128,128,128,.3);padding:1.5vh 2.5vw;
-  border-radius:1.2vh;font-size:1.65vh;opacity:0;pointer-events:none;z-index:1100;
-  box-shadow:0 14px 40px rgba(0,0,0,.72);transition:opacity .25s;
+  background:var(--panel);border:1px solid rgba(255,255,255,.15);padding:1.5vh 2.5vw;
+  border-radius:1.2vh;font-size:1.6vh;opacity:0;pointer-events:none;z-index:1100;
+  box-shadow:0 14px 40px rgba(0,0,0,.75);transition:opacity .25s;
 }
 .toast.show{opacity:1;}
-
 #screensaver{
   position:fixed;inset:0;z-index:800;display:none;flex-direction:column;
   align-items:center;justify-content:center;background:#000;gap:2vh;
 }
 #screensaver.show{display:flex;}
 .ss-clock{font-size:16vh;font-weight:100;font-variant-numeric:tabular-nums;}
-.ss-date{font-size:2.55vh;color:var(--dim);font-weight:300;}
-
+.ss-date{font-size:2.5vh;color:var(--dim);font-weight:300;}
 #osk{
-  position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.86);
+  position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.88);
   display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;
 }
 #osk.show{display:flex;}
@@ -413,12 +323,11 @@ input[type="range"]{width:40%;accent-color:var(--accent);}
 #osk .osk-key{
   width:5vw;height:6vh;display:flex;align-items:center;justify-content:center;
   background:var(--tile);border-radius:1vh;font-size:2.1vh;cursor:pointer;
-  border:1px solid rgba(128,128,128,.25);transition:all .15s;
+  border:1px solid rgba(255,255,255,.15);transition:all .15s;
 }
 #osk .osk-key:focus,#osk .osk-key:hover{
   border-color:var(--accent);outline:none;background:var(--tile-2);transform:scale(1.06);
 }
-
 .garland{position:absolute;top:0;left:0;width:100%;height:0;z-index:4;pointer-events:none;display:none;}
 body[data-theme="newyear"] .garland{display:block;}
 .garland .wire{position:absolute;top:1.5vh;left:0;width:100%;height:1px;
@@ -426,14 +335,12 @@ body[data-theme="newyear"] .garland{display:block;}
 .garland .bulb{position:absolute;top:1.5vh;width:1.6vh;height:1.6vh;border-radius:50%;
   transform:translate(-50%,0);animation:bulbPulse 2.2s ease-in-out infinite;}
 @keyframes bulbPulse{0%,100%{opacity:.55;box-shadow:0 0 6px 1px currentColor;}50%{opacity:1;box-shadow:0 0 18px 4px currentColor;}}
-
 body[data-theme="newyear"] #xmasTree{display:block;}
 #xmasTree{
   position:absolute;bottom:6vh;right:1.5vw;z-index:4;font-size:9vh;pointer-events:none;display:none;
   filter:drop-shadow(0 0 20px rgba(212,175,55,.6));animation:treeSway 4s ease-in-out infinite;
 }
 @keyframes treeSway{50%{transform:rotate(1.5deg);}}
-
 body[data-theme="newyear"] #nyCountdown{display:flex;}
 #nyCountdown{
   position:absolute;top:12vh;right:4vw;z-index:20;display:none;align-items:center;gap:.8vw;
@@ -442,14 +349,19 @@ body[data-theme="newyear"] #nyCountdown{display:flex;}
   font-size:1.45vh;font-weight:600;color:#fff;box-shadow:0 4px 18px rgba(200,16,46,.5);
 }
 #nyCountdown .num{font-variant-numeric:tabular-nums;font-size:1.75vh;}
-
 .hidden-input{display:none;}
 .hidden{display:none !important;}
 </style>
 </head>
-<body data-theme="blue" data-ui="dark" data-snow="off">
+<body data-theme="blue" data-snow="off">
 
 <div class="bg-base"></div>
+<div class="bg-shapes">
+  <span class="s-sq">□</span>
+  <span class="s-cr">✕</span>
+  <span class="s-ci">○</span>
+  <span class="s-tr">△</span>
+</div>
 <div class="bg-noise"></div>
 <div class="aurora" id="aurora"><i></i><i></i><i></i></div>
 <div id="customWallpaper"></div>
@@ -478,70 +390,52 @@ body[data-theme="newyear"] #nyCountdown{display:flex;}
 </div>
 
 <div id="main" class="hidden" style="width:100%;height:100%;position:relative;">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ: только правые иконки -->
   <div class="topbar">
-    <div class="nav-icons">
-      <div class="nav-ico active" id="navHome" tabindex="0" title="Главная">⌂</div>
-      <div class="nav-ico" id="navSearch" tabindex="0" title="Поиск">🔍</div>
-      <div class="nav-ico" id="navSettings" tabindex="0" title="Настройки">⚙️</div>
-      <div class="nav-ico" id="navPower" tabindex="0" title="Питание">⏻</div>
-    </div>
     <div class="top-right">
-      <div class="chip" id="weatherChip" tabindex="0">🌤 --°</div>
-      <div class="chip" id="batteryChip" tabindex="0">🔋 <span id="batteryLevel">--%</span></div>
+      <div class="top-ico" id="navSearch" tabindex="0" title="Поиск">🔍</div>
+      <div class="top-ico" id="navSettings" tabindex="0" title="Настройки">⚙️</div>
+      <div class="avatar" id="avatarImg" tabindex="0">M</div>
       <div class="clock-box">
         <div class="clock" id="clock">00:00<span class="sec" id="clockSec"></span></div>
-        <div class="date" id="date">Дата</div>
       </div>
-      <div class="avatar" id="avatarImg" tabindex="0">M</div>
     </div>
   </div>
 
-  <div class="greeting" id="greeting"></div>
-
-  <div class="hero-halo"></div>
-  <div class="center-stage">
-    <div class="hero-icon" id="heroIcon"><span>📱</span></div>
-    <div class="hero-name" id="heroName">Загрузка…</div>
-    <div class="hero-sub" id="heroSub"></div>
-    <div class="hero-badges" id="heroBadges"></div>
+  <!-- КОНТЕНТ -->
+  <div class="content">
+    <div class="content-head">
+      <div class="section-title" id="sectionTitle">Все приложения</div>
+      <div class="section-sub" id="sectionSub">Выберите приложение</div>
+    </div>
+    <div class="news-row" id="newsRow"></div>
+    <div class="news-line" id="newsLine">Нажмите OK, чтобы запустить приложение.</div>
   </div>
 
-  <div class="section-label" id="sectionLabel">Все приложения</div>
-  <div class="carousel-wrap" id="carouselWrap"><div class="carousel" id="carousel"></div></div>
+  <!-- СЕТКА ВСЕХ ПРИЛОЖЕНИЙ -->
   <div class="grid-wrap" id="gridWrap"><div class="app-grid" id="appGrid"></div></div>
-
-  <div class="bottombar">
-    <div class="hints">
-      <div class="hint"><span class="key">◀▶</span> выбор</div>
-      <div class="hint"><span class="key cross">✕</span> открыть</div>
-      <div class="hint"><span class="key circle">○</span> меню</div>
-      <div class="hint"><span class="key">S</span> поиск</div>
-      <div class="hint"><span class="key">G</span> сетка</div>
-      <div class="hint"><span class="key">C</span> центр</div>
-      <div class="hint"><span class="key">N</span> НГ</div>
-    </div>
-  </div>
 </div>
 
+<!-- МОДАЛКИ -->
 <div class="modal-overlay" id="settingsMenu">
   <div class="modal-box">
     <h2>⚙️ Настройки</h2>
-    <div class="section-title">Профиль</div>
+    <div class="section-title2">Профиль</div>
     <div class="row"><span>Имя</span><input type="text" id="nameInput" maxlength="20" placeholder="Ваше имя"></div>
-    <div class="section-title">Тема</div>
-    <div class="row"><span>Режим</span><div class="seg" id="uiSeg"><div data-ui="dark" class="sel" tabindex="0">Тёмный</div><div data-ui="light" tabindex="0">Светлый</div><div data-ui="auto" tabindex="0">Авто</div></div></div>
+    <div class="section-title2">Тема</div>
     <div class="swatch-row" id="swatches">
-      <div class="swatch" data-theme="blue"   style="background:#0070d1" tabindex="0" title="Синяя"></div>
-      <div class="swatch" data-theme="red"    style="background:#e50914" tabindex="0" title="Красная"></div>
-      <div class="swatch" data-theme="green"  style="background:#1db954" tabindex="0" title="Зелёная"></div>
-      <div class="swatch" data-theme="purple" style="background:#9146ff" tabindex="0" title="Фиолетовая"></div>
-      <div class="swatch" data-theme="orange" style="background:#ff8a00" tabindex="0" title="Оранжевая"></div>
-      <div class="swatch" data-theme="teal"   style="background:#00c9c8" tabindex="0" title="Бирюзовая"></div>
-      <div class="swatch" data-theme="pink"   style="background:#ff4d8d" tabindex="0" title="Розовая"></div>
-      <div class="swatch" data-theme="gold"   style="background:#d4af37" tabindex="0" title="Золотая"></div>
-      <div class="swatch" data-theme="newyear" style="background:linear-gradient(135deg,#c8102e,#d4af37,#0f6b3a)" tabindex="0" title="🎄 Новогодняя"></div>
+      <div class="swatch" data-theme="blue"   style="background:#0070d1" tabindex="0"></div>
+      <div class="swatch" data-theme="red"    style="background:#e50914" tabindex="0"></div>
+      <div class="swatch" data-theme="green"  style="background:#1db954" tabindex="0"></div>
+      <div class="swatch" data-theme="purple" style="background:#9146ff" tabindex="0"></div>
+      <div class="swatch" data-theme="orange" style="background:#ff8a00" tabindex="0"></div>
+      <div class="swatch" data-theme="teal"   style="background:#00c9c8" tabindex="0"></div>
+      <div class="swatch" data-theme="pink"   style="background:#ff4d8d" tabindex="0"></div>
+      <div class="swatch" data-theme="gold"   style="background:#d4af37" tabindex="0"></div>
+      <div class="swatch" data-theme="newyear" style="background:linear-gradient(135deg,#c8102e,#d4af37,#0f6b3a)" tabindex="0"></div>
     </div>
-    <div class="section-title">Экран и звук</div>
+    <div class="section-title2">Экран и звук</div>
     <div class="row"><span>Яркость</span><input type="range" id="brightRange" min="20" max="100" value="100"></div>
     <div class="row"><span>Амбиентная подсветка</span><div class="switch on" id="ambSwitch" tabindex="0"></div></div>
     <div class="row"><span>Аврора на фоне</span><div class="switch on" id="auroraSwitch" tabindex="0"></div></div>
@@ -549,11 +443,11 @@ body[data-theme="newyear"] #nyCountdown{display:flex;}
     <div class="row"><span>Звук навигации</span><div class="switch on" id="sndSwitch" tabindex="0"></div></div>
     <div class="row"><span>Часы-заставка</span><div class="switch on" id="ssSwitch" tabindex="0"></div></div>
     <div class="row"><span>24-часовой формат</span><div class="switch on" id="fmtSwitch" tabindex="0"></div></div>
-    <div class="section-title">Приложения</div>
+    <div class="section-title2">Приложения</div>
     <div class="row"><span>Избранное первыми</span><div class="switch on" id="favFirstSwitch" tabindex="0"></div></div>
-    <div class="row"><span>Вид по умолчанию</span><div class="seg" id="viewSeg"><div data-view="carousel" class="sel" tabindex="0">Карусель</div><div data-view="grid" tabindex="0">Сетка</div></div></div>
+    <div class="row"><span>Вид по умолчанию</span><div class="seg" id="viewSeg"><div data-view="carousel" class="sel" tabindex="0">Плитки</div><div data-view="grid" tabindex="0">Сетка</div></div></div>
     <div class="row"><span>Сортировка</span><div class="seg" id="sortSeg"><div data-sort="name" class="sel" tabindex="0">По имени</div><div data-sort="usage" tabindex="0">По запускаемости</div></div></div>
-    <div class="section-title">Обои и аватар</div>
+    <div class="section-title2">Обои и аватар</div>
     <div class="menu-grid">
       <div class="menu-btn" id="btnWallpaper" tabindex="0"><span class="icon">📸</span>Обои</div>
       <div class="menu-btn" id="btnAvatar" tabindex="0"><span class="icon">🖼</span>Аватар</div>
@@ -566,7 +460,7 @@ body[data-theme="newyear"] #nyCountdown{display:flex;}
       <div class="menu-btn" id="btnExport" tabindex="0"><span class="icon">💾</span>Экспорт</div>
       <div class="menu-btn" id="btnImport" tabindex="0"><span class="icon">📂</span>Импорт</div>
     </div>
-    <div class="section-title">Обновление</div>
+    <div class="section-title2">Обновление</div>
     <div class="menu-grid" style="margin-top:1vh;">
       <div class="menu-btn" id="btnOtaCheck" tabindex="0"><span class="icon">🌐</span>Проверить OTA</div>
       <div class="menu-btn" id="btnApkCheck" tabindex="0"><span class="icon">⬆️</span>Обновить APK</div>
@@ -598,7 +492,7 @@ body[data-theme="newyear"] #nyCountdown{display:flex;}
   <div class="modal-box" style="max-width:460px;">
     <h2>⏻ Питание</h2>
     <div class="menu-grid" style="grid-template-columns:1fr;">
-      <div class="menu-btn" id="pwSleep" tabindex="0"><span class="icon">🌙</span>Режим сна (заставка)</div>
+      <div class="menu-btn" id="pwSleep" tabindex="0"><span class="icon">🌙</span>Режим сна</div>
       <div class="menu-btn" id="pwReload" tabindex="0"><span class="icon">🔄</span>Перезагрузить лаунчер</div>
       <div class="menu-btn" id="pwExit" tabindex="0"><span class="icon">🚪</span>Выбрать другой лаунчер</div>
       <div class="menu-btn" id="pwClose" tabindex="0"><span class="icon">🔙</span>Отмена</div>
@@ -658,29 +552,14 @@ const OTA_MANIFEST_URL = 'https://raw.githubusercontent.com/zaharmorozov509-prog
 const APK_RELEASE_API = 'https://api.github.com/repos/zaharmorozov509-prog/MorozLauncherTV/releases/latest';
 
 window.AndroidBridge = window.AndroidBridge || {
-  getApps: () => '[]',
-  launchApp: () => {},
-  openSettings: () => {},
-  getRemoteBattery: () => -1,
-  getBattery: () => -1,
-  showKeyboard: () => false,
-  vibrate: () => {},
-  getAppVersion: () => '6.0',
-  downloadOta: () => false,
-  resetOta: () => {},
-  hasOta: () => false,
-  reload: () => {},
-  exitLauncher: () => {},
-  openUrl: () => {},
-  nativeToast: () => {}
+  getApps: () => '[]', launchApp: () => {}, openSettings: () => {},
+  getRemoteBattery: () => -1, getBattery: () => -1, showKeyboard: () => false,
+  vibrate: () => {}, getAppVersion: () => '6.0', downloadOta: () => false,
+  resetOta: () => {}, hasOta: () => false, reload: () => {}, exitLauncher: () => {},
+  openUrl: () => {}, nativeToast: () => {}
 };
-
 function safeSession(fn, fallback) { try { return fn(); } catch { return fallback; } }
-function safeJson(k, d) {
-  try { const v = JSON.parse(store.get(k, d)); return v ?? JSON.parse(d); }
-  catch { return JSON.parse(d); }
-}
-
+function safeJson(k, d) { try { const v = JSON.parse(store.get(k, d)); return v ?? JSON.parse(d); } catch { return JSON.parse(d); } }
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -689,30 +568,18 @@ const store = {
   keys()    { try { return Object.keys(localStorage); } catch { return []; } },
   clear()   { try { localStorage.clear(); } catch {} }
 };
-
 const settings = {
-  name:      store.get('userName', 'Друг'),
-  theme:     store.get('theme', 'blue'),
-  ui:        store.get('ui', 'auto'),
-  format24:  store.get('format24', '1') === '1',
-  ambient:   store.get('ambient', '1') === '1',
-  aurora:    store.get('aurora', '1') === '1',
-  snow:      store.get('snow', '0') === '1',
-  sound:     store.get('sound', '1') === '1',
-  ssEnabled: store.get('ssEnabled', '1') === '1',
-  favFirst:  store.get('favFirst', '1') === '1',
-  view:      store.get('view', 'carousel'),
-  sort:      store.get('sort', 'name'),
-  bright:    +store.get('bright', 100),
-  favorites: safeJson('favorites', '[]'),
-  recents:   safeJson('recents', '[]'),
-  usage:     safeJson('usage', '{}'),
-  hidden:    safeJson('hidden', '[]'),
+  name: store.get('userName', 'Друг'), theme: store.get('theme', 'blue'),
+  format24: store.get('format24', '1') === '1', ambient: store.get('ambient', '1') === '1',
+  aurora: store.get('aurora', '1') === '1', snow: store.get('snow', '0') === '1',
+  sound: store.get('sound', '1') === '1', ssEnabled: store.get('ssEnabled', '1') === '1',
+  favFirst: store.get('favFirst', '1') === '1', view: store.get('view', 'carousel'),
+  sort: store.get('sort', 'name'), bright: +store.get('bright', 100),
+  favorites: safeJson('favorites', '[]'), recents: safeJson('recents', '[]'),
+  usage: safeJson('usage', '{}'), hidden: safeJson('hidden', '[]'),
 };
-
 let apps = [], view = [], currentIndex = 0, gridIndex = 0, idleTimer = null, contextApp = null;
 const $ = id => document.getElementById(id);
-
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pad2 = n => String(n).padStart(2, '0');
 const randInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
@@ -725,26 +592,17 @@ const download = (name, content, type = 'application/json') => {
   a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-
 function appColor(pkg) {
-  let h = 0;
-  for (const ch of pkg) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  let h = 0; for (const ch of pkg) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return `hsl(${h % 360}, 80%, 55%)`;
 }
 const THEMES = ['blue','red','green','purple','orange','teal','pink','gold','newyear'];
-
 function applyTheme(t) {
   if (!THEMES.includes(t)) t = 'blue';
-  settings.theme = t;
-  document.body.dataset.theme = t;
-  store.set('theme', t);
+  settings.theme = t; document.body.dataset.theme = t; store.set('theme', t);
   refreshSwatches();
   if (t === 'newyear') {
     if (!settings.snow) { settings.snow = true; document.body.dataset.snow = 'on'; store.set('snow','1'); }
-    buildGarland();
-    syncCC();
-  } else {
-    const g = $('garland'); if (g) g.querySelectorAll('.bulb').forEach(b => b.remove());
   }
   tick();
 }
@@ -753,44 +611,30 @@ function nextTheme() {
   applyTheme(THEMES[(i + 1) % THEMES.length]);
   toast(`Тема: ${settings.theme === 'newyear' ? '🎄 Новогодняя' : settings.theme}`);
 }
-function refreshSwatches() {
-  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('sel', s.dataset.theme === settings.theme));
-}
-
-function applyBrightness() {
-  document.documentElement.style.setProperty('--bright', (100 - settings.bright) / 100);
-}
-const brightUp   = () => { settings.bright = clamp(settings.bright + 5, 20, 100); applyBrightness(); store.set('bright', settings.bright); $('brightRange').value = settings.bright; syncCC(); toast(`Яркость: ${settings.bright}%`); };
+function refreshSwatches() { document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('sel', s.dataset.theme === settings.theme)); }
+function applyBrightness() { document.documentElement.style.setProperty('--bright', (100 - settings.bright) / 100); }
+const brightUp = () => { settings.bright = clamp(settings.bright + 5, 20, 100); applyBrightness(); store.set('bright', settings.bright); $('brightRange').value = settings.bright; syncCC(); toast(`Яркость: ${settings.bright}%`); };
 const brightDown = () => { settings.bright = clamp(settings.bright - 5, 20, 100); applyBrightness(); store.set('bright', settings.bright); $('brightRange').value = settings.bright; syncCC(); toast(`Яркость: ${settings.bright}%`); };
-
 let audioCtx = null;
-function ensureAudio() {
-  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume?.(); } catch {}
-}
+function ensureAudio() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume?.(); } catch {} }
 function tick(freq = 880) {
   if (!settings.sound) return;
   try {
-    ensureAudio();
-    if (!audioCtx) return;
+    ensureAudio(); if (!audioCtx) return;
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq; g.gain.value = 0.02;
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + 0.03);
   } catch {}
 }
-const beepOk    = () => tick(1046);
-const beepError = () => tick(220);
-const beepHome  = () => tick(523);
-
+const beepOk = () => tick(1046), beepError = () => tick(220), beepHome = () => tick(523);
 function toast(msg, ms = 2200) {
   const t = $('toast'); if (!t) return;
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), ms);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
 }
 function openModal(id) {
-  closeModals();
-  $(id).classList.add('show');
+  closeModals(); $(id).classList.add('show');
   setTimeout(() => {
     const f = $(id).querySelector('.menu-btn, .switch, .swatch, .seg div');
     if (f) { f.focus(); f.scrollIntoView?.({ block: 'nearest' }); }
@@ -805,122 +649,35 @@ function restoreFocus() {
   setTimeout(() => {
     const target = settings.view === 'grid'
       ? $('appGrid')?.querySelector('.grid-item.active')
-      : $('carousel')?.querySelector('.tile.active');
+      : $('newsRow')?.querySelector('.news-tile.focused');
     target?.focus();
   }, 50);
 }
 const isModalOpen = () => !!document.querySelector('.modal-overlay.show');
-
-function applyAutoUi() {
-  if (settings.ui !== 'auto') { document.body.dataset.ui = settings.ui; return; }
-  const h = new Date().getHours();
-  document.body.dataset.ui = (h >= 9 && h < 19) ? 'light' : 'dark';
-}
-
-const BULB_COLORS = ['#ff3b3b','#ffd23b','#3bff8a','#3bb8ff','#c43bff','#ff7b3b'];
-function buildGarland() {
-  const g = $('garland'); if (!g) return;
-  g.querySelectorAll('.bulb').forEach(b => b.remove());
-  const n = Math.max(8, Math.floor(window.innerWidth / 90));
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement('div');
-    b.className = 'bulb';
-    b.style.left = ((i + .5) / n * 100) + '%';
-    b.style.color = pick(BULB_COLORS);
-    b.style.background = b.style.color;
-    b.style.animationDelay = (Math.random() * 2) + 's';
-    g.appendChild(b);
-  }
-}
-function nextNewYear() {
-  const now = new Date();
-  const y = now.getFullYear();
-  let d = new Date(y, 11, 31, 23, 59, 59);
-  if (d < now) d = new Date(y + 1, 11, 31, 23, 59, 59);
-  return d;
-}
 function updateNyCountdown() {
   const el = $('nyDays'); if (!el) return;
-  const ms = nextNewYear() - Date.now();
-  el.textContent = Math.max(0, Math.floor(ms / 86400000));
+  const now = new Date(); const y = now.getFullYear();
+  let d = new Date(y, 11, 31, 23, 59, 59);
+  if (d < now) d = new Date(y + 1, 11, 31, 23, 59, 59);
+  el.textContent = Math.max(0, Math.floor((d - Date.now()) / 86400000));
 }
-function toggleNewYearTheme() {
-  applyTheme(settings.theme === 'newyear' ? 'blue' : 'newyear');
-  syncCC();
-}
-const NEWYEAR_GREETINGS = [
-  '🎄 С наступающим Новым годом!',
-  '❄️ Пусть всё сбудется!',
-  '🎅 Хорошего настроения!',
-  '✨ Волшебства и тепла!',
-  '🎁 Подарков под ёлку!'
-];
-function nyGreeting() { toast(pick(NEWYEAR_GREETINGS), 3000); }
+function toggleNewYearTheme() { applyTheme(settings.theme === 'newyear' ? 'blue' : 'newyear'); syncCC(); }
 function snowToggle() {
-  settings.snow = !settings.snow;
-  document.body.dataset.snow = settings.snow ? 'on' : 'off';
-  store.set('snow', settings.snow ? '1' : '0');
-  initParticles();
-  syncCC();
-  tick();
-}
-
-function weatherIcon(c) {
-  if (c === 0) return '☀️'; if (c <= 3) return '⛅'; if (c <= 48) return '🌫';
-  if (c <= 67) return '🌧'; if (c <= 77) return '🌨'; if (c <= 82) return '🌧'; return '🌩';
+  settings.snow = !settings.snow; document.body.dataset.snow = settings.snow ? 'on' : 'off';
+  store.set('snow', settings.snow ? '1' : '0'); initParticles(); syncCC(); tick();
 }
 async function fetchWeather(lat = 55.75, lon = 37.61) {
   try {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto`);
     const d = await res.json();
     if (!d.current_weather || !d.daily) throw new Error('bad response');
-    const t = Math.round(d.current_weather.temperature);
-    $('weatherChip').textContent = `${weatherIcon(d.current_weather.weathercode)} ${t > 0 ? '+' : ''}${t}°`;
     store.set('weatherCache', JSON.stringify({
-      chip: $('weatherChip').textContent,
+      chip: '',
       days: d.daily.time.slice(0,3).map((dt,i)=>({ dt, hi: Math.round(d.daily.temperature_2m_max[i]), lo: Math.round(d.daily.temperature_2m_min[i]), w: d.daily.weathercode[i] })),
       ts: Date.now()
     }));
-  } catch {
-    const c = store.get('weatherCache', '');
-    if (c) { try { $('weatherChip').textContent = JSON.parse(c).chip; } catch {} }
-  }
+  } catch {}
 }
-function initWeather() {
-  const saved = store.get('lastCoords', '');
-  if (saved) { const [la, lo] = saved.split(',').map(Number); fetchWeather(la, lo); }
-  else fetchWeather();
-
-  $('weatherChip').onclick = () => {
-    const fc = document.getElementById('forecast') || (() => {
-      const el = document.createElement('div');
-      el.id = 'forecast';
-      el.style.cssText = 'position:absolute;top:12vh;right:4vw;z-index:25;background:var(--panel);border:1px solid rgba(128,128,128,.25);border-radius:1.6vh;padding:2vh 2vw;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;';
-      el.onclick = e => e.stopPropagation();
-      $('main').appendChild(el);
-      return el;
-    })();
-    if (fc.style.display === 'block') { fc.style.display = 'none'; return; }
-    const cache = store.get('weatherCache', '');
-    if (!cache) { toast('Прогноз пока не загружен'); return; }
-    try {
-      const c = JSON.parse(cache);
-      fc.innerHTML = '<b style="font-size:1.8vh;">Прогноз на 3 дня</b>' + c.days.map(d =>
-        `<div style="display:flex;gap:2vw;align-items:center;font-size:1.6vh;padding:.6vh 0;color:var(--dim);">
-         <b style="color:var(--text);min-width:8vh;">${new Date(d.dt).toLocaleDateString('ru-RU',{weekday:'short'})}</b>
-         <span>${weatherIcon(d.w)}</span><span>${d.lo}° … <b style="color:var(--text)">${d.hi}°</b></span></div>`).join('');
-      fc.style.display = 'block';
-    } catch { toast('Прогноз повреждён'); }
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(p => {
-      const la = p.coords.latitude.toFixed(2), lo = p.coords.longitude.toFixed(2);
-      store.set('lastCoords', `${la},${lo}`);
-      fetchWeather(+la, +lo);
-      toast('Погода обновлена по геолокации');
-    }, () => {}, { timeout: 8000 });
-  };
-}
-
 function fmtTime(d, withSec = false) {
   let h = d.getHours(), s = '';
   if (!settings.format24) { s = h >= 12 ? ' PM' : ' AM'; h = h % 12 || 12; }
@@ -930,22 +687,13 @@ function fmtTime(d, withSec = false) {
 }
 function tickClock() {
   const now = new Date();
-  $('clock').innerHTML = fmtTime(now, true);
-  $('date').textContent = now.toLocaleDateString('ru-RU', { weekday:'short', day:'numeric', month:'short' });
+  $('clock').innerHTML = fmtTime(now, false);
   if ($('screensaver').classList.contains('show')) {
     $('ssClock').textContent = fmtTime(now);
     $('ssDate').textContent = now.toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long' });
   }
   updateNyCountdown();
 }
-
-function updateGreeting() {
-  const h = new Date().getHours();
-  const word = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
-  const ny = settings.theme === 'newyear' ? ' 🎄' : '';
-  $('greeting').textContent = `${word}, ${settings.name}${ny}`;
-}
-
 function resetIdle() {
   clearTimeout(idleTimer);
   $('screensaver').classList.remove('show');
@@ -958,7 +706,6 @@ function showScreensaver() {
   $('screensaver').classList.add('show');
 }
 const hideScreensaver = () => { $('screensaver').classList.remove('show'); resetIdle(); };
-
 function compress(file, maxSide, q, cb) {
   const r = new FileReader();
   r.onload = e => {
@@ -999,7 +746,6 @@ function resetWallpaper() {
   $('aurora').classList.toggle('show', settings.aurora && !store.get('customWallpaper',''));
   toast('Обои сброшены');
 }
-
 function buildView() {
   let list = apps.filter(a => !a.package.startsWith('SYS_') && !settings.hidden.includes(a.package));
   if (settings.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ru'));
@@ -1014,9 +760,10 @@ function buildView() {
 }
 function rebuild() {
   view = buildView();
-  renderCarousel(); renderGrid();
-  if (settings.view === 'grid') { gridIndex = clamp(gridIndex, 0, Math.max(0, view.length - 1)); markGrid(); }
-  else { currentIndex = clamp(currentIndex, 0, Math.max(0, view.length - 1)); setCurrent(currentIndex); }
+  renderNews(); renderGrid();
+  currentIndex = clamp(currentIndex, 0, Math.max(0, view.length - 1));
+  gridIndex = clamp(gridIndex, 0, Math.max(0, view.length - 1));
+  setCurrent(currentIndex);
 }
 function tileInner(app) {
   if (app.package === 'SYS_SEARCH') return '<span class="emoji">🔍</span>';
@@ -1024,18 +771,22 @@ function tileInner(app) {
   if (app.icon && app.icon.startsWith('data:image')) return `<img src="${escapeHtml(app.icon)}" alt="">`;
   return '<span class="emoji">📱</span>';
 }
-function renderCarousel() {
-  const c = $('carousel'); c.innerHTML = '';
-  view.forEach((app, i) => {
+function renderNews() {
+  const row = $('newsRow'); if (!row) return;
+  row.innerHTML = '';
+  const list = view.slice(0, 8);
+  list.forEach((app, i) => {
     const t = document.createElement('div');
-    t.className = 'tile'; t.tabIndex = -1;
-    if (app.package.startsWith('SYS_')) t.classList.add('sys-tile');
+    t.className = 'news-tile' + (i === currentIndex ? ' focused' : '');
+    t.tabIndex = 0;
     t.innerHTML = tileInner(app);
     if (settings.favorites.includes(app.package)) {
-      const s = document.createElement('div'); s.className = 'fav-star'; s.textContent = '⭐'; t.appendChild(s);
+      const s = document.createElement('div'); s.className = 'badge-fav'; s.textContent = '⭐'; t.appendChild(s);
     }
-    t.onclick = () => { setCurrent(i); openApp(app); };
-    c.appendChild(t);
+    t.onclick = () => { setCurrent(i); };
+    t.ondblclick = () => { setCurrent(i); openApp(app); };
+    t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); setCurrent(i); openApp(app); } };
+    row.appendChild(t);
   });
 }
 function renderGrid() {
@@ -1046,10 +797,6 @@ function renderGrid() {
     it.innerHTML = (app.icon && app.icon.startsWith('data:image'))
       ? `<img src="${escapeHtml(app.icon)}">` : `<div class="ph">${app.package.startsWith('SYS_') ? (app.package==='SYS_SEARCH'?'🔍':'⚙️') : '📱'}</div>`;
     const p = document.createElement('p'); p.textContent = app.name; it.appendChild(p);
-    if (settings.favorites.includes(app.package)) {
-      const s = document.createElement('div'); s.className = 'fav-star'; s.textContent = '⭐';
-      s.style.position = 'absolute'; s.style.top = '.4vh'; s.style.right = '.6vh'; it.appendChild(s);
-    }
     it.onclick = () => { gridIndex = i; markGrid(); openApp(app); };
     g.appendChild(it);
   });
@@ -1058,65 +805,43 @@ function markGrid() {
   $('appGrid').querySelectorAll('.grid-item').forEach((el, i) => el.classList.toggle('active', i === gridIndex));
   const el = $('appGrid').querySelectorAll('.grid-item')[gridIndex];
   if (el) el.scrollIntoView({ block: 'nearest' });
-  updateHero(view[gridIndex]);
 }
-function updateHero(app) {
+function updateInfo(app) {
   if (!app) return;
-  $('heroIcon').innerHTML = tileInner(app);
-  $('heroName').textContent = app.package === 'SYS_SEARCH' ? 'Поиск приложений'
-    : app.package === 'SYS_SETTINGS' ? 'Настройки' : app.name;
-  $('heroSub').textContent = app.package === 'SYS_SEARCH' ? 'Найдите нужное приложение за секунды'
-    : app.package === 'SYS_SETTINGS' ? 'Темы, обои, профиль, экран и звук'
+  const title = app.package === 'SYS_SEARCH' ? 'Поиск приложений'
+    : app.package === 'SYS_SETTINGS' ? 'Настройки'
+    : app.name;
+  $('sectionTitle').textContent = title;
+  $('sectionSub').textContent = app.package === 'SYS_SEARCH' ? 'Найдите нужное приложение'
+    : app.package === 'SYS_SETTINGS' ? 'Темы, обои, профиль'
     : (app.package || '');
-  $('heroBadges').innerHTML = (settings.favorites.includes(app.package) ? '<div class="badge fav">⭐ Избранное</div>' : '')
-    + '<div class="badge">✕ — запустить</div><div class="badge">○ — меню</div>';
-  document.documentElement.style.setProperty('--ambient-color', appColor(app.package || 'sys'));
-  $('sectionLabel').textContent = app.package.startsWith('SYS_') ? 'Сервисы' : 'Все приложения';
+  const msg = app.package === 'SYS_SEARCH' ? 'Нажмите OK, чтобы открыть поиск.'
+    : app.package === 'SYS_SETTINGS' ? 'Нажмите OK, чтобы открыть настройки.'
+    : `Нажмите OK, чтобы запустить «${app.name}».`;
+  $('newsLine').textContent = msg;
 }
 function setCurrent(i) {
   if (!view.length) return;
   currentIndex = clamp(i, 0, view.length - 1);
   const app = view[currentIndex];
-  tick();
-  updateHero(app);
-  const tiles = $('carousel').querySelectorAll('.tile');
-  tiles.forEach((t, idx) => t.classList.toggle('active', idx === currentIndex));
-  const active = tiles[currentIndex];
-  if (active && settings.view === 'carousel') {
-    const offset = active.offsetLeft - (window.innerWidth / 2) + (active.offsetWidth / 2);
-    $('carousel').style.transform = `translateX(${-offset}px)`;
-    const bg = $('bgAmbient');
-    if (bg && settings.ambient) {
-      const shift = clamp((offset / window.innerWidth) * -4, -6, 6);
-      bg.style.transform = `translate(calc(-50% + ${shift}vw), -50%)`;
-    }
-    const sp = $('spotlight');
-    if (sp) {
-      const shift = clamp((offset / window.innerWidth) * -8, -10, 10);
-      sp.style.transform = `translate(calc(-50% + ${shift}vw), -50%)`;
-    }
-  }
+  tick(); updateInfo(app);
+  const tiles = $('newsRow').querySelectorAll('.news-tile');
+  tiles.forEach((t, idx) => t.classList.toggle('focused', idx === currentIndex));
+  const focused = tiles[currentIndex];
+  if (focused) focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  document.documentElement.style.setProperty('--ambient-color', appColor(app.package || 'sys'));
 }
-const moveCarouselLeft  = () => setCurrent(currentIndex - 1);
-const moveCarouselRight = () => setCurrent(currentIndex + 1);
-const moveCarouselFirst = () => setCurrent(0);
-const moveCarouselLast  = () => setCurrent(view.length - 1);
-
+const moveLeft = () => setCurrent(currentIndex - 1);
+const moveRight = () => setCurrent(currentIndex + 1);
 function openApp(app) {
   if (!app) return;
   if (app.package === 'SYS_SEARCH') { openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); return; }
   if (app.package === 'SYS_SETTINGS') { openModal('settingsMenu'); return; }
-  beepOk();
-  pushRecent(app);
-  const hero = $('heroIcon');
-  hero.classList.add('zooming');
-  setTimeout(() => {
-    hero.classList.remove('zooming');
-    try {
-      if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
-      else toast(`Запуск: ${app.name}`);
-    } catch { toast(`Не удалось запустить ${app.name}`); beepError(); }
-  }, 220);
+  beepOk(); pushRecent(app);
+  try {
+    if (window.AndroidBridge && AndroidBridge.launchApp) AndroidBridge.launchApp(app.package);
+    else toast(`Запуск: ${app.name}`);
+  } catch { toast(`Не удалось запустить ${app.name}`); beepError(); }
 }
 function pushRecent(app) {
   settings.recents = [app.package, ...settings.recents.filter(p => p !== app.package)].slice(0, 12);
@@ -1134,10 +859,8 @@ function toggleFavorite(pkg) {
 function hideApp(pkg) {
   if (!settings.hidden.includes(pkg)) settings.hidden.push(pkg);
   store.set('hidden', JSON.stringify(settings.hidden));
-  rebuild();
-  toast('Приложение скрыто');
+  rebuild(); toast('Приложение скрыто');
 }
-
 function renderSearch(q) {
   const s = q.trim().toLowerCase(), box = $('searchResults'); box.innerHTML = '';
   const hits = s ? apps.filter(a => a.name.toLowerCase().includes(s) && !settings.hidden.includes(a.package))
@@ -1147,15 +870,13 @@ function renderSearch(q) {
     return;
   }
   hits.slice(0, 16).forEach(app => {
-    const h = document.createElement('div');
-    h.className = 'search-hit'; h.tabIndex = 0;
+    const h = document.createElement('div'); h.className = 'search-hit'; h.tabIndex = 0;
     h.innerHTML = (app.icon && app.icon.startsWith('data:image') ? `<img src="${escapeHtml(app.icon)}">` : '<span>📱</span>') + `<span>${escapeHtml(app.name)}</span>`;
     h.onclick = () => { closeModals(); openApp(app); };
     box.appendChild(h);
   });
 }
 $('searchInput').addEventListener('input', e => renderSearch(e.target.value));
-
 function openAppMenu(app) {
   if (!app || app.package.startsWith('SYS_')) return;
   contextApp = app;
@@ -1173,12 +894,10 @@ $('ctxFav').onclick = () => {
 $('ctxInfo').onclick = () => { if (contextApp) { toast(`${contextApp.name} · ${contextApp.package}`, 3500); closeModals(); } };
 $('ctxHide').onclick = () => { if (contextApp) { hideApp(contextApp.package); closeModals(); } };
 $('ctxClose').onclick = closeModals;
-
 $('nameInput').value = settings.name;
 $('nameInput').onchange = e => {
   settings.name = e.target.value.trim() || 'Друг';
   store.set('userName', settings.name);
-  updateGreeting();
   if (!store.get('customAvatar', '')) $('avatarImg').textContent = settings.name.charAt(0).toUpperCase();
   toast('Имя сохранено');
 };
@@ -1193,8 +912,7 @@ function bindSwitch(id, key, after) {
     settings[key] = !settings[key];
     el.classList.toggle('on', settings[key]);
     store.set(key, settings[key] ? '1' : '0');
-    if (after) after();
-    tick();
+    if (after) after(); tick();
   };
 }
 bindSwitch('ambSwitch', 'ambient', () => { $('bgAmbient').classList.toggle('off', !settings.ambient); syncCC(); });
@@ -1204,13 +922,11 @@ bindSwitch('sndSwitch', 'sound', syncCC);
 bindSwitch('ssSwitch', 'ssEnabled', resetIdle);
 bindSwitch('fmtSwitch', 'format24', tickClock);
 bindSwitch('favFirstSwitch', 'favFirst', rebuild);
-
 $('brightRange').value = settings.bright;
 $('brightRange').oninput = e => {
   settings.bright = +e.target.value;
   applyBrightness(); store.set('bright', settings.bright); syncCC();
 };
-
 function bindSeg(id, key, after) {
   const seg = $(id);
   seg.querySelectorAll('div').forEach(d => {
@@ -1219,29 +935,23 @@ function bindSeg(id, key, after) {
       settings[key] = d.dataset[key];
       seg.querySelectorAll('div').forEach(x => x.classList.toggle('sel', x === d));
       store.set(key, settings[key]);
-      if (after) after();
-      tick();
+      if (after) after(); tick();
     };
   });
 }
-bindSeg('uiSeg', 'ui', applyAutoUi);
 bindSeg('viewSeg', 'view', applyView);
 bindSeg('sortSeg', 'sort', rebuild);
-
 function applyView() {
   const carouselMode = settings.view === 'carousel';
-  $('carouselWrap').style.display = carouselMode ? 'flex' : 'none';
   $('gridWrap').classList.toggle('show', !carouselMode);
-  if (carouselMode) setCurrent(currentIndex); else markGrid();
 }
 const toggleView = () => {
   settings.view = settings.view === 'grid' ? 'carousel' : 'grid';
   store.set('view', settings.view);
   bindSeg('viewSeg', 'view', null);
   applyView();
-  toast(settings.view === 'grid' ? 'Сетка' : 'Карусель');
+  toast(settings.view === 'grid' ? 'Сетка' : 'Плитки');
 };
-
 $('btnWallpaper').onclick = () => $('fileWallpaper').click();
 $('btnAvatar').onclick = () => $('fileAvatar').click();
 $('btnResetWall').onclick = resetWallpaper;
@@ -1254,7 +964,7 @@ $('btnAbout').onclick = () => openModal('aboutMenu');
 $('aboutClose').onclick = closeModals;
 $('btnExport').onclick = () => {
   const data = {};
-  store.keys().forEach(k => { if (k.startsWith('ml_') || ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','favorites','recents','usage','hidden'].includes(k)) data[k] = store.get(k, ''); });
+  store.keys().forEach(k => { if (k.startsWith('ml_') || ['userName','theme','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','favorites','recents','usage','hidden'].includes(k)) data[k] = store.get(k, ''); });
   download(`morozlauncher-backup-${todayStr()}.json`, JSON.stringify(data, null, 2));
   toast('Экспорт готов');
 };
@@ -1276,7 +986,6 @@ $('btnImport').onclick = () => {
   };
   inp.click();
 };
-
 async function checkOta() {
   toast('Проверка OTA…');
   try {
@@ -1289,12 +998,8 @@ async function checkOta() {
       const ok = AndroidBridge.downloadOta(d.zipUrl);
       if (ok) { store.set('otaVersion', d.version); toast('OTA установлено! Перезагрузка…', 3000); }
       else toast('Ошибка загрузки OTA', 3000);
-    } else {
-      toast('OTA: версия актуальна');
-    }
-  } catch (e) {
-    toast('OTA недоступно: ' + (e?.message || e), 3000);
-  }
+    } else toast('OTA: версия актуальна');
+  } catch (e) { toast('OTA недоступно: ' + (e?.message || e), 3000); }
 }
 async function checkApkUpdate() {
   toast('Проверка APK…');
@@ -1311,38 +1016,25 @@ async function checkApkUpdate() {
         if (AndroidBridge.openUrl) AndroidBridge.openUrl(apk.browser_download_url);
         else window.open(apk.browser_download_url, '_blank');
       } else toast('APK не найден в релизе', 3000);
-    } else {
-      toast(`APK актуален (${current})`);
-    }
-  } catch (e) {
-    toast('GitHub API недоступен: ' + (e?.message || e), 3000);
-  }
+    } else toast(`APK актуален (${current})`);
+  } catch (e) { toast('GitHub API недоступен: ' + (e?.message || e), 3000); }
 }
 $('btnOtaCheck').onclick = checkOta;
 $('btnApkCheck').onclick = checkApkUpdate;
 $('btnResetOta').onclick = () => {
   if (confirm('Сбросить OTA и вернуться к встроенной версии?')) {
-    AndroidBridge.resetOta?.();
-    toast('OTA сброшено');
+    AndroidBridge.resetOta?.(); toast('OTA сброшено');
   }
 };
 $('btnResetAll').onclick = () => {
-  ['userName','theme','ui','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','favorites','recents','usage','hidden','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp','otaVersion']
+  ['userName','theme','format24','ambient','aurora','snow','sound','ssEnabled','favFirst','view','sort','bright','favorites','recents','usage','hidden','customWallpaper','customAvatar','weatherCache','lastCoords','lastApp','otaVersion']
     .forEach(k => store.del(k));
   toast('Сброшено. Перезагрузка…');
   setTimeout(() => location.reload(), 1200);
 };
 $('btnClose').onclick = closeModals;
-
-$('navHome').onclick     = () => { settings.view = 'carousel'; store.set('view','carousel'); bindSeg('viewSeg','view',null); applyView(); closeModals(); beepHome(); };
-$('navSearch').onclick   = () => { closeModals(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); tick(); };
+$('navSearch').onclick = () => { closeModals(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); tick(); };
 $('navSettings').onclick = () => { closeModals(); openModal('settingsMenu'); tick(); };
-$('navPower').onclick    = () => { closeModals(); openModal('powerMenu'); tick(); };
-$('batteryChip').onclick = () => {
-  const b = AndroidBridge.getBattery?.() ?? -1;
-  const r = AndroidBridge.getRemoteBattery?.() ?? -1;
-  toast(b > 0 ? `Устройство: ${b}%${r>0?' · Пульт: '+r+'%':''}` : 'Батарея недоступна');
-};
 
 function syncCC() {
   $('ccAmb').classList.toggle('on', settings.ambient);
@@ -1363,17 +1055,16 @@ $('ccBright').oninput = e => {
   settings.bright = +e.target.value;
   applyBrightness(); store.set('bright', settings.bright); syncCC();
 };
-$('ccAmb').onclick   = () => { settings.ambient = !settings.ambient; $('bgAmbient').classList.toggle('off', !settings.ambient); store.set('ambient', settings.ambient ? '1':'0'); syncCC(); };
-$('ccSnow').onclick  = snowToggle;
-$('ccSnd').onclick   = () => { settings.sound = !settings.sound; store.set('sound', settings.sound ? '1':'0'); syncCC(); };
+$('ccAmb').onclick = () => { settings.ambient = !settings.ambient; $('bgAmbient').classList.toggle('off', !settings.ambient); store.set('ambient', settings.ambient ? '1':'0'); syncCC(); };
+$('ccSnow').onclick = snowToggle;
+$('ccSnd').onclick = () => { settings.sound = !settings.sound; store.set('sound', settings.sound ? '1':'0'); syncCC(); };
 $('ccNewYear').onclick = toggleNewYearTheme;
 $('ccSleep').onclick = () => { closeModals(); showScreensaver(); };
 $('ccClose').onclick = closeModals;
-
-$('pwSleep').onclick  = () => { closeModals(); showScreensaver(); };
+$('pwSleep').onclick = () => { closeModals(); showScreensaver(); };
 $('pwReload').onclick = () => AndroidBridge.reload?.();
-$('pwExit').onclick   = () => { AndroidBridge.exitLauncher?.(); closeModals(); };
-$('pwClose').onclick  = closeModals;
+$('pwExit').onclick = () => { AndroidBridge.exitLauncher?.(); closeModals(); };
+$('pwClose').onclick = closeModals;
 
 function moveModalFocus(modal, key) {
   const f = [...modal.querySelectorAll('.menu-btn, .swatch, .row input, .switch, .seg div, .search-hit')]
@@ -1394,7 +1085,6 @@ function setupControls() {
     resetIdle();
     if ($('screensaver').classList.contains('show')) { hideScreensaver(); e.preventDefault(); return; }
     if ($('osk').classList.contains('show')) return;
-
     const modal = document.querySelector('.modal-overlay.show');
     if (modal) {
       if (e.key === 'Escape' || e.key === 'Backspace' || e.keyCode === 4) { closeModals(); e.preventDefault(); return; }
@@ -1403,7 +1093,6 @@ function setupControls() {
       if (e.key === 'Enter') { if (document.activeElement && document.activeElement.click) document.activeElement.click(); e.preventDefault(); return; }
       return;
     }
-
     if (settings.view === 'grid') {
       const el = $('appGrid').querySelector('.grid-item');
       const cols = el ? Math.max(1, Math.floor($('appGrid').clientWidth / el.clientWidth)) : 6;
@@ -1413,44 +1102,37 @@ function setupControls() {
       if (e.key === 'ArrowUp')    { gridIndex = Math.max(gridIndex - cols, 0); markGrid(); tick(); }
       if (e.key === 'Enter' && view[gridIndex]) openApp(view[gridIndex]);
       if (e.key === 'Backspace' || e.key === 'Escape' || e.keyCode === 4) { if (view[gridIndex]) openAppMenu(view[gridIndex]); }
-      if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { toggleView(); }
-      if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { syncCC(); openModal('ctrlCenter'); }
       e.preventDefault(); return;
     }
-
     switch (e.key) {
-      case 'ArrowLeft':  e.preventDefault(); moveCarouselLeft(); break;
-      case 'ArrowRight': e.preventDefault(); moveCarouselRight(); break;
-      case 'Enter':      e.preventDefault(); if (view[currentIndex]) openApp(view[currentIndex]); break;
+      case 'ArrowLeft': e.preventDefault(); moveLeft(); break;
+      case 'ArrowRight': e.preventDefault(); moveRight(); break;
+      case 'Enter': e.preventDefault(); if (view[currentIndex]) openApp(view[currentIndex]); break;
       case 'Backspace': case 'Escape':
         if (view[currentIndex] && !view[currentIndex].package.startsWith('SYS_')) openAppMenu(view[currentIndex]);
         break;
-      case 'Home':  e.preventDefault(); moveCarouselFirst(); break;
-      case 'End':   e.preventDefault(); moveCarouselLast();  break;
+      case 'Home': e.preventDefault(); setCurrent(0); break;
+      case 'End': e.preventDefault(); setCurrent(view.length - 1); break;
       case '+': case '=': e.preventDefault(); brightUp(); break;
       case '-': case '_': e.preventDefault(); brightDown(); break;
       default:
         if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { e.preventDefault(); openModal('searchMenu'); setTimeout(() => $('searchInput').focus(), 80); }
         if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') { e.preventDefault(); toggleView(); }
         if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') { e.preventDefault(); syncCC(); openModal('ctrlCenter'); }
-        if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') { e.preventDefault(); toggleNewYearTheme(); nyGreeting(); }
+        if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') { e.preventDefault(); toggleNewYearTheme(); }
         if (e.key === 't' || e.key === 'T' || e.key === 'е' || e.key === 'Е') { e.preventDefault(); nextTheme(); }
         if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { e.preventDefault(); if (view[currentIndex]) { const a = toggleFavorite(view[currentIndex].package); toast(a ? 'В избранном ⭐' : 'Убрано'); } }
-        if (e.key === 'd' || e.key === 'D' || e.key === 'в' || e.key === 'В') { e.preventDefault(); moveCarouselFirst(); }
-        if (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') { e.preventDefault(); moveCarouselLast(); }
-        if (e.key === '?') { toast('S поиск · G сетка · C центр · N НГ · T тема · F избранное · +/- яркость · Home/End край', 4500); }
     }
   });
   ['pointerdown','touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
 }
-
 window.handleBack = function () {
   if ($('osk').classList.contains('show')) { closeOsk(); return; }
   if ($('screensaver').classList.contains('show')) { hideScreensaver(); return; }
   if (isModalOpen()) { closeModals(); return; }
   if (settings.view === 'grid') { toggleView(); return; }
+  if ($('gridWrap').classList.contains('show')) { $('gridWrap').classList.remove('show'); return; }
 };
-
 function initParticles() {
   const box = $('particles'); if (!box) return;
   box.innerHTML = '';
@@ -1467,14 +1149,8 @@ function initParticles() {
     box.appendChild(p);
   }
 }
-
 let oskTarget = null, oskValue = '';
-const OSK_ROWS = [
-  '1234567890'.split(''),
-  'йцукенгшщзхъ'.split(''),
-  'фывапролджэ'.split(''),
-  'ячсмитьбю'.split('')
-];
+const OSK_ROWS = ['1234567890'.split(''),'йцукенгшщзхъ'.split(''),'фывапролджэ'.split(''),'ячсмитьбю'.split('')];
 function openOsk(target) {
   if (AndroidBridge.showKeyboard?.()) return;
   oskTarget = target; oskValue = target.value || '';
@@ -1504,7 +1180,6 @@ function renderOsk() {
   rows.appendChild(ctrl);
 }
 function closeOsk() { $('osk').classList.remove('show'); oskTarget = null; }
-
 function bootLetters() {
   const logo = $('bootLogo'); if (!logo) return;
   logo.innerHTML = 'MOROZ'.split('').map((ch, i) =>
@@ -1525,22 +1200,15 @@ function bootParticles() {
 }
 function bootSequence() {
   const isCold = safeSession(() => sessionStorage.getItem('ml_booted'), null) === null;
-  if (!isCold) {
-    $('boot')?.remove();
-    startMainApp();
-    return;
-  }
+  if (!isCold) { $('boot')?.remove(); startMainApp(); return; }
   try { bootLetters(); } catch (e) { console.warn('bootLetters:', e); }
   try { bootParticles(); } catch (e) { console.warn('bootParticles:', e); }
   if (settings.sound) { try { tick(440); } catch {} }
   setTimeout(() => {
-    try {
-      $('boot')?.classList.add('fade-out');
-      startMainApp();
-    } catch (e) {
+    try { $('boot')?.classList.add('fade-out'); startMainApp(); }
+    catch (e) {
       console.error('startMainApp failed:', e);
-      $('boot')?.remove();
-      $('main')?.classList.remove('hidden');
+      $('boot')?.remove(); $('main')?.classList.remove('hidden');
       try { toast('Ошибка запуска: ' + (e?.message || e), 5000); } catch {}
     } finally {
       setTimeout(() => $('boot')?.remove(), 700);
@@ -1549,72 +1217,32 @@ function bootSequence() {
   }, 3400);
 }
 window.addEventListener('load', bootSequence);
-
 function startMainApp() {
   $('main').classList.remove('hidden');
-
-  applyAutoUi();
   applyBrightness();
-
   const a = $('avatarImg');
   const savedAvatar = store.get('customAvatar', '');
   if (savedAvatar) { a.style.backgroundImage = `url(${savedAvatar})`; a.textContent = ''; }
   else a.textContent = settings.name.charAt(0).toUpperCase();
   a.onclick = () => openModal('settingsMenu');
-
   const wp = store.get('customWallpaper', '');
   if (wp) applyWallpaper(wp);
   else $('aurora').classList.toggle('show', settings.aurora);
-
   document.body.dataset.snow = settings.snow ? 'on' : 'off';
   $('bgAmbient').classList.toggle('off', !settings.ambient);
   document.body.dataset.theme = settings.theme;
   initParticles();
-  if (settings.theme === 'newyear') buildGarland();
   updateNyCountdown();
-
   try {
     const raw = AndroidBridge.getApps?.() ?? '[]';
     const parsed = JSON.parse(raw);
     apps = Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    console.warn('getApps failed:', e);
-    apps = [];
-  }
-
-  refreshSwatches();
-  syncCC();
-  rebuild();
-  applyView();
-  const last = store.get('lastApp', '');
-  if (last && !last.startsWith('SYS_')) {
-    const li = view.findIndex(x => x.package === last);
-    currentIndex = li >= 0 ? li : 0;
-    if (settings.view === 'carousel') setCurrent(currentIndex);
-  }
-
-  updateGreeting();
-  setInterval(updateGreeting, 60000);
-  tickClock();
-  setInterval(tickClock, 1000);
-  initWeather();
-
-  try {
-    const lvl = AndroidBridge.getBattery?.() ?? -1;
-    $('batteryLevel').textContent = lvl > 0 ? lvl + '%' : '--%';
-  } catch {}
-  setInterval(() => {
-    try {
-      const lvl = AndroidBridge.getBattery?.() ?? -1;
-      $('batteryLevel').textContent = lvl > 0 ? lvl + '%' : '--%';
-    } catch {}
-  }, 30000);
-
+  } catch (e) { console.warn('getApps failed:', e); apps = []; }
+  refreshSwatches(); syncCC(); rebuild(); applyView();
+  tickClock(); setInterval(tickClock, 1000);
+  fetchWeather();
   try { $('aboutVersion').textContent = AndroidBridge.getAppVersion?.() || '6.0'; } catch {}
-
-  setupControls();
-  resetIdle();
-
+  setupControls(); resetIdle();
   setTimeout(() => { checkOta().catch(() => {}); }, 5000);
 }
 </script>
